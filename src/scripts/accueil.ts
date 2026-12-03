@@ -1,6 +1,9 @@
 // L'accueil : apparition du titre, vent dans les cheveux, feuilles emportées,
 // clignement d'Evana au survol, yeux qui s'ouvrent au clic, musique.
 import { gsap } from 'gsap';
+import sprites from '../data/feuilles-accueil.json';
+
+type Sprite = { t: string; x: number; y: number; w: number; h: number };
 
 const reduit = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tactile = () => window.matchMedia('(hover: none)').matches;
@@ -76,16 +79,21 @@ function vent(racine: HTMLElement) {
   gsap.delayedCall(2.5, rafale);
 }
 
-/* 4. Les feuilles emportées par le vent (provisoires : dessinées en code,
-      remplacées ensuite par les feuilles de la planche Firefly). */
+/* 4. Les feuilles emportées par le vent : les feuilles de la planche Firefly de Sabine
+      (une seule image transparente, découpée par les coordonnées de feuilles-accueil.json). */
 function feuilles(canvas: HTMLCanvasElement | null) {
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const couleurs = ['#4E5B2A', '#66733A', '#3F4A22', '#9C3B1E', '#B8642A', '#C98F3A', '#7A2418', '#A8742F'];
-  let l = 0, h = 0, dpr = 1;
+  const planche = new Image();
+  planche.src = '/images/accueil/feuilles.webp';
+  // feuilles vertes et d'automne surtout, épis et brins plus rares
+  const poids: Record<string, number> = { v: 3, a: 3, b: 1, l: 1 };
+  const tirage = sprites.flatMap((s) => Array(poids[s.t] ?? 1).fill(s));
+
+  let l = 0, h = 0;
   const taille = () => {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     l = canvas.clientWidth; h = canvas.clientHeight;
     canvas.width = l * dpr; canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -93,36 +101,29 @@ function feuilles(canvas: HTMLCanvasElement | null) {
   taille();
   window.addEventListener('resize', taille);
 
-  type Feuille = { x: number; y: number; t: number; a: number; va: number; vy: number; c: string; phase: number; flip: number };
+  type Feuille = { s: Sprite; x: number; y: number; e: number; a: number; va: number; vy: number; phase: number; flip: number };
+  const echelle = () => (l < 720 ? 0.32 : 0.45) * (0.7 + Math.random() * 0.6);
   const nouvelle = (debut = false): Feuille => ({
-    x: debut ? Math.random() * l : -40 - Math.random() * l * 0.5,
-    y: Math.random() * h * 0.8,
-    t: 7 + Math.random() * 12,
+    s: tirage[Math.floor(Math.random() * tirage.length)],
+    x: debut ? Math.random() * l : -80 - Math.random() * l * 0.4,
+    y: Math.random() * h * 0.85,
+    e: echelle(),
     a: Math.random() * Math.PI * 2,
-    va: (Math.random() - 0.5) * 0.05,
+    va: (Math.random() - 0.5) * 0.04,
     vy: (Math.random() - 0.4) * 0.4,
-    c: couleurs[Math.floor(Math.random() * couleurs.length)],
     phase: Math.random() * Math.PI * 2,
-    flip: 0.6 + Math.random() * 0.8,
+    flip: 0.5 + Math.random() * 0.8,
   });
-  const nombre = l < 720 ? 12 : 24;
-  const liste = Array.from({ length: nombre }, () => nouvelle(true));
+  const nombre = l < 720 ? 10 : 18;
+  let liste: Feuille[] = [];
 
   const dessiner = (f: Feuille, temps: number) => {
+    const w = f.s.w * f.e * 2, hh = f.s.h * f.e * 2; // la planche est à 75 %, les coordonnées aussi
     ctx.save();
     ctx.translate(f.x, f.y);
     ctx.rotate(f.a);
-    ctx.scale(1, Math.cos(temps * 0.002 * f.flip + f.phase)); // la feuille se retourne
-    ctx.fillStyle = f.c;
-    ctx.globalAlpha = 0.85;
-    ctx.beginPath();
-    ctx.moveTo(-f.t, 0);
-    ctx.bezierCurveTo(-f.t * 0.4, -f.t * 0.55, f.t * 0.5, -f.t * 0.45, f.t, 0);
-    ctx.bezierCurveTo(f.t * 0.5, f.t * 0.45, -f.t * 0.4, f.t * 0.55, -f.t, 0);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(20, 12, 8, .45)';
-    ctx.lineWidth = 0.8;
-    ctx.beginPath(); ctx.moveTo(-f.t * 1.25, 0); ctx.lineTo(f.t * 0.85, 0); ctx.stroke();
+    ctx.scale(1, Math.cos(temps * 0.0018 * f.flip + f.phase)); // la feuille se retourne dans le vent
+    ctx.drawImage(planche, f.s.x, f.s.y, f.s.w, f.s.h, -w / 2, -hh / 2, w, hh);
     ctx.restore();
   };
 
@@ -134,15 +135,18 @@ function feuilles(canvas: HTMLCanvasElement | null) {
     ctx.clearRect(0, 0, l, h);
     for (let i = 0; i < liste.length; i++) {
       const f = liste[i];
-      f.x += (1.1 + f.t * 0.05) * rafale * dt;
+      f.x += (1.2 + f.e * 2) * rafale * dt;
       f.y += (f.vy + Math.sin(temps * 0.0015 + f.phase) * 0.6) * dt;
       f.a += f.va * rafale * dt;
-      if (f.x > l + 60 || f.y > h + 60 || f.y < -60) liste[i] = nouvelle();
+      if (f.x > l + 100 || f.y > h + 100 || f.y < -100) liste[i] = nouvelle();
       dessiner(f, temps);
     }
     requestAnimationFrame(boucle);
   };
-  requestAnimationFrame(boucle);
+  planche.decode().then(() => {
+    liste = Array.from({ length: nombre }, () => nouvelle(true));
+    requestAnimationFrame(boucle);
+  }).catch(() => {});
 }
 
 /* 5. La musique « Granular Silence » : les navigateurs refusent le son avant un geste,

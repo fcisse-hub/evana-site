@@ -14,6 +14,7 @@ const premier = episodes[0];
 const lire = `${episodeUrl(lang, premier.slug)}?mode=lecture`;
 const ecouter = `${episodeUrl(lang, premier.slug)}?mode=ecoute`;
 const ebook = serie.ebook[lang];
+const podficCouverture = serie.podfic_couverture; // le rond central du disque
 const images = [
   { cls: 'yeux-fermes', src: a.image.yeux_fermes },
   { cls: 'yeux-mi-clos', src: a.image.yeux_mi_clos },
@@ -32,10 +33,10 @@ const images = [
         </filter>
       </svg>
       <div class="couche cheveux">
-        {images.map((im, i) => <img class={im.cls} src={im.src} alt="" width="1920" height="1080" fetchpriority={i === 0 ? 'high' : 'low'} decoding="async" />)}
+        <img class="yeux-fermes" src={a.image.yeux_fermes} alt="" width="1920" height="1072" fetchpriority="high" decoding="async" />
       </div>
       <div class="couche visage">
-        {images.map((im) => <img class={im.cls} src={im.src} alt="" width="1920" height="1080" decoding="async" />)}
+        {images.map((im) => <img class={im.cls} src={im.src} alt="" width="1920" height="1072" decoding="async" />)}
       </div>
       <canvas class="feuilles" aria-hidden="true"></canvas>
       <div class="grain" aria-hidden="true"></div>
@@ -71,9 +72,48 @@ const images = [
 
         <a class="entree platine" href={ecouter} data-mode="ecoute">
           <span class="objet platine-objet" aria-hidden="true">
-            <span class="socle"></span>
-            <span class="disque"><span class="rond-central"><span>Evana</span></span></span>
-            <svg class="bras" viewBox="0 0 60 100"><circle cx="44" cy="12" r="8" /><path d="M44 12 L40 70 L28 86" /><rect x="22" y="82" width="10" height="7" rx="1.5" transform="rotate(35 27 85)" /></svg>
+            <svg class="platine-svg" viewBox="0 0 290 200" focusable="false">
+              <defs>
+                <linearGradient id="bois" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#3B2418" /><stop offset=".55" stop-color="#24150E" /><stop offset="1" stop-color="#150C08" />
+                </linearGradient>
+                <radialGradient id="rond" cx=".4" cy=".35" r=".75">
+                  <stop offset="0" stop-color="#B4343A" /><stop offset="1" stop-color="#5E1519" />
+                </radialGradient>
+                <clipPath id="clip-rond"><circle cx="100" cy="100" r="25" /></clipPath>
+              </defs>
+              <!-- socle en bois sombre, filets dorés -->
+              <rect class="socle" x="2" y="2" width="286" height="196" rx="10" fill="url(#bois)" />
+              <rect x="10" y="10" width="270" height="180" rx="6" fill="none" stroke="#C9A15F" stroke-opacity=".35" />
+              <circle cx="100" cy="100" r="89" fill="#0A0807" stroke="#C9A15F" stroke-opacity=".25" />
+              <!-- le disque qui tourne -->
+              <g class="disque-svg">
+                <circle cx="100" cy="100" r="85" fill="#121010" />
+                <g fill="none" stroke="#E8DCC4" stroke-opacity=".12" stroke-width=".6">
+                  <circle cx="100" cy="100" r="81" /><circle cx="100" cy="100" r="76" /><circle cx="100" cy="100" r="71" />
+                  <circle cx="100" cy="100" r="64" /><circle cx="100" cy="100" r="58" /><circle cx="100" cy="100" r="51" />
+                  <circle cx="100" cy="100" r="44" /><circle cx="100" cy="100" r="37" /><circle cx="100" cy="100" r="31" />
+                </g>
+                <path d="M100 100 L160 40 A85 85 0 0 1 178 64 Z" fill="#E8DCC4" fill-opacity=".07" />
+                <path d="M100 100 L40 160 A85 85 0 0 1 22 136 Z" fill="#E8DCC4" fill-opacity=".05" />
+                <circle cx="100" cy="100" r="25" fill="url(#rond)" />
+                {podficCouverture && <image href={podficCouverture} x="75" y="75" width="50" height="50" clip-path="url(#clip-rond)" preserveAspectRatio="xMidYMid slice" />}
+                {!podficCouverture && <text x="100" y="93" text-anchor="middle" class="rond-texte">Evana</text>}
+                <circle cx="100" cy="100" r="2.4" fill="#E8DCC4" />
+              </g>
+              <!-- bras de lecture, posé sur le disque -->
+              <circle cx="242" cy="46" r="17" fill="#2A1C15" stroke="#C9A15F" stroke-opacity=".6" />
+              <rect x="234" y="16" width="16" height="13" rx="2" fill="#2A1C15" stroke="#C9A15F" stroke-opacity=".6" />
+              <g fill="none" stroke="#E8DCC4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M242 46 L210 138 L182 156" stroke-width="3.2" />
+                <circle cx="242" cy="46" r="5" stroke-width="1.6" />
+              </g>
+              <rect x="166" y="149" width="20" height="11" rx="2" transform="rotate(-33 176 154)" fill="#E8DCC4" />
+              <!-- réglages -->
+              <circle cx="262" cy="170" r="7" fill="#2A1C15" stroke="#C9A15F" stroke-opacity=".6" />
+              <path d="M262 165 L262 170" stroke="#E8DCC4" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M222 178 h22 M222 172 h14" stroke="#C9A15F" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round" />
+            </svg>
           </span>
           <span class="etiquette">{t.ecouter}</span>
           <span class="bulle" role="tooltip">{t.ecouterAide}</span>
@@ -110,9 +150,9 @@ const images = [
 
 <style>
   .accueil {
-    --visage-x: 50%;   /* position du visage dans l'image : à régler sur l'image finale */
-    --visage-y: 40%;
-    --cadrage: 50% 40%;
+    --visage-x: 50.4%; /* position du visage dans l'image (mesurée sur l'image finale) */
+    --visage-y: 44%;
+    --largeur-image: max(100vw, calc(100svh * 1920 / 1072));
     position: relative; height: 100svh; min-height: 36rem; overflow: hidden; isolation: isolate;
     display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr);
     background: #0B0807;
@@ -122,12 +162,14 @@ const images = [
   .scene, .couche, .feuilles, .grain, .vignette { position: absolute; inset: 0; }
   .scene { z-index: 0; }
   .filtres { position: absolute; }
-  .couche img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--cadrage); }
+  .couche { inset: auto; left: 50%; top: 50%; transform: translate(-50%, -50%); aspect-ratio: 1920 / 1072; width: max(100%, calc(100svh * 1920 / 1072)); }
+  .couche img { position: absolute; inset: 0; width: 100%; height: 100%; }
   .couche .yeux-mi-clos, .couche .yeux-ouverts { opacity: 0; }
   .cheveux { filter: url(#vent); }
   .visage {
-    -webkit-mask-image: radial-gradient(ellipse 11% 17% at var(--visage-x) var(--visage-y), #000 55%, transparent 100%);
-            mask-image: radial-gradient(ellipse 11% 17% at var(--visage-x) var(--visage-y), #000 55%, transparent 100%);
+    /* le visage et le buste restent nets : le vent ne souffle que dans les cheveux */
+    -webkit-mask-image: radial-gradient(ellipse 9% 15% at var(--visage-x) var(--visage-y), #000 60%, transparent 100%), radial-gradient(ellipse 17% 34% at 51% 86%, #000 70%, transparent 100%);
+            mask-image: radial-gradient(ellipse 9% 15% at var(--visage-x) var(--visage-y), #000 60%, transparent 100%), radial-gradient(ellipse 17% 34% at 51% 86%, #000 70%, transparent 100%);
   }
   .feuilles { width: 100%; height: 100%; pointer-events: none; z-index: 2; }
   .grain {
@@ -159,16 +201,17 @@ const images = [
   /* Le livre et le tourne-disque */
   .entrees {
     margin-top: auto; padding-bottom: clamp(4.5rem, 9vh, 6rem);
-    display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: clamp(1rem, 4vw, 4rem);
-    width: min(100%, 64rem); margin-inline: auto;
+    /* la colonne du milieu laisse le buste d'Evana libre ; le livre et le tourne-disque l'encadrent */
+    display: grid; grid-template-columns: 1fr calc(var(--largeur-image) * .3) 1fr; align-items: end; gap: clamp(.5rem, 2vw, 2rem);
+    width: 100%;
   }
   .entree { position: relative; display: flex; flex-direction: column; align-items: center; gap: .7rem; text-decoration: none; color: var(--creme); width: clamp(9rem, 17vw, 15rem); }
-  .livre { justify-self: end; }
-  .platine { justify-self: start; }
+  .livre { justify-self: end; grid-column: 1; }
+  .platine { justify-self: start; grid-column: 3; }
   .objet { position: relative; display: block; width: 100%; aspect-ratio: 1.45; transition: transform .5s ease, filter .5s ease; filter: drop-shadow(0 1.2rem 1.6rem rgba(0, 0, 0, .7)); }
   .entree:hover .objet, .entree:focus-visible .objet { transform: translateY(-6px) scale(1.03); filter: drop-shadow(0 1.6rem 2rem rgba(0, 0, 0, .8)) drop-shadow(0 0 1.4rem rgba(201, 161, 95, .18)); }
   .etiquette { font-family: "IM Fell English", serif; font-style: italic; font-size: 1.1rem; text-shadow: 0 2px 12px #000; }
-  .decouvrir { margin: 0 0 2.2rem; font-family: "IM Fell English", serif; font-style: italic; color: var(--creme-2); font-size: 1rem; text-align: center; max-width: 11rem; text-shadow: 0 2px 12px #000; }
+  .decouvrir { position: absolute; left: 50%; bottom: clamp(1.1rem, 3vh, 1.9rem); transform: translateX(-50%); width: max-content; margin: 0; font-family: "IM Fell English", serif; font-style: italic; color: var(--creme-2); font-size: 1rem; text-align: center; text-shadow: 0 1px 3px #000, 0 2px 14px #000; }
 
   /* Le vieux livre ouvert, aux pages de parchemin */
   .livre-objet { perspective: 900px; }
@@ -195,22 +238,10 @@ const images = [
     100% { opacity: 0; transform: rotateY(-180deg); }
   }
 
-  /* Le tourne-disque (provisoire, en attendant les images de Sabine) */
-  .socle { position: absolute; inset: 0; border-radius: 6px; background:
-      repeating-linear-gradient(90deg, rgba(0, 0, 0, .14) 0 3px, transparent 3px 9px),
-      linear-gradient(160deg, #3A2418, #1B0F0A 75%);
-    box-shadow: inset 0 0 0 3px #150A06, inset 0 0 0 5px rgba(201, 161, 95, .3); }
-  .disque { position: absolute; left: 7%; top: 8%; height: 84%; aspect-ratio: 1; border-radius: 50%;
-    background: radial-gradient(circle, transparent 30%, rgba(255, 255, 255, .06) 31%, transparent 33%),
-      repeating-radial-gradient(circle, #0D0D0D 0 1.5px, #1C1A19 1.5px 3px);
-    box-shadow: 0 0 0 2px #070707, 0 4px 10px rgba(0, 0, 0, .6);
-    animation: tourner-disque 1.8s linear infinite; }
-  .disque::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 20deg, transparent 0 10%, rgba(255, 255, 255, .09) 14%, transparent 20% 60%, rgba(255, 255, 255, .06) 64%, transparent 70%); }
-  .rond-central { position: absolute; inset: 33%; border-radius: 50%; display: grid; place-items: center;
-    background: radial-gradient(circle, #1A0D08 0 6%, transparent 7%), radial-gradient(circle at 40% 35%, #B4343A, #6E1A1E); }
-  .rond-central span { font-family: "IM Fell English", serif; font-style: italic; font-size: .62rem; color: var(--creme); transform: translateY(-.55rem); }
-  .bras { position: absolute; right: 4%; top: 6%; height: 80%; fill: #C9A15F; stroke: #C9A15F; stroke-width: 3; stroke-linecap: round; fill-opacity: .9; }
-  .bras path { fill: none; }
+  /* Le tourne-disque (SVG, d'après la référence de Sabine : vue de dessus) */
+  .platine-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .disque-svg { transform-box: fill-box; transform-origin: center; animation: tourner-disque 1.8s linear infinite; }
+  .rond-texte { font-family: "IM Fell English", serif; font-style: italic; font-size: 8px; fill: #EDE3D3; }
   @keyframes tourner-disque { to { transform: rotate(360deg); } }
 
   /* Bulles d'aide, au survol et au clavier */
@@ -237,16 +268,17 @@ const images = [
 
   /* Téléphone */
   @media (max-width: 720px) {
-    .accueil { --cadrage: 50% 30%; }
     .titre { padding-top: 1rem; }
     .entrees { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
-    .decouvrir { grid-column: 1 / -1; grid-row: 1; margin: 0 auto .4rem; max-width: none; }
+    .decouvrir { position: static; transform: none; width: auto; grid-column: 1 / -1; grid-row: 1; margin: 0 auto .5rem; padding: .2rem .8rem; border-radius: 999px; background: rgba(11, 8, 7, .6); }
     .entree { width: 100%; max-width: 11rem; justify-self: center; }
+    .livre { grid-column: 1; grid-row: 2; }
+    .platine { grid-column: 2; grid-row: 2; }
     .bulle { display: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .cheveux { filter: none; }
-    .disque { animation: none; }
+    .disque-svg { animation: none; }
   }
 </style>
