@@ -3,6 +3,7 @@
 // Maquette de Sabine : wireframes/scans/01_accueil-intro_2026-12-03.pdf
 // Tous les textes et les images viennent de episodes.json et de i18n.ts.
 import Base from '../layouts/Base.astro';
+import EtiquetteDisque from './EtiquetteDisque.astro';
 import { ui, serie, episodes, episodeUrl, creditsUrl, homeUrl, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
@@ -14,7 +15,6 @@ const premier = episodes[0];
 const lire = `${episodeUrl(lang, premier.slug)}?mode=lecture`;
 const ecouter = `${episodeUrl(lang, premier.slug)}?mode=ecoute`;
 const ebook = serie.ebook[lang];
-const podficCouverture = serie.podfic_couverture; // le rond central du disque
 const images = [
   { cls: 'yeux-fermes', src: a.image.yeux_fermes },
   { cls: 'yeux-mi-clos', src: a.image.yeux_mi_clos },
@@ -73,7 +73,7 @@ const images = [
         <a class="entree gramophone" href={ecouter} data-mode="ecoute">
           <span class="objet gramo-objet" aria-hidden="true">
             <img class="gramo" src="/images/accueil/gramophone.webp" alt="" width="540" height="813" decoding="async" />
-            <span class="disque-tourne"><span class="disque-reflet">{podficCouverture && <img class="disque-couverture" src={podficCouverture} alt="" />}</span></span>
+            <span class="disque-tourne"><span class="disque-rotation"><span class="disque-reflet"></span><EtiquetteDisque lang={lang} /></span></span>
             <svg class="ondes" viewBox="0 0 100 100" focusable="false">
               <circle class="onde o1" cx="49.2" cy="14.2" r="29" /><circle class="onde o2" cx="49.2" cy="14.2" r="29" />
               <circle class="onde o3" cx="49.2" cy="14.2" r="29" /><circle class="onde o4" cx="49.2" cy="14.2" r="29" />
@@ -197,11 +197,12 @@ const images = [
   /* Le gramophone : le disque tourne, des ondes sortent du pavillon, des notes s'envolent avec le vent */
   .gramo { position: absolute; left: 11%; bottom: 0; width: 78%; height: auto; }
   .disque-tourne { position: absolute; left: 48.1%; top: 55.1%; width: 48%; aspect-ratio: 1; transform: translate(-50%, -50%) scaleY(.17); }
-  .disque-reflet { position: absolute; inset: 0; border-radius: 50%; mix-blend-mode: screen; animation: tourner-disque 1.8s linear infinite;
+  .disque-rotation { position: absolute; inset: 0; animation: tourner-disque 1.8s linear infinite; }
+  .disque-rotation :global(.etiquette-disque) { position: absolute; left: 35%; top: 35%; width: 30%; height: 30%; }
+  .disque-reflet { position: absolute; inset: 0; border-radius: 50%; mix-blend-mode: screen;
     background:
       conic-gradient(from 0deg, transparent 0 7%, rgba(255, 245, 225, .34) 11%, transparent 16% 49%, rgba(255, 245, 225, .24) 54%, transparent 59%),
       repeating-radial-gradient(circle, transparent 0 3px, rgba(255, 255, 255, .05) 3px 4px); }
-  .disque-couverture { position: absolute; inset: 35%; width: 30%; height: 30%; border-radius: 50%; object-fit: cover; mix-blend-mode: normal; }
   .ondes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; opacity: .7; transition: opacity .4s; filter: drop-shadow(0 0 3px rgba(235, 211, 160, .5)); }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .onde { fill: none; stroke: #F2DDB0; stroke-width: 1.8; vector-effect: non-scaling-stroke; stroke-dasharray: 7 3 12 4 3 5;
@@ -252,6 +253,6 @@ const images = [
 
   @media (prefers-reduced-motion: reduce) {
     .cheveux { filter: none; }
-    .disque-reflet, .onde { animation: none; }
+    .disque-rotation, .onde { animation: none; }
   }
 </style>

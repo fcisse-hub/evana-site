@@ -1,0 +1,64 @@
+---
+// L'étiquette du disque du gramophone : une étiquette de 78 tours des années 1920
+// (papier crème taché, filets dorés, titre en IM Fell, épi de blé). Choix de Sabine, 03/12/2026.
+// En SVG dans la page, pour profiter des polices du site ; elle tourne avec le disque.
+import { serie, type Lang } from '../i18n';
+
+interface Props { lang: Lang; class?: string }
+const { lang, class: cls } = Astro.props;
+const titre = serie.titre[lang].toUpperCase();
+const lecture = (lang === 'fr' ? 'Lu par ' : 'Read by ') + serie.autrice;
+---
+<svg class:list={['etiquette-disque', cls]} viewBox="-200 -200 400 400" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="etiquette-papier" cx="45%" cy="40%" r="65%">
+      <stop offset="0" stop-color="#F3E9D2" />
+      <stop offset=".7" stop-color="#E6D3AC" />
+      <stop offset="1" stop-color="#CDB283" />
+    </radialGradient>
+    <path id="etiquette-haut" d="M -158 0 A 158 158 0 0 1 158 0" />
+    <path id="etiquette-bas" d="M -168 0 A 168 168 0 0 0 168 0" />
+  </defs>
+
+  <!-- le papier, ses taches de café et d'aquarelle -->
+  <circle r="198" fill="url(#etiquette-papier)" />
+  <circle cx="92" cy="58" r="44" fill="#8C5A28" fill-opacity=".1" />
+  <circle cx="-74" cy="84" r="33" fill="none" stroke="#7A4A1E" stroke-opacity=".2" stroke-width="3" />
+  <circle cx="-60" cy="-96" r="26" fill="#A8463C" fill-opacity=".07" />
+
+  <!-- filets dorés et bordeaux -->
+  <circle r="190" fill="none" stroke="#A87230" stroke-width="3.5" />
+  <circle r="183" fill="none" stroke="#A87230" stroke-width="1.2" />
+  <circle r="124" fill="none" stroke="#6E1F28" stroke-width="1.6" />
+
+  <!-- titre et lectrice, en arc -->
+  <text class="etq-titre"><textPath href="#etiquette-haut" startOffset="50%" text-anchor="middle">{titre}</textPath></text>
+  <text class="etq-lecture"><textPath href="#etiquette-bas" startOffset="50%" text-anchor="middle">{lecture}</textPath></text>
+
+  <!-- l'emblème : un épi de blé et une feuille -->
+  <g transform="translate(0 -62)" fill="#A87230" stroke="#A87230" stroke-linecap="round">
+    <path d="M0 42 C 1 20 -1 0 0 -40" fill="none" stroke-width="2.2" />
+    <ellipse cx="-7" cy="-26" rx="5" ry="9" transform="rotate(-28 -7 -26)" />
+    <ellipse cx="7" cy="-26" rx="5" ry="9" transform="rotate(28 7 -26)" />
+    <ellipse cx="-7" cy="-10" rx="5" ry="9" transform="rotate(-28 -7 -10)" />
+    <ellipse cx="7" cy="-10" rx="5" ry="9" transform="rotate(28 7 -10)" />
+    <ellipse cx="-6" cy="6" rx="4.5" ry="8" transform="rotate(-28 -6 6)" />
+    <ellipse cx="6" cy="6" rx="4.5" ry="8" transform="rotate(28 6 6)" />
+    <ellipse cx="0" cy="-42" rx="4" ry="8" />
+    <path d="M2 30 C 22 22 34 30 40 40 C 26 44 12 40 2 30 Z" fill="#4E5B2A" stroke="#4E5B2A" stroke-width="1" />
+  </g>
+
+  <text class="etq-podfic" y="38" text-anchor="middle">Podfic</text>
+  <text class="etq-mention" y="66" text-anchor="middle">℗ 2026 · JGC Blog</text>
+
+  <!-- le trou central -->
+  <circle r="15" fill="none" stroke="#A87230" stroke-width="2" />
+  <circle r="8" fill="#1A1210" />
+</svg>
+
+<style>
+  .etq-titre { font-family: "IM Fell English", Georgia, serif; font-size: 25px; letter-spacing: .14em; fill: #5E1A22; }
+  .etq-lecture { font-family: "IM Fell English", Georgia, serif; font-style: italic; font-size: 19px; letter-spacing: .06em; fill: #5E1A22; }
+  .etq-podfic { font-family: "IM Fell French Canon", "IM Fell English", Georgia, serif; font-style: italic; font-size: 34px; fill: #3A2418; }
+  .etq-mention { font-family: "IM Fell English", Georgia, serif; font-size: 13px; letter-spacing: .08em; fill: #6B4A2A; }
+</style>
