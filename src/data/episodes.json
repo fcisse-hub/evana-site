@@ -46,7 +46,7 @@
         "fr": "Imaginée en 2016, publiée épisode après épisode sur JGC Blog en 2017 et 2018, l’histoire revient ici en six épisodes, illustrée et mise en mouvement. Lisez-la en musique, ou écoutez-la, lue de ma voix.",
         "en": "First imagined in 2016 and published episode by episode on JGC Blog in 2017 and 2018, the story comes back here in six episodes, illustrated and set in motion. Read it with music, or listen to it, read in my own voice."
       },
-      "valide": false
+      "valide": true
     },
     "ebook": { "fr": null, "en": null },
     "podfic_couverture": { "en": "/images/podfic-couverture-en.webp", "fr": "/images/podfic-couverture-fr.webp" }
