@@ -23,6 +23,7 @@ export function lancerAccueil() {
   entrees(racine, yeux, calme);
   if (!calme) {
     inclinaisonLivre(racine.querySelector<HTMLElement>('.entree.livre'));
+    feuilleter(racine.querySelector<HTMLElement>('.entree.livre'));
     notesGramophone(racine.querySelector<HTMLElement>('.entree.gramophone'));
   }
 }
@@ -285,4 +286,36 @@ function notesGramophone(lien: HTMLElement | null) {
     gsap.delayedCall(actif ? gsap.utils.random(0.25, 0.5) : gsap.utils.random(1.4, 2.4), lancer);
   };
   gsap.delayedCall(1.5, lancer);
+}
+
+/* 9. La page qui tourne : quatre dessins enchaînés comme une animation dessinée à la main,
+      puis une pause, tant que le livre est ouvert. */
+function feuilleter(lien: HTMLElement | null) {
+  const cadres = lien ? Array.from(lien.querySelectorAll<HTMLElement>('.cadre-page')) : [];
+  if (!lien || !cadres.length) return;
+  let minuteur: number | undefined;
+  let actif = false;
+  const montrer = (n: number) => cadres.forEach((c, i) => c.classList.toggle('actif', i === n));
+  const boucle = (n: number) => {
+    if (!actif) return;
+    montrer(n);
+    const fin = n >= cadres.length;
+    minuteur = window.setTimeout(() => boucle(fin ? 0 : n + 1), fin ? 1100 : 120);
+  };
+  const demarrer = () => {
+    if (actif) return;
+    actif = true;
+    minuteur = window.setTimeout(() => boucle(0), 650); // le temps que le livre s'ouvre
+  };
+  const arreter = () => {
+    if (lien.classList.contains('choisie')) return;
+    actif = false;
+    window.clearTimeout(minuteur);
+    montrer(-1);
+  };
+  lien.addEventListener('pointerenter', demarrer);
+  lien.addEventListener('focus', demarrer);
+  lien.addEventListener('pointerleave', arreter);
+  lien.addEventListener('blur', arreter);
+  lien.addEventListener('click', demarrer);
 }
