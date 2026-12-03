@@ -1,14 +1,14 @@
 ---
-// Page d'accueil : la série et la liste des six épisodes, générée depuis episodes.json.
+// Liste des épisodes (/episodes/) : la série et les six épisodes, générée depuis episodes.json.
 import Base from '../layouts/Base.astro';
-import { ui, serie, episodes, episodeUrl, homeUrl, type Lang } from '../i18n';
+import { ui, serie, episodes, episodeUrl, episodesListUrl, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === 'fr' ? 'en' : 'fr';
 ---
-<Base lang={lang} title={serie.titre[lang]} description={serie.presentation[lang]} altPath={homeUrl(other)}>
+<Base lang={lang} title={serie.titre[lang]} description={serie.presentation[lang]} altPath={episodesListUrl(other)}>
   <section class="hero">
     <p class="kicker">{serie.autrice}</p>
     <h1>{serie.titre[lang]}</h1>

@@ -9,13 +9,13 @@ Le contenu des épisodes n'est écrit dans aucune page. Il vit dans **`src/data/
 ```
 src/data/episodes.json  ──►  src/i18n.ts (lecture, tri, adresses)
                               │
-          ┌───────────────────┼─────────────────────┐
-          ▼                   ▼                     ▼
-  HomeView.astro       EpisodeView.astro     CreditsView.astro
-  (accueil, 6 cartes)  (1 page par épisode)  (crédits et licences)
-          │                   │
-          ▼                   ▼
-  /  et  /en/          /episodes/episode-N/  et  /en/episodes/episode-N/
+     ┌────────────────────┬───────┴────────────┬─────────────────────┐
+     ▼                    ▼                    ▼                     ▼
+IntroView.astro      HomeView.astro       EpisodeView.astro     CreditsView.astro
+(accueil immersif)   (liste, 6 cartes)    (1 page par épisode)  (crédits et licences)
+     │                    │                    │
+     ▼                    ▼                    ▼
+/  et  /en/          /episodes/           /episodes/episode-N/  (et /en/…)
 ```
 
 Une page d'épisode n'existe que parce qu'un épisode existe dans le JSON : `getStaticPaths()` parcourt la liste et crée une route par entrée, dans chaque langue. Ajouter un septième épisode, corriger un titre ou brancher l'audio français ne demande de toucher qu'au fichier de données.
@@ -47,7 +47,8 @@ src/
   data/episodes.json      le contenu (seule source de vérité)
   i18n.ts                 textes d'interface FR/EN, tri, adresses, formats de date et de durée
   layouts/Base.astro      en-tête, bascule de langue (hreflang), pied de page, lien d'évitement
-  components/             HomeView, EpisodeView, CreditsView (partagés par les deux langues)
+  components/             IntroView, HomeView, EpisodeView, CreditsView (partagés par les deux langues)
+  scripts/accueil.ts      animations de l'accueil (GSAP) : titre, vent, feuilles, regard d'Evana, musique
   pages/                  routes françaises (racine) et anglaises (/en/), toutes très courtes
   styles/global.css       direction artistique : palette, typographie, mise en page
 public/
@@ -61,7 +62,8 @@ public/
 - **Français par défaut, anglais sous `/en/`** ; chaque page déclare son équivalent dans l'autre langue (`hreflang`).
 - **Accessibilité** : langue déclarée sur chaque page et sur les passages en anglais, lien « Aller au contenu », textes alternatifs bilingues, focus visible, respect de « réduire les animations ».
 - **Sobriété** : images en WebP (150 à 200 Ko), audio chargé seulement quand on appuie sur lecture (`preload="none"`).
-- **À venir (sprints 2 et 3)** : calques animés au défilement (GSAP, Lenis), « Lire sans animation », polices allégées, mesures Lighthouse et Ecoindex, mise en ligne.
+- **L'accueil** (maquette de Sabine, `wireframes/`) : l'illustration est superposée trois fois (yeux fermés, mi-clos, ouverts) ; seuls les yeux changent, ce qui permet le clignement au survol et l'éveil au clic. Le vent est un filtre SVG (`feTurbulence` + `feDisplacementMap`) appliqué aux cheveux, le visage restant net grâce à un masque. Les feuilles volent dans un `canvas`. Tout s'arrête si l'appareil demande moins d'animations.
+- **À venir (sprints 2 et 3)** : calques animés au défilement de la page 1 (GSAP, Lenis), musique continue d'une page à l'autre, polices allégées, mesures Lighthouse et Ecoindex, mise en ligne.
 
 ## Commandes
 

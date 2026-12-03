@@ -1,7 +1,7 @@
 ---
 // Page d'un épisode, générée depuis episodes.json pour chaque langue.
 import Base from '../layouts/Base.astro';
-import { ui, serie, episodes, episodeUrl, homeUrl, duree, dateLongue, type Lang, type Episode } from '../i18n';
+import { ui, serie, episodes, episodeUrl, episodesListUrl, duree, dateLongue, type Lang, type Episode } from '../i18n';
 
 interface Props { lang: Lang; ep: Episode }
 const { lang, ep } = Astro.props;
@@ -50,8 +50,8 @@ const dureeAudio = ep.duree_audio[audioLang];
       </p>
 
       <nav class="suite" aria-label={lang === 'fr' ? 'Épisodes voisins' : 'Nearby episodes'}>
-        {prev ? <a rel="prev" href={episodeUrl(lang, prev.slug)}>← {t.previous}<span>{prev.titre[lang]}</span></a> : <a href={homeUrl(lang)}>← {t.backHome}</a>}
-        {next ? <a rel="next" href={episodeUrl(lang, next.slug)}>{t.next} →<span>{next.titre[lang]}</span></a> : <a href={homeUrl(lang)}>{t.backHome} →</a>}
+        {prev ? <a rel="prev" href={episodeUrl(lang, prev.slug)}>← {t.previous}<span>{prev.titre[lang]}</span></a> : <a href={episodesListUrl(lang)}>← {t.backHome}</a>}
+        {next ? <a rel="next" href={episodeUrl(lang, next.slug)}>{t.next} →<span>{next.titre[lang]}</span></a> : <a href={episodesListUrl(lang)}>{t.backHome} →</a>}
       </nav>
     </div>
   </article>

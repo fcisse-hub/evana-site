@@ -1,7 +1,7 @@
 ---
 // Mise en page commune à toutes les pages : en-tête, bascule de langue, pied de page.
 import '../styles/global.css';
-import { ui, serie, homeUrl, creditsUrl, type Lang } from '../i18n';
+import { ui, serie, homeUrl, creditsUrl, episodesListUrl, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
@@ -9,8 +9,9 @@ interface Props {
   description: string;
   altPath: string; // la même page dans l'autre langue
   accent?: string; // couleur de l'épisode
+  immersif?: boolean; // page plein écran, sans en-tête ni pied de page (l'accueil)
 }
-const { lang, title, description, altPath, accent = '#8A2A26' } = Astro.props;
+const { lang, title, description, altPath, accent = '#8A2A26', immersif = false } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === 'fr' ? 'en' : 'fr';
 const path = Astro.url.pathname;
@@ -29,21 +30,21 @@ const path = Astro.url.pathname;
     <link rel="alternate" hreflang={other} href={altPath} />
     <link rel="preload" href="/fonts/IMFellEnglish-Regular.ttf" as="font" type="font/ttf" crossorigin />
   </head>
-  <body style={`--accent: ${accent};`}>
+  <body style={`--accent: ${accent};`} class:list={{ immersif }}>
     <a class="skip" href="#contenu">{t.skip}</a>
-    <header class="site-header">
+    {!immersif && <header class="site-header">
       <a class="site-title" href={homeUrl(lang)}>{serie.titre[lang]}</a>
       <nav aria-label={lang === 'fr' ? 'Navigation principale' : 'Main navigation'}>
-        <a href={`${homeUrl(lang)}#episodes`}>{t.episodes}</a>
+        <a href={episodesListUrl(lang)}>{t.episodes}</a>
         <a href={creditsUrl(lang)}>{t.credits}</a>
         <a class="lang" href={altPath} hreflang={other} lang={other}>{t.otherLang}</a>
       </nav>
-    </header>
+    </header>}
     <main id="contenu">
       <slot />
     </main>
-    <footer class="site-footer">
+    {!immersif && <footer class="site-footer">
       <p>© 2017 à 2026 {serie.autrice} · JGC Blog</p>
-    </footer>
+    </footer>}
   </body>
 </html>

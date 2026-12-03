@@ -26,6 +26,17 @@ export const ui = {
     backHome: 'Retour aux épisodes',
     duration: 'Durée',
     audioUnsupported: 'Votre navigateur ne lit pas ce fichier audio.',
+    ebook: 'eBook',
+    langNav: 'Langue et lecture',
+    lire: 'Lire l\'histoire',
+    lireAide: 'Lire l\'histoire, avec la musique.',
+    ecouter: 'Écouter la podfic',
+    ecouterAide: 'Écouter l\'histoire lue par Sabine F. Cissé (podfic en anglais).',
+    decouvrir: 'Cliquez pour découvrir l\'histoire',
+    musiqueCouper: 'Couper la musique',
+    musiqueRemettre: 'Remettre la musique',
+    musiqueAide: 'La musique « Granular Silence » accompagne la lecture. Cliquez pour la couper ou la remettre.',
+    mentions: 'Mentions légales et crédits',
   },
   en: {
     langName: 'English',
@@ -47,6 +58,17 @@ export const ui = {
     backHome: 'Back to the episodes',
     duration: 'Length',
     audioUnsupported: 'Your browser cannot play this audio file.',
+    ebook: 'eBook',
+    langNav: 'Language and reading',
+    lire: 'Read the story',
+    lireAide: 'Read the story, with music.',
+    ecouter: 'Listen to the podfic',
+    ecouterAide: 'Listen to the story read by Sabine F. Cissé (podfic).',
+    decouvrir: 'Click to discover the story',
+    musiqueCouper: 'Turn the music off',
+    musiqueRemettre: 'Turn the music back on',
+    musiqueAide: 'The music, “Granular Silence”, comes with the reading. Click to turn it off or back on.',
+    mentions: 'Legal notice and credits',
   },
 } as const;
 
@@ -58,6 +80,7 @@ export type Episode = (typeof episodes)[number];
 /** Préfixe d'adresse de chaque langue : le français est à la racine. */
 export const base = (lang: Lang) => (lang === 'fr' ? '' : '/en');
 export const homeUrl = (lang: Lang) => `${base(lang)}/`;
+export const episodesListUrl = (lang: Lang) => `${base(lang)}/episodes/`;
 export const episodeUrl = (lang: Lang, slug: string) => `${base(lang)}/episodes/${slug}/`;
 export const creditsUrl = (lang: Lang) => `${base(lang)}/credits/`;
 

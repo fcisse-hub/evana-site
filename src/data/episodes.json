@@ -9,7 +9,22 @@
     "presentation": {
       "fr": "Evana naît au milieu d'un champ de blé, avec des cheveux rouges, pas roux, mais rouges. Pour tout un village, elle est la damnée. Six épisodes à lire et à écouter, de la naissance à la mer.",
       "en": "Evana is born in the middle of a cornfield, with hair that is red, not ginger, but red. To a whole town, she is cursed. Six episodes to read and listen to, from her birth to the sea."
-    }
+    },
+    "accueil": {
+      "bienvenue": { "fr": "Bienvenue dans", "en": "Welcome to" },
+      "signature": { "fr": "Une histoire de Sabine F. Cissé", "en": "A story by Sabine F. Cissé" },
+      "image": {
+        "yeux_fermes": "/images/accueil/evana-yeux-fermes.webp",
+        "yeux_mi_clos": "/images/accueil/evana-yeux-mi-clos.webp",
+        "yeux_ouverts": "/images/accueil/evana-yeux-ouverts.webp",
+        "alt": {
+          "fr": "Evana, les yeux fermés, ses longs cheveux rouges soulevés par le vent, des feuilles vertes et des feuilles d'automne prises dedans.",
+          "en": "Evana, eyes closed, her long red hair lifted by the wind, with green and autumn leaves caught in it."
+        }
+      }
+    },
+    "musique": { "src": "/audio/musique/granular-silence.mp3", "titre": "Granular Silence", "autrice": "Sabine F. Cissé" },
+    "ebook": { "fr": null, "en": null }
   },
   "version": "v2 du 03/12/2026 : bilingue. Titres anglais validés par Sabine le 02/11/2026 ; titres français et résumés proposés, à valider.",
   "titres_fr_valides": false,
