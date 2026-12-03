@@ -21,6 +21,10 @@ export function lancerAccueil() {
   }
   musique(racine);
   entrees(racine, yeux, calme);
+  if (!calme) {
+    inclinaisonLivre(racine.querySelector<HTMLElement>('.entree.livre'));
+    notesGramophone(racine.querySelector<HTMLElement>('.entree.gramophone'));
+  }
 }
 
 /* 1. « Welcome to The Chronicle of Evana », puis la signature en fondu. */
@@ -225,8 +229,60 @@ function entrees(racine: HTMLElement, yeux: ReturnType<typeof regard>, calme: bo
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // nouvel onglet : on laisse faire
       e.preventDefault();
       sessionStorage.setItem('evana-mode', lien.dataset.mode || 'lecture');
+      lien.classList.add('choisie'); // le livre reste ouvert, le gramophone continue de chanter
       yeux.ouvrir(calme);
       window.setTimeout(() => { window.location.href = lien.href; }, calme ? 300 : 1700);
     });
   });
+}
+
+/* 7. Le livre pivote vers le curseur, à gauche ou à droite, tant qu'il est survolé. */
+function inclinaisonLivre(lien: HTMLElement | null) {
+  const livre = lien?.querySelector<HTMLElement>('.livre-3d');
+  if (!lien || !livre || tactile()) return;
+  lien.addEventListener('pointermove', (e) => {
+    const r = lien.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    livre.style.setProperty('--ry', `${(px * 22).toFixed(1)}deg`);
+    livre.style.setProperty('--rx', `${(-py * 14 + 6).toFixed(1)}deg`);
+  });
+  lien.addEventListener('pointerleave', () => {
+    if (lien.classList.contains('choisie')) return;
+    livre.style.setProperty('--ry', '0deg');
+    livre.style.setProperty('--rx', '0deg');
+  });
+}
+
+/* 8. Des notes s'échappent du pavillon et s'envolent avec le vent ; plus nombreuses au survol. */
+function notesGramophone(lien: HTMLElement | null) {
+  const zone = lien?.querySelector<HTMLElement>('.notes');
+  if (!lien || !zone) return;
+  const formes = [
+    // croche
+    '<svg viewBox="0 0 20 30"><path d="M7 24a4.2 3.3-20 1 1-1.8-2.9V3l9 3.2v4.2L7.6 8z"/></svg>',
+    // deux croches liées
+    '<svg viewBox="0 0 30 30"><path d="M8 24a4 3.2-20 1 1-1.8-2.8V5L24 1v19.2a4 3.2-20 1 1-1.8-2.8V7.2L8 10.4z"/></svg>',
+    // noire
+    '<svg viewBox="0 0 16 30"><path d="M8 24a4.2 3.3-20 1 1-1.8-2.9V2H8z"/></svg>',
+  ];
+  let survol = false;
+  lien.addEventListener('pointerenter', () => { survol = true; });
+  lien.addEventListener('pointerleave', () => { survol = false; });
+  lien.addEventListener('focus', () => { survol = true; });
+  lien.addEventListener('blur', () => { survol = false; });
+
+  const lancer = () => {
+    const actif = survol || lien.classList.contains('choisie');
+    zone.insertAdjacentHTML('beforeend', formes[Math.floor(Math.random() * formes.length)]);
+    const note = zone.lastElementChild as SVGElement;
+    const t = gsap.utils.random(0.7, 1.25);
+    gsap.set(note, { scale: t, xPercent: -50, yPercent: -50 });
+    gsap.timeline({ onComplete: () => note.remove() })
+      .to(note, { opacity: actif ? 0.95 : 0.6, duration: 0.5 })
+      .to(note, { x: gsap.utils.random(70, 170), y: gsap.utils.random(-110, -40), rotation: gsap.utils.random(-25, 35), duration: gsap.utils.random(3, 4.2), ease: 'sine.out' }, 0)
+      .to(note, { opacity: 0, duration: 1.2 }, '-=1.2');
+    gsap.delayedCall(actif ? gsap.utils.random(0.25, 0.5) : gsap.utils.random(1.4, 2.4), lancer);
+  };
+  gsap.delayedCall(1.5, lancer);
 }

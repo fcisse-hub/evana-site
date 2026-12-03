@@ -56,67 +56,32 @@ const images = [
       <div class="entrees">
         <a class="entree livre" href={lire} data-mode="lecture">
           <span class="objet livre-objet" aria-hidden="true">
-            <span class="couverture"></span>
-            <span class="page page-gauche"></span>
-            <span class="page page-droite"></span>
-            <span class="feuille f1"></span>
-            <span class="feuille f2"></span>
-            <span class="feuille f3"></span>
-            <span class="tranche"></span>
+            <span class="livre-3d">
+              <img class="livre-ouvert" src="/images/accueil/livre-ouvert.webp" alt="" width="760" height="393" decoding="async" />
+              <span class="pages-qui-tournent">
+                <span class="page-tourne p1"></span><span class="page-tourne p2"></span><span class="page-tourne p3"></span>
+              </span>
+              <img class="livre-ferme" src="/images/accueil/livre-ferme.webp" alt="" width="600" height="686" decoding="async" />
+            </span>
           </span>
           <span class="etiquette">{t.lire}</span>
-          <span class="bulle" role="tooltip">{t.lireAide}</span>
+          <span class="sr-only">{t.lireAide}</span>
         </a>
 
         <p class="decouvrir">{t.decouvrir}</p>
 
-        <a class="entree platine" href={ecouter} data-mode="ecoute">
-          <span class="objet platine-objet" aria-hidden="true">
-            <svg class="platine-svg" viewBox="0 0 290 200" focusable="false">
-              <defs>
-                <linearGradient id="bois" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#3B2418" /><stop offset=".55" stop-color="#24150E" /><stop offset="1" stop-color="#150C08" />
-                </linearGradient>
-                <radialGradient id="rond" cx=".4" cy=".35" r=".75">
-                  <stop offset="0" stop-color="#B4343A" /><stop offset="1" stop-color="#5E1519" />
-                </radialGradient>
-                <clipPath id="clip-rond"><circle cx="100" cy="100" r="25" /></clipPath>
-              </defs>
-              <!-- socle en bois sombre, filets dorés -->
-              <rect class="socle" x="2" y="2" width="286" height="196" rx="10" fill="url(#bois)" />
-              <rect x="10" y="10" width="270" height="180" rx="6" fill="none" stroke="#C9A15F" stroke-opacity=".35" />
-              <circle cx="100" cy="100" r="89" fill="#0A0807" stroke="#C9A15F" stroke-opacity=".25" />
-              <!-- le disque qui tourne -->
-              <g class="disque-svg">
-                <circle cx="100" cy="100" r="85" fill="#121010" />
-                <g fill="none" stroke="#E8DCC4" stroke-opacity=".12" stroke-width=".6">
-                  <circle cx="100" cy="100" r="81" /><circle cx="100" cy="100" r="76" /><circle cx="100" cy="100" r="71" />
-                  <circle cx="100" cy="100" r="64" /><circle cx="100" cy="100" r="58" /><circle cx="100" cy="100" r="51" />
-                  <circle cx="100" cy="100" r="44" /><circle cx="100" cy="100" r="37" /><circle cx="100" cy="100" r="31" />
-                </g>
-                <path d="M100 100 L160 40 A85 85 0 0 1 178 64 Z" fill="#E8DCC4" fill-opacity=".07" />
-                <path d="M100 100 L40 160 A85 85 0 0 1 22 136 Z" fill="#E8DCC4" fill-opacity=".05" />
-                <circle cx="100" cy="100" r="25" fill="url(#rond)" />
-                {podficCouverture && <image href={podficCouverture} x="75" y="75" width="50" height="50" clip-path="url(#clip-rond)" preserveAspectRatio="xMidYMid slice" />}
-                {!podficCouverture && <text x="100" y="93" text-anchor="middle" class="rond-texte">Evana</text>}
-                <circle cx="100" cy="100" r="2.4" fill="#E8DCC4" />
-              </g>
-              <!-- bras de lecture, posé sur le disque -->
-              <circle cx="242" cy="46" r="17" fill="#2A1C15" stroke="#C9A15F" stroke-opacity=".6" />
-              <rect x="234" y="16" width="16" height="13" rx="2" fill="#2A1C15" stroke="#C9A15F" stroke-opacity=".6" />
-              <g fill="none" stroke="#E8DCC4" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M242 46 L210 138 L182 156" stroke-width="3.2" />
-                <circle cx="242" cy="46" r="5" stroke-width="1.6" />
-              </g>
-              <rect x="166" y="149" width="20" height="11" rx="2" transform="rotate(-33 176 154)" fill="#E8DCC4" />
-              <!-- réglages -->
-              <circle cx="262" cy="170" r="7" fill="#2A1C15" stroke="#C9A15F" stroke-opacity=".6" />
-              <path d="M262 165 L262 170" stroke="#E8DCC4" stroke-width="1.4" stroke-linecap="round" />
-              <path d="M222 178 h22 M222 172 h14" stroke="#C9A15F" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round" />
+        <a class="entree gramophone" href={ecouter} data-mode="ecoute">
+          <span class="objet gramo-objet" aria-hidden="true">
+            <img class="gramo" src="/images/accueil/gramophone.webp" alt="" width="540" height="813" decoding="async" />
+            <span class="disque-tourne"><span class="disque-reflet">{podficCouverture && <img class="disque-couverture" src={podficCouverture} alt="" />}</span></span>
+            <svg class="ondes" viewBox="0 0 100 100" focusable="false">
+              <circle class="onde o1" cx="49.2" cy="14.2" r="29" /><circle class="onde o2" cx="49.2" cy="14.2" r="29" />
+              <circle class="onde o3" cx="49.2" cy="14.2" r="29" /><circle class="onde o4" cx="49.2" cy="14.2" r="29" />
             </svg>
+            <span class="notes"></span>
           </span>
           <span class="etiquette">{t.ecouter}</span>
-          <span class="bulle" role="tooltip">{t.ecouterAide}</span>
+          <span class="sr-only">{t.ecouterAide}</span>
         </a>
       </div>
     </main>
@@ -205,50 +170,75 @@ const images = [
     display: grid; grid-template-columns: 1fr calc(var(--largeur-image) * .3) 1fr; align-items: end; gap: clamp(.5rem, 2vw, 2rem);
     width: 100%;
   }
-  .entree { position: relative; display: flex; flex-direction: column; align-items: center; gap: .7rem; text-decoration: none; color: var(--creme); width: clamp(9rem, 17vw, 15rem); }
+  .entree { position: relative; display: flex; flex-direction: column; align-items: center; gap: .7rem; text-decoration: none; color: var(--creme); width: clamp(9rem, 15vw, 14rem); }
   .livre { justify-self: end; grid-column: 1; }
-  .platine { justify-self: start; grid-column: 3; }
-  .objet { position: relative; display: block; width: 100%; aspect-ratio: 1.45; transition: transform .5s ease, filter .5s ease; filter: drop-shadow(0 1.2rem 1.6rem rgba(0, 0, 0, .7)); }
+  .gramophone { justify-self: start; grid-column: 3; }
+  .objet { position: relative; display: block; width: 100%; aspect-ratio: 1; transition: transform .5s ease, filter .5s ease; filter: drop-shadow(0 1.2rem 1.6rem rgba(0, 0, 0, .7)); }
   .entree:hover .objet, .entree:focus-visible .objet { transform: translateY(-6px) scale(1.03); filter: drop-shadow(0 1.6rem 2rem rgba(0, 0, 0, .8)) drop-shadow(0 0 1.4rem rgba(201, 161, 95, .18)); }
   .etiquette { font-family: "IM Fell English", serif; font-style: italic; font-size: 1.1rem; text-shadow: 0 2px 12px #000; }
   .decouvrir { position: absolute; left: 50%; bottom: clamp(1.1rem, 3vh, 1.9rem); transform: translateX(-50%); width: max-content; margin: 0; font-family: "IM Fell English", serif; font-style: italic; color: var(--creme-2); font-size: 1rem; text-align: center; text-shadow: 0 1px 3px #000, 0 2px 14px #000; }
 
-  /* Le vieux livre ouvert, aux pages de parchemin */
-  .livre-objet { perspective: 900px; }
-  .couverture { position: absolute; inset: 0; border-radius: 5px; background:
-      radial-gradient(ellipse at 30% 20%, rgba(255, 220, 170, .08), transparent 60%),
-      repeating-linear-gradient(115deg, rgba(0, 0, 0, .12) 0 2px, transparent 2px 6px),
-      linear-gradient(160deg, #3B2116, #1E100B 70%);
-    box-shadow: inset 0 0 0 3px #1A0D08, inset 0 0 0 5px rgba(201, 161, 95, .35); }
-  .page, .feuille { position: absolute; top: 7%; bottom: 7%; width: 44%; background:
-      linear-gradient(90deg, rgba(120, 85, 40, .25), transparent 18%, transparent 85%, rgba(120, 85, 40, .18)),
-      radial-gradient(ellipse at 40% 40%, #EFE2C4, #D9C49A 85%);
-  }
-  .page-gauche { left: 6%; border-radius: 3px 0 0 3px; box-shadow: -2px 0 0 #C7AF84, -4px 0 0 #B39A6F; }
-  .page-droite { right: 6%; border-radius: 0 3px 3px 0; box-shadow: 2px 0 0 #C7AF84, 4px 0 0 #B39A6F; }
-  .feuille { left: 50%; transform-origin: left center; transform: rotateY(0deg); backface-visibility: visible; border-radius: 0 3px 3px 0; opacity: 0; }
-  .tranche { position: absolute; top: 6%; bottom: 6%; left: calc(50% - 3px); width: 6px; background: linear-gradient(90deg, rgba(60, 35, 15, .5), rgba(0, 0, 0, .1), rgba(60, 35, 15, .5)); }
-  .livre:hover .feuille, .livre:focus-visible .feuille { animation: tourner-page 1.8s cubic-bezier(.45, .05, .35, 1) infinite; }
-  .livre .f2 { animation-delay: .6s !important; }
-  .livre .f3 { animation-delay: 1.2s !important; }
+  /* Le livre (aquarelles Firefly de Sabine) : fermé au repos ; au survol il pivote vers le curseur,
+     s'ouvre, et des pages de parchemin tachées tournent. */
+  .livre-objet { perspective: 800px; }
+  .livre-3d { position: absolute; inset: 0; transform-style: preserve-3d;
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s cubic-bezier(.2, .7, .3, 1); }
+  .livre-ferme { position: absolute; left: 11%; bottom: 2%; width: 78%; height: auto; transform-origin: 50% 100%;
+    transition: opacity .45s ease, transform .55s cubic-bezier(.3, .6, .3, 1); }
+  .livre-ouvert, .pages-qui-tournent { position: absolute; left: -6%; bottom: 10%; width: 112%; aspect-ratio: 760 / 393; }
+  .livre-ouvert { height: auto; opacity: 0; transform: scale(.82) translateY(6%); transition: opacity .4s ease .12s, transform .55s cubic-bezier(.3, .6, .3, 1) .08s; }
+  .pages-qui-tournent { perspective: 650px; opacity: 0; transition: opacity .3s ease; }
+  .page-tourne { position: absolute; left: 50.7%; top: 4%; width: 44%; height: 78%; transform-origin: 0 50%;
+    clip-path: polygon(0 0, 79% 1.5%, 100% 98%, 0 100%); opacity: 0;
+    background:
+      radial-gradient(circle at 68% 30%, transparent 9%, rgba(120, 72, 30, .22) 10%, rgba(120, 72, 30, .1) 12.5%, transparent 13.5%),
+      radial-gradient(ellipse 30% 22% at 28% 70%, rgba(168, 92, 60, .18), transparent 70%),
+      radial-gradient(ellipse 20% 16% at 80% 82%, rgba(140, 50, 50, .14), transparent 70%),
+      linear-gradient(90deg, rgba(110, 75, 35, .28), transparent 12%, transparent 88%, rgba(150, 110, 60, .2)),
+      radial-gradient(ellipse at 45% 45%, #FBF4E6, #F0E1C2 70%, #DCC294); }
+  .livre:hover .livre-ferme, .livre:focus-visible .livre-ferme, .livre.choisie .livre-ferme { opacity: 0; transform: translateY(-8%) rotateX(38deg) scale(1.05); }
+  .livre:hover .livre-ouvert, .livre:focus-visible .livre-ouvert, .livre.choisie .livre-ouvert { opacity: 1; transform: none; }
+  .livre:hover .pages-qui-tournent, .livre:focus-visible .pages-qui-tournent, .livre.choisie .pages-qui-tournent { opacity: 1; transition-delay: .45s; }
+  .livre:hover .page-tourne, .livre:focus-visible .page-tourne, .livre.choisie .page-tourne { animation: tourner-page 1.7s cubic-bezier(.45, .05, .35, 1) infinite; }
+  .livre .p1 { animation-delay: .55s !important; }
+  .livre .p2 { animation-delay: 1.1s !important; }
+  .livre .p3 { animation-delay: 1.65s !important; }
   @keyframes tourner-page {
-    0% { opacity: 1; transform: rotateY(0deg); filter: brightness(1); }
-    50% { filter: brightness(.75); }
-    92% { opacity: 1; transform: rotateY(-178deg); filter: brightness(.95); }
+    0% { opacity: 0; transform: rotateY(0deg); filter: brightness(1); }
+    6% { opacity: 1; }
+    50% { filter: brightness(.78); }
+    90% { opacity: 1; transform: rotateY(-176deg); filter: brightness(.95); }
     100% { opacity: 0; transform: rotateY(-180deg); }
   }
 
-  /* Le tourne-disque (SVG, d'après la référence de Sabine : vue de dessus) */
-  .platine-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .disque-svg { transform-box: fill-box; transform-origin: center; animation: tourner-disque 1.8s linear infinite; }
-  .rond-texte { font-family: "IM Fell English", serif; font-style: italic; font-size: 8px; fill: #EDE3D3; }
+  /* Le gramophone : le disque tourne, des ondes sortent du pavillon, des notes s'envolent avec le vent */
+  .gramo { position: absolute; left: 11%; bottom: 0; width: 78%; height: auto; }
+  .disque-tourne { position: absolute; left: 48.1%; top: 55.1%; width: 48%; aspect-ratio: 1; transform: translate(-50%, -50%) scaleY(.17); }
+  .disque-reflet { position: absolute; inset: 0; border-radius: 50%; mix-blend-mode: screen; animation: tourner-disque 1.8s linear infinite;
+    background:
+      conic-gradient(from 0deg, transparent 0 7%, rgba(255, 245, 225, .34) 11%, transparent 16% 49%, rgba(255, 245, 225, .24) 54%, transparent 59%),
+      repeating-radial-gradient(circle, transparent 0 3px, rgba(255, 255, 255, .05) 3px 4px); }
+  .disque-couverture { position: absolute; inset: 35%; width: 30%; height: 30%; border-radius: 50%; object-fit: cover; mix-blend-mode: normal; }
+  .ondes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; opacity: .7; transition: opacity .4s; filter: drop-shadow(0 0 3px rgba(235, 211, 160, .5)); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .onde { fill: none; stroke: #F2DDB0; stroke-width: 1.8; vector-effect: non-scaling-stroke; stroke-dasharray: 7 3 12 4 3 5;
+    transform-box: fill-box; transform-origin: center; opacity: 0; animation: onde 3.6s cubic-bezier(.2, .6, .4, 1) infinite; }
+  .o2 { animation-delay: .9s; } .o3 { animation-delay: 1.8s; } .o4 { animation-delay: 2.7s; }
+  @keyframes onde {
+    0% { transform: scale(.95) rotate(0deg); opacity: 0; }
+    12% { opacity: .85; }
+    100% { transform: scale(1.9) rotate(18deg); opacity: 0; }
+  }
+  .gramophone:hover .ondes, .gramophone:focus-visible .ondes, .gramophone.choisie .ondes { opacity: 1; }
+  .notes { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+  .notes :global(svg) { position: absolute; left: 49.2%; top: 14.2%; width: 11%; height: auto; fill: #EBD3A0; opacity: 0; }
   @keyframes tourner-disque { to { transform: rotate(360deg); } }
 
   /* Bulles d'aide, au survol et au clavier */
   .bulle { position: absolute; bottom: calc(100% + .6rem); left: 50%; transform: translate(-50%, 4px); width: max-content; max-width: 16rem;
     padding: .45rem .7rem; background: rgba(20, 16, 14, .92); border: 1px solid rgba(201, 161, 95, .4); border-radius: 3px;
     font-size: .92rem; line-height: 1.35; color: var(--creme); text-align: center; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
-  .entree:hover .bulle, .entree:focus-visible .bulle, .coin:hover .bulle, .coin:focus-visible .bulle { opacity: 1; transform: translate(-50%, 0); }
+  .coin:hover .bulle, .coin:focus-visible .bulle { opacity: 1; transform: translate(-50%, 0); }
 
   /* Coins du bas : musique et mentions légales */
   .coin { position: absolute; z-index: 5; bottom: clamp(.9rem, 2.5vh, 1.6rem); width: 2.7rem; height: 2.7rem; display: grid; place-items: center;
@@ -273,12 +263,12 @@ const images = [
     .decouvrir { position: static; transform: none; width: auto; grid-column: 1 / -1; grid-row: 1; margin: 0 auto .5rem; padding: .2rem .8rem; border-radius: 999px; background: rgba(11, 8, 7, .6); }
     .entree { width: 100%; max-width: 11rem; justify-self: center; }
     .livre { grid-column: 1; grid-row: 2; }
-    .platine { grid-column: 2; grid-row: 2; }
+    .gramophone { grid-column: 2; grid-row: 2; }
     .bulle { display: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .cheveux { filter: none; }
-    .disque-svg { animation: none; }
+    .disque-reflet, .onde, .page-tourne { animation: none; }
   }
 </style>
