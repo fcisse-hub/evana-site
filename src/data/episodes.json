@@ -1,0 +1,168 @@
+{
+  "serie": {
+    "titre": { "fr": "Les chroniques d'Evana", "en": "The Chronicle of Evana" },
+    "autrice": "Sabine F. Cissé",
+    "accroche": {
+      "fr": "Du jour de sa naissance au jour de sa mort, voici les chroniques d'Evana.",
+      "en": "From the day of her birth to the day of her death, this is the Chronicle of Evana."
+    },
+    "presentation": {
+      "fr": "Evana naît au milieu d'un champ de blé, avec des cheveux rouges, pas roux, mais rouges. Pour tout un village, elle est la damnée. Six épisodes à lire et à écouter, de la naissance à la mer.",
+      "en": "Evana is born in the middle of a cornfield, with hair that is red, not ginger, but red. To a whole town, she is cursed. Six episodes to read and listen to, from her birth to the sea."
+    }
+  },
+  "version": "v2 du 03/12/2026 : bilingue. Titres anglais validés par Sabine le 02/11/2026 ; titres français et résumés proposés, à valider.",
+  "titres_fr_valides": false,
+  "episodes": [
+    {
+      "id": "ch0",
+      "ordre": 1,
+      "slug": "episode-1",
+      "titre": { "en": "Born in the Cornfield", "fr": "Née dans les blés" },
+      "titre_blog": "The Chronicle of Evana",
+      "publie_le": "2017-10-24",
+      "url_blog": "https://journalistgeocultures.com/fictional-writing-digital-storytelling/the-chronicle-of-evana/",
+      "couleur": "#D4642A",
+      "saison": { "fr": "Été, fin juillet", "en": "Summer, late July" },
+      "age_evana": { "fr": "Naissance", "en": "Birth" },
+      "resume": {
+        "fr": "Fin juillet, sous un soleil qui calcine les nuages, Evana naît au milieu du champ de blé de monsieur Evans. Elle ne hurle pas, elle rugit, et sa mère meurt. Pour le village, elle sera à jamais la damnée aux cheveux rouges.",
+        "en": "At the end of July, under a sun that burns the clouds, Evana is born in Mister Evans's cornfield. She does not cry, she roars, and her mother dies. To the town, she will forever be the cursed red-haired child."
+      },
+      "image": {
+        "src": "/images/episodes/episode-1.webp",
+        "alt": {
+          "fr": "Dans un champ de blé doré sous un soleil brûlant, un vieil homme serre contre lui un bébé emmailloté dans une couverture orange ; des villageois l'entourent comme des ombres.",
+          "en": "In a golden cornfield under a burning sun, an old man holds a baby wrapped in an orange blanket; villagers stand around him like shadows."
+        }
+      },
+      "audio": { "en": "/audio/en/ep01_born-in-the-cornfield_en.m4a", "fr": null },
+      "duree_audio": { "en": 165, "fr": null }
+    },
+    {
+      "id": "ch1",
+      "ordre": 2,
+      "slug": "episode-2",
+      "titre": { "en": "The Daughter of Strife", "fr": "L'enfant de la discorde" },
+      "titre_blog": "The Daughter of Strife",
+      "publie_le": "2017-10-30",
+      "url_blog": "https://journalistgeocultures.com/2017/10/30/the-daughter-of-strife-the-chronicle-of-evana-part-2/",
+      "couleur": "#4A5568",
+      "saison": { "fr": "Automne, brume et pluie", "en": "Autumn, fog and rain" },
+      "age_evana": { "fr": "Enfance et adolescence", "en": "Childhood and adolescence" },
+      "resume": {
+        "fr": "Élevée par madame Anderson, qui la déteste, Evana grandit derrière des rideaux noirs. À l'école, on l'appelle le démon aux cheveux écarlates. Elle rêve de tourbillons et d'ailes rouges, et garde en secret la photo de sa mère.",
+        "en": "Raised by Mrs Anderson, who hates her, Evana grows up behind black curtains. At school, they call her the red-haired demon. She dreams of twirling until her hair turns into wings, and keeps a secret picture of her mama."
+      },
+      "image": {
+        "src": "/images/episodes/episode-2.webp",
+        "alt": {
+          "fr": "Evana adolescente, cheveux rouge cerise et frange, vêtue de noir, se retourne par-dessus son épaule d'un regard méfiant, devant des feuilles d'automne.",
+          "en": "Teenage Evana, cherry-red hair with bangs, dressed in black, glances back over her shoulder with a wary look, against autumn leaves."
+        }
+      },
+      "audio": { "en": "/audio/en/ep02_the-daughter-of-strife_en.m4a", "fr": null },
+      "duree_audio": { "en": 328, "fr": null }
+    },
+    {
+      "id": "ch2",
+      "ordre": 3,
+      "slug": "episode-3",
+      "titre": { "en": "Stone Cold", "fr": "Cœur de pierre" },
+      "titre_blog": "Stone Cold",
+      "publie_le": "2017-12-18",
+      "url_blog": "https://journalistgeocultures.com/2017/12/18/stone-cold-the-chronicle-of-evana-part-3/",
+      "couleur": "#9BB5CE",
+      "saison": { "fr": "Hiver, puis l'équinoxe de printemps", "en": "Winter, then the spring equinox" },
+      "age_evana": { "fr": "15 ans", "en": "Age 15" },
+      "resume": {
+        "fr": "Un hiver, Tobias la regarde dans les yeux et l'appelle sa pensée sans repos. Trois mois, les plus beaux de sa vie. Au printemps, Tobias meurt, et le village l'accuse.",
+        "en": "One winter, Tobias looks her in the eyes and calls her his unquiet thought. Three months, the best of her life. In spring, Tobias dies, and the town blames her."
+      },
+      "image": {
+        "src": "/images/episodes/episode-3.webp",
+        "alt": {
+          "fr": "Evana, les yeux pleins de larmes, se retourne par-dessus son épaule.",
+          "en": "Evana, her eyes full of tears, looks back over her shoulder."
+        }
+      },
+      "audio": { "en": "/audio/en/ep03_stone-cold_en.m4a", "fr": null },
+      "duree_audio": { "en": 329, "fr": null }
+    },
+    {
+      "id": "ch3",
+      "ordre": 4,
+      "slug": "episode-4",
+      "titre": { "en": "The World Breaker Is a Woman", "fr": "Celle qui brise le monde est une femme" },
+      "titre_blog": "The World Breaker Is a Woman",
+      "publie_le": "2018-02-12",
+      "url_blog": "https://journalistgeocultures.com/2018/02/12/the-world-breaker-is-a-woman-the-chronicle-of-evana-part-4/",
+      "couleur": "#8B1A1A",
+      "saison": { "fr": "Début de l'été", "en": "Early summer" },
+      "age_evana": { "fr": "17 ans", "en": "Age 17" },
+      "resume": {
+        "fr": "Après l'enterrement, Evana se terre, puis sa colère devient un brasier. Un matin, elle fait son sac, tient tête à madame Anderson et part sans se retourner.",
+        "en": "After the funeral, Evana hides away until her anger becomes a roaring fire. One morning, she packs her bag, stands up to Mrs Anderson and leaves without looking back."
+      },
+      "image": {
+        "src": "/images/episodes/episode-4.webp",
+        "alt": {
+          "fr": "Evana à 17 ans, drapée dans un long manteau noir, un vieux sac au dos, le menton levé.",
+          "en": "Evana at seventeen, wrapped in a long black coat, an old backpack on her shoulders, chin held high."
+        }
+      },
+      "audio": { "en": "/audio/en/ep04_the-world-breaker-is-a-woman_en.m4a", "fr": null },
+      "duree_audio": { "en": 528, "fr": null }
+    },
+    {
+      "id": "ch4",
+      "ordre": 5,
+      "slug": "episode-5",
+      "titre": { "en": "Veni. Vidi. Amavi.", "fr": "Veni, Vidi, Amavi" },
+      "titre_blog": "Veni. Vidi. Amavi.",
+      "publie_le": "2018-04-10",
+      "url_blog": "https://journalistgeocultures.com/2018/04/10/veni-vidi-amadi-the-chronicle-of-evana-part-5/",
+      "couleur": "#C9853A",
+      "saison": { "fr": "Plus d'un an de voyage, jusqu'en juillet", "en": "More than a year on the road, until July" },
+      "age_evana": { "fr": "19 ans", "en": "Age 19" },
+      "resume": {
+        "fr": "Pendant plus d'un an, Evana parcourt les États-Unis, écoute les vieux, joue avec les enfants et aime le monde entier. Le premier jour de juillet, elle arrive à Anacortes et voit la mer pour la première fois.",
+        "en": "For more than a year, Evana travels across the States, listens to the elders, plays with children and loves the whole world. On the first day of July, she reaches Anacortes and sees the sea for the first time."
+      },
+      "image": {
+        "src": "/images/episodes/episode-5.webp",
+        "alt": {
+          "fr": "Evana à 19 ans sourit doucement, une écharpe rouge sur son manteau noir.",
+          "en": "Evana at nineteen smiles softly, a red scarf over her black coat."
+        }
+      },
+      "audio": { "en": "/audio/en/ep05_veni-vidi-amavi_en.m4a", "fr": null },
+      "duree_audio": { "en": 273, "fr": null }
+    },
+    {
+      "id": "ch5",
+      "ordre": 6,
+      "slug": "episode-6",
+      "titre": { "en": "The Girl of a Thousand Masks", "fr": "La fille aux mille masques" },
+      "titre_blog": "The Girl Of A Thousand Masks",
+      "publie_le": "2018-06-25",
+      "url_blog": "https://journalistgeocultures.com/2018/06/25/the-girl-of-a-thousand-masks-the-chronicle-of-evana-final-part/",
+      "couleur": "#2A7090",
+      "saison": { "fr": "Été à Anacortes, puis les années", "en": "Summer in Anacortes, then the years" },
+      "age_evana": { "fr": "25 ans", "en": "Age 25" },
+      "resume": {
+        "fr": "À Anacortes, Evana trouve son premier foyer et rencontre Elliot, au sourire benêt. Il lui faudra trois ans pour laisser tomber ses mille masques.",
+        "en": "In Anacortes, Evana finds her first home and meets Elliot and his goofy grin. It will take her three years to let her thousand masks fall."
+      },
+      "image": {
+        "src": "/images/episodes/episode-6.webp",
+        "alt": {
+          "fr": "Evana, en robe rouge et gilet crème, tient son bébé aux cheveux rouges devant une fenêtre ouverte sur le port d'Anacortes.",
+          "en": "Evana, in a red dress and a cream cardigan, holds her red-haired baby by a window overlooking the harbor of Anacortes."
+        }
+      },
+      "audio": { "en": "/audio/en/ep06_the-girl-of-a-thousand-masks_en.m4a", "fr": null },
+      "duree_audio": { "en": 472, "fr": null }
+    }
+  ]
+}
