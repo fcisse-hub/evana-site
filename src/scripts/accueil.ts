@@ -33,29 +33,59 @@ function apparitionTitre(calme: boolean) {
     .from('.accueil .entree, .accueil .decouvrir', { autoAlpha: 0, y: 16, duration: 1.4, stagger: 0.25 }, '-=1.2');
 }
 
-/* 2. Les yeux : trois images identiques sauf les yeux, superposées. */
+/* 2. Les yeux : trois images identiques sauf les yeux, superposées.
+      Survol du livre ou du disque : elle ouvre les yeux (et cligne de temps en temps).
+      Le curseur s'en va : elle les referme. Clic : ils restent ouverts. */
 function regard(racine: HTMLElement) {
   const mi = racine.querySelectorAll<HTMLElement>('.yeux-mi-clos');
   const ouverts = racine.querySelectorAll<HTMLElement>('.yeux-ouverts');
-  let enCours: gsap.core.Timeline | null = null;
+  let anim: gsap.core.Timeline | null = null;
+  let clignement: gsap.core.Tween | null = null;
+  let fermeture: number | undefined;
+  const eveillee = () => racine.dataset.etat === 'eveillee';
 
   const cligner = () => {
-    if (racine.dataset.etat !== 'endormie' || enCours?.isActive()) return;
-    enCours = gsap.timeline()
-      .to(mi, { opacity: 1, duration: 0.12 })
-      .to(ouverts, { opacity: 1, duration: 0.14 })
-      .to(ouverts, { opacity: 0, duration: 0.16 }, '+=0.45')
-      .to(mi, { opacity: 0, duration: 0.18 }, '+=0.05');
+    if (racine.dataset.etat !== 'regarde') return;
+    anim = gsap.timeline()
+      .to(ouverts, { opacity: 0, duration: 0.07 })
+      .to(mi, { opacity: 0, duration: 0.06 })
+      .to(mi, { opacity: 1, duration: 0.08 }, '+=0.05')
+      .to(ouverts, { opacity: 1, duration: 0.1 });
+    clignement = gsap.delayedCall(gsap.utils.random(2.8, 5), cligner);
+  };
+  const regarder = () => {
+    window.clearTimeout(fermeture);
+    if (eveillee() || racine.dataset.etat === 'regarde') return;
+    racine.dataset.etat = 'regarde';
+    anim?.kill(); clignement?.kill();
+    anim = gsap.timeline()
+      .to(mi, { opacity: 1, duration: 0.16 })
+      .to(ouverts, { opacity: 1, duration: 0.22, ease: 'power1.out' });
+    clignement = gsap.delayedCall(gsap.utils.random(2.5, 4), cligner);
+  };
+  // petit délai : passer du livre au disque ne lui fait pas fermer les yeux
+  const fermer = () => {
+    if (eveillee()) return;
+    window.clearTimeout(fermeture);
+    fermeture = window.setTimeout(() => {
+      if (eveillee()) return;
+      racine.dataset.etat = 'endormie';
+      anim?.kill(); clignement?.kill();
+      anim = gsap.timeline()
+        .to(ouverts, { opacity: 0, duration: 0.28, ease: 'power1.in' })
+        .to(mi, { opacity: 0, duration: 0.32 }, '+=0.05');
+    }, 220);
   };
   const ouvrir = (calme: boolean) => {
+    window.clearTimeout(fermeture);
     racine.dataset.etat = 'eveillee';
-    enCours?.kill();
-    if (calme) { gsap.set(ouverts, { opacity: 1 }); return; }
+    anim?.kill(); clignement?.kill();
+    if (calme) { gsap.set([mi, ouverts], { opacity: 1 }); return; }
     gsap.timeline()
-      .to(mi, { opacity: 1, duration: 0.25 })
-      .to(ouverts, { opacity: 1, duration: 0.5, ease: 'power1.inOut' });
+      .to(mi, { opacity: 1, duration: 0.2 })
+      .to(ouverts, { opacity: 1, duration: 0.4, ease: 'power1.inOut' });
   };
-  return { cligner, ouvrir };
+  return { regarder, fermer, ouvrir };
 }
 
 /* 3. Le vent dans les cheveux : un souffle SVG qui varie, avec des rafales. */
@@ -181,12 +211,15 @@ function musique(racine: HTMLElement) {
   });
 }
 
-/* 6. Le livre et le tourne-disque : Evana cligne au survol, ouvre les yeux au clic. */
+/* 6. Le livre et le tourne-disque : Evana ouvre les yeux au survol, les referme quand on s'en va,
+      et les garde ouverts au clic. */
 function entrees(racine: HTMLElement, yeux: ReturnType<typeof regard>, calme: boolean) {
   racine.querySelectorAll<HTMLAnchorElement>('.entree').forEach((lien) => {
     if (!calme) {
-      lien.addEventListener('pointerenter', () => { if (!tactile()) yeux.cligner(); });
-      lien.addEventListener('focus', () => yeux.cligner());
+      lien.addEventListener('pointerenter', () => { if (!tactile()) yeux.regarder(); });
+      lien.addEventListener('pointerleave', () => { if (!tactile()) yeux.fermer(); });
+      lien.addEventListener('focus', () => yeux.regarder());
+      lien.addEventListener('blur', () => yeux.fermer());
     }
     lien.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // nouvel onglet : on laisse faire
