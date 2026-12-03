@@ -37,6 +37,7 @@ export const ui = {
     musiqueRemettre: 'Remettre la musique',
     musiqueAide: 'La musique « Granular Silence » accompagne la lecture. Cliquez pour la couper ou la remettre.',
     mentions: 'Mentions légales et crédits',
+    fermer: 'Fermer',
     couverturePodfic: 'Couverture de la podfic : un diable blanc et doux dans les cheveux rouges d\'Evana, qui se tient au cœur de sa silhouette.',
   },
   en: {
@@ -70,6 +71,7 @@ export const ui = {
     musiqueRemettre: 'Turn the music back on',
     musiqueAide: 'The music, “Granular Silence”, comes with the reading. Click to turn it off or back on.',
     mentions: 'Legal notice and credits',
+    fermer: 'Close',
     couverturePodfic: 'Podfic cover: a gentle white devil in Evana\'s red hair, with Evana standing at its heart.',
   },
 } as const;

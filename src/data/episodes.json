@@ -24,6 +24,30 @@
       }
     },
     "musique": { "src": "/audio/musique/granular-silence.mp3", "titre": "Granular Silence", "autrice": "Sabine F. Cissé" },
+    "prologue": {
+      "titre": { "fr": "Prologue", "en": "Prologue" },
+      "paragraphes": {
+        "fr": [
+          "Evana naît dans le champ de blé de monsieur Evans. Elle rugit contre le monde pendant que sa mère murmure son dernier souffle.",
+          "Les cheveux d’Evana sont rouges, pas roux, mais rouges. Si rouges que certains l’appellent démon et menacent de vérifier si son sang est aussi rouge que ses cheveux.",
+          "Le cœur d’Evana est plein de couleurs, mais elle ne sait pas comment cesser d’être bleue. Elle n’a pas de maman, elle n’a pas de papa, et elle trouve le monde et les gens gris.",
+          "Elle est curieuse mais étrange, maladroite avec les autres mais ouverte. On la dit brisée ; elle rêve d’un tatouage qui dirait : insolite.",
+          "Du jour de sa naissance au jour de sa mort, voici les chroniques d’Evana."
+        ],
+        "en": [
+          "Evana was born in Mister Evans’s cornfield, screaming at the world while her mother whispered her last breath.",
+          "Evana’s hair is red, so red that some people called her demon and threatened to see if her blood is as red as her hair.",
+          "Evana’s heart is full of colors, but she doesn’t know how to stop being blue. She has no mama, she has no papa, and she thinks the world and the people in it are gray.",
+          "She is curious but weird, socially inadequate but open. People call her broken; she wants to get a tattoo that says unusual.",
+          "From the day of her birth to the day of her death, this is the Chronicle of Evana."
+        ]
+      },
+      "edition": {
+        "fr": "Imaginée en 2016, publiée épisode après épisode sur JGC Blog en 2017 et 2018, l’histoire revient ici en six épisodes, illustrée et mise en mouvement. Lisez-la en musique, ou écoutez-la, lue de ma voix.",
+        "en": "First imagined in 2016 and published episode by episode on JGC Blog in 2017 and 2018, the story comes back here in six episodes, illustrated and set in motion. Read it with music, or listen to it, read in my own voice."
+      },
+      "valide": false
+    },
     "ebook": { "fr": null, "en": null },
     "podfic_couverture": { "en": "/images/podfic-couverture-en.webp", "fr": "/images/podfic-couverture-fr.webp" }
   },

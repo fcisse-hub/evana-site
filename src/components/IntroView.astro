@@ -15,6 +15,7 @@ const premier = episodes[0];
 const lire = `${episodeUrl(lang, premier.slug)}?mode=lecture`;
 const ecouter = `${episodeUrl(lang, premier.slug)}?mode=ecoute`;
 const ebook = serie.ebook[lang];
+const pro = serie.prologue;
 const images = [
   { cls: 'yeux-fermes', src: a.image.yeux_fermes },
   { cls: 'yeux-mi-clos', src: a.image.yeux_mi_clos },
@@ -44,6 +45,8 @@ const images = [
     </div>
 
     <nav class="barre" aria-label={t.langNav}>
+      <button class="lien-prologue" type="button" aria-haspopup="dialog" aria-controls="prologue">{pro.titre[lang]}</button>
+      <span class="separateur" aria-hidden="true">❦</span>
       <a href={homeUrl('fr')} hreflang="fr" lang="fr" aria-current={lang === 'fr' ? 'page' : undefined}>FR</a>
       <a href={homeUrl('en')} hreflang="en" lang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
       {ebook && <a href={ebook}>{t.ebook}</a>}
@@ -104,6 +107,14 @@ const images = [
       <span class="bulle" role="tooltip">{t.mentions}</span>
     </a>
 
+    <dialog id="prologue" class="prologue" aria-labelledby="prologue-titre">
+      <button class="prologue-fermer" type="button" aria-label={t.fermer}>×</button>
+      <h2 id="prologue-titre">{pro.titre[lang]}</h2>
+      {pro.paragraphes[lang].map((p, i, tous) => <p class:list={['prologue-texte', { premier: i === 0, refrain: i === tous.length - 1 }]}>{p}</p>)}
+      <p class="prologue-edition">{pro.edition[lang]}</p>
+      <p class="prologue-signature">{serie.autrice}</p>
+    </dialog>
+
     <audio class="musique-audio" src={serie.musique.src} preload="none" loop></audio>
   </div>
 </Base>
@@ -151,11 +162,32 @@ const images = [
   /* Barre du haut */
   .barre {
     position: relative; z-index: 5; display: flex; justify-content: flex-end; gap: 1.4rem;
-    padding: 1.1rem clamp(1rem, 4vw, 3rem); font-family: "IM Fell English", serif; font-size: 1.05rem; letter-spacing: .08em;
+    padding: 1.1rem clamp(1rem, 4vw, 3rem); font-family: "IM Fell English", serif; font-size: clamp(1.1rem, .9rem + .5vw, 1.4rem); letter-spacing: .08em; align-items: baseline;
   }
   .barre a { text-decoration: none; color: var(--creme-2); padding: .2rem .1rem; }
   .barre a[aria-current="page"] { color: var(--creme); border-bottom: 1px solid var(--or); }
   .barre a:hover, .barre a:focus-visible { color: #fff; }
+  .lien-prologue { background: none; border: 0; padding: .2rem .1rem; cursor: pointer; font: inherit; font-style: italic; letter-spacing: .04em; color: var(--creme);
+    background-image: linear-gradient(var(--or), var(--or)); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .4s ease, color .3s; }
+  .lien-prologue:hover, .lien-prologue:focus-visible { background-size: 100% 1px; color: #fff; }
+  .separateur { color: var(--or); opacity: .7; }
+
+  /* Le prologue : un panneau sombre qui glisse depuis la gauche, par-dessus l'illustration */
+  .prologue { box-sizing: border-box; margin: 0; padding: clamp(2.5rem, 7vh, 4.5rem) clamp(1.6rem, 4vw, 3.4rem) 2.5rem; border: 0; border-right: 1px solid color-mix(in srgb, var(--or) 45%, transparent);
+    width: min(36rem, 100vw); height: 100svh; max-height: none; position: fixed; inset: 0 auto 0 0; overflow-y: auto;
+    background: linear-gradient(100deg, rgba(14, 10, 8, .96), rgba(20, 14, 11, .9)); color: var(--creme);
+    opacity: 0; transform: translateX(-2rem); transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .3, 1), overlay .6s allow-discrete, display .6s allow-discrete; }
+  .prologue[open] { opacity: 1; transform: none; }
+  @starting-style { .prologue[open] { opacity: 0; transform: translateX(-2rem); } }
+  .prologue::backdrop { background: rgba(8, 5, 4, .35); backdrop-filter: blur(3px); }
+  .prologue h2 { font-family: "IM Fell French Canon", "IM Fell English", serif; font-size: clamp(2.4rem, 1.8rem + 2vw, 3.4rem); color: var(--creme); margin: 0 0 1.6rem; }
+  .prologue-texte { margin: 0 0 1.1rem; font-size: clamp(1.1rem, 1rem + .3vw, 1.25rem); line-height: 1.7; color: var(--creme); }
+  .prologue-texte.premier::first-letter { float: left; font-family: "IM Fell French Canon", serif; font-size: 4.1em; line-height: .82; margin: .06em .12em 0 0; color: var(--cerise); }
+  .prologue-texte.refrain { font-family: "IM Fell English", serif; font-style: italic; font-size: clamp(1.25rem, 1.1rem + .4vw, 1.45rem); color: var(--or); margin-top: 1.6rem; }
+  .prologue-edition { margin: 2rem 0 0; padding-top: 1.4rem; border-top: 1px solid color-mix(in srgb, var(--or) 30%, transparent); color: var(--creme-2); font-size: 1.02rem; line-height: 1.65; }
+  .prologue-signature { margin: 1rem 0 0; font-family: "IM Fell English", serif; font-style: italic; color: var(--creme-2); text-align: right; }
+  .prologue-fermer { position: absolute; top: 1rem; right: 1.2rem; background: none; border: 0; color: var(--creme-2); font-size: 2.2rem; line-height: 1; cursor: pointer; padding: .2rem .5rem; }
+  .prologue-fermer:hover, .prologue-fermer:focus-visible { color: #fff; }
 
   /* Titre */
   .titre { position: relative; z-index: 4; padding: clamp(.5rem, 4vh, 3rem) clamp(1.2rem, 7vw, 6rem) 0; display: flex; flex-direction: column; min-height: 0; }
@@ -175,7 +207,7 @@ const images = [
   .gramophone { justify-self: start; grid-column: 3; }
   .objet { position: relative; display: block; width: 100%; aspect-ratio: 1; transition: transform .5s ease, filter .5s ease; filter: drop-shadow(0 1.2rem 1.6rem rgba(0, 0, 0, .7)); }
   .entree:hover .objet, .entree:focus-visible .objet { transform: translateY(-6px) scale(1.03); filter: drop-shadow(0 1.6rem 2rem rgba(0, 0, 0, .8)) drop-shadow(0 0 1.4rem rgba(201, 161, 95, .18)); }
-  .etiquette { font-family: "IM Fell English", serif; font-style: italic; font-size: 1.1rem; text-shadow: 0 2px 12px #000; }
+  .etiquette { font-family: "IM Fell English", serif; font-style: italic; font-size: clamp(1.25rem, .85rem + 1vw, 1.8rem); line-height: 1.2; text-align: center; text-shadow: 0 1px 3px #000, 0 2px 14px #000; }
   .decouvrir { position: absolute; left: 50%; bottom: clamp(1.1rem, 3vh, 1.9rem); transform: translateX(-50%); width: max-content; margin: 0; font-family: "IM Fell English", serif; font-style: italic; color: var(--creme-2); font-size: 1rem; text-align: center; text-shadow: 0 1px 3px #000, 0 2px 14px #000; }
 
   /* Le livre (aquarelles Firefly de Sabine) : fermé au repos ; au survol il pivote vers le curseur,
@@ -249,6 +281,8 @@ const images = [
     .livre { grid-column: 1; grid-row: 2; }
     .gramophone { grid-column: 2; grid-row: 2; }
     .bulle { display: none; }
+    .etiquette { font-size: 1.2rem; }
+    .barre { gap: .9rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {

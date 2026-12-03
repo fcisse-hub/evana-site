@@ -20,6 +20,7 @@ export function lancerAccueil() {
     feuilles(racine.querySelector<HTMLCanvasElement>('.feuilles'));
   }
   musique(racine);
+  prologue(racine);
   entrees(racine, yeux, calme);
   if (!calme) {
     inclinaisonLivre(racine.querySelector<HTMLElement>('.entree.livre'));
@@ -318,4 +319,18 @@ function feuilleter(lien: HTMLElement | null) {
   lien.addEventListener('pointerleave', arreter);
   lien.addEventListener('blur', arreter);
   lien.addEventListener('click', demarrer);
+}
+
+/* 10. Le prologue : un panneau (dialog natif : la touche Échap et le focus sont gérés par le navigateur). */
+function prologue(racine: HTMLElement) {
+  const panneau = racine.querySelector<HTMLDialogElement>('#prologue');
+  const bouton = racine.querySelector<HTMLButtonElement>('.lien-prologue');
+  if (!panneau || !bouton) return;
+  bouton.addEventListener('click', () => panneau.showModal());
+  panneau.querySelector('.prologue-fermer')?.addEventListener('click', () => panneau.close());
+  // un clic en dehors du panneau le referme
+  panneau.addEventListener('click', (e) => {
+    const r = panneau.getBoundingClientRect();
+    if (e.clientX > r.right || e.clientX < r.left || e.clientY < r.top || e.clientY > r.bottom) panneau.close();
+  });
 }
