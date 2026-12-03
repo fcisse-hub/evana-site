@@ -41,9 +41,7 @@ const path = Astro.url.pathname;
         <a class="lang" href={altPath} hreflang={other} lang={other}>{t.otherLang}</a>
       </nav>
     </header>}
-    <main id="contenu">
-      <slot />
-    </main>
+    {immersif ? <slot /> : <main id="contenu"><slot /></main>}
     {!immersif && <footer class="site-footer">
       <p>© 2017 à 2026 {serie.autrice} · JGC Blog</p>
     </footer>}
