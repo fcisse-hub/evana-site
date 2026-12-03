@@ -3,8 +3,11 @@
 
 @font-face { font-family: "IM Fell English"; src: url("/fonts/IMFellEnglish-Regular.ttf") format("truetype"); font-display: swap; }
 @font-face { font-family: "IM Fell English"; font-style: italic; src: url("/fonts/IMFellEnglish-Italic.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "EB Garamond"; src: url("/fonts/EBGaramond-VariableFont_wght.ttf") format("truetype"); font-weight: 400 800; font-display: swap; }
-@font-face { font-family: "EB Garamond"; font-style: italic; src: url("/fonts/EBGaramond-Italic-VariableFont_wght.ttf") format("truetype"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "IM Fell French Canon"; src: url("/fonts/IMFellFrenchCanon-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "IM Fell French Canon"; font-style: italic; src: url("/fonts/IMFellFrenchCanon-Italic.ttf") format("truetype"); font-display: swap; }
+/* Texte de l'histoire : la police de Bear and Scarf (Source Serif, Adobe, licence OFL), version 4. */
+@font-face { font-family: "Source Serif 4"; src: url("/fonts/SourceSerif4-VariableFont.ttf") format("truetype"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; font-style: italic; src: url("/fonts/SourceSerif4-Italic-VariableFont.ttf") format("truetype"); font-weight: 200 900; font-display: swap; }
 
 :root {
   --nuit: #14100E;
@@ -28,9 +31,10 @@ body {
     var(--nuit);
   background-attachment: fixed;
   color: var(--creme);
-  font-family: "EB Garamond", Georgia, serif;
-  font-size: clamp(1.1rem, 1rem + .35vw, 1.3rem);
-  line-height: 1.6;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-optical-sizing: auto;
+  font-size: clamp(1.05rem, .98rem + .3vw, 1.22rem);
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; height: auto; display: block; }
@@ -39,6 +43,7 @@ a:hover { color: #fff; text-decoration-color: var(--or); }
 :focus-visible { outline: 2px solid var(--or); outline-offset: 4px; border-radius: 2px; }
 
 h1, h2, h3, .site-title, .numero, .kicker { font-family: "IM Fell English", Georgia, serif; font-weight: normal; }
+h1, .nom { font-family: "IM Fell French Canon", "IM Fell English", Georgia, serif; }
 h1 { font-size: clamp(2.6rem, 2rem + 4vw, 5.2rem); line-height: 1; margin: .2em 0 .3em; letter-spacing: .01em; }
 h2 { font-size: clamp(1.7rem, 1.4rem + 1.4vw, 2.5rem); margin: 0 0 1.2rem; }
 h3 { font-size: 1.6rem; line-height: 1.15; margin: .1em 0 .3em; }

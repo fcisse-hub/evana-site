@@ -54,7 +54,7 @@ src/
 public/
   audio/en/               podfic anglaise (6 épisodes finaux)
   images/episodes/        illustrations en WebP, sans métadonnées
-  fonts/                  IM Fell English et EB Garamond (licence OFL, fichiers de licence joints)
+  fonts/                  IM Fell English, IM Fell French Canon (titres), Source Serif 4 (texte, la police de Bear and Scarf) ; licence OFL, fichiers joints
 ```
 
 ## Choix techniques
