@@ -1,0 +1,49 @@
+---
+// Mise en page commune à toutes les pages : en-tête, bascule de langue, pied de page.
+import '../styles/global.css';
+import { ui, serie, homeUrl, creditsUrl, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  altPath: string; // la même page dans l'autre langue
+  accent?: string; // couleur de l'épisode
+}
+const { lang, title, description, altPath, accent = '#8A2A26' } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={serie.autrice} />
+    <meta name="theme-color" content="#14100E" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" hreflang={lang} href={path} />
+    <link rel="alternate" hreflang={other} href={altPath} />
+    <link rel="preload" href="/fonts/IMFellEnglish-Regular.ttf" as="font" type="font/ttf" crossorigin />
+  </head>
+  <body style={`--accent: ${accent};`}>
+    <a class="skip" href="#contenu">{t.skip}</a>
+    <header class="site-header">
+      <a class="site-title" href={homeUrl(lang)}>{serie.titre[lang]}</a>
+      <nav aria-label={lang === 'fr' ? 'Navigation principale' : 'Main navigation'}>
+        <a href={`${homeUrl(lang)}#episodes`}>{t.episodes}</a>
+        <a href={creditsUrl(lang)}>{t.credits}</a>
+        <a class="lang" href={altPath} hreflang={other} lang={other}>{t.otherLang}</a>
+      </nav>
+    </header>
+    <main id="contenu">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>© 2017 à 2026 {serie.autrice} · JGC Blog</p>
+    </footer>
+  </body>
+</html>

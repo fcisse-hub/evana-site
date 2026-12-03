@@ -1,0 +1,111 @@
+/* Les chroniques d'Evana : styles communs.
+   DA : Dark Academia sombre (braises et cendres), serif clair, rouge cerise d'Evana. */
+
+@font-face { font-family: "IM Fell English"; src: url("/fonts/IMFellEnglish-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "IM Fell English"; font-style: italic; src: url("/fonts/IMFellEnglish-Italic.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url("/fonts/EBGaramond-VariableFont_wght.ttf") format("truetype"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "EB Garamond"; font-style: italic; src: url("/fonts/EBGaramond-Italic-VariableFont_wght.ttf") format("truetype"); font-weight: 400 800; font-display: swap; }
+
+:root {
+  --nuit: #14100E;
+  --nuit-2: #1F1814;
+  --cendre: #3A2E28;
+  --creme: #EDE3D3;
+  --creme-2: #CDBFAA;
+  --cerise: #B4343A;
+  --or: #C9A15F;
+  --accent: #8A2A26;
+  --mesure: 34rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: dark; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(60rem 40rem at 12% -10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+    radial-gradient(50rem 30rem at 100% 110%, rgba(201, 161, 95, .10), transparent 70%),
+    var(--nuit);
+  background-attachment: fixed;
+  color: var(--creme);
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: clamp(1.1rem, 1rem + .35vw, 1.3rem);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration-color: color-mix(in srgb, var(--or) 60%, transparent); text-underline-offset: .2em; }
+a:hover { color: #fff; text-decoration-color: var(--or); }
+:focus-visible { outline: 2px solid var(--or); outline-offset: 4px; border-radius: 2px; }
+
+h1, h2, h3, .site-title, .numero, .kicker { font-family: "IM Fell English", Georgia, serif; font-weight: normal; }
+h1 { font-size: clamp(2.6rem, 2rem + 4vw, 5.2rem); line-height: 1; margin: .2em 0 .3em; letter-spacing: .01em; }
+h2 { font-size: clamp(1.7rem, 1.4rem + 1.4vw, 2.5rem); margin: 0 0 1.2rem; }
+h3 { font-size: 1.6rem; line-height: 1.15; margin: .1em 0 .3em; }
+
+.skip { position: absolute; left: 1rem; top: -4rem; background: var(--creme); color: var(--nuit); padding: .5rem 1rem; z-index: 10; }
+.skip:focus { top: 1rem; }
+
+/* En-tête et pied de page */
+.site-header {
+  display: flex; flex-wrap: wrap; gap: .6rem 2rem; justify-content: space-between; align-items: baseline;
+  padding: 1.4rem clamp(1rem, 4vw, 3.5rem);
+  border-bottom: 1px solid color-mix(in srgb, var(--or) 25%, transparent);
+}
+.site-title { font-size: 1.45rem; text-decoration: none; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; font-size: 1.05rem; }
+.site-header nav a { text-decoration: none; color: var(--creme-2); }
+.site-header nav a:hover, .site-header nav a:focus-visible { color: var(--creme); }
+.site-header .lang { font-style: italic; }
+.site-footer { padding: 3rem clamp(1rem, 4vw, 3.5rem) 2.5rem; color: var(--creme-2); font-size: .95rem; border-top: 1px solid color-mix(in srgb, var(--or) 20%, transparent); margin-top: 5rem; }
+
+main { padding: 0 clamp(1rem, 4vw, 3.5rem); }
+
+/* Accueil */
+.hero { max-width: 52rem; padding: clamp(4rem, 12vh, 9rem) 0 4rem; }
+.kicker { color: var(--or); font-style: italic; font-size: 1.15rem; margin: 0; }
+.accroche { font-family: "IM Fell English", serif; font-style: italic; font-size: clamp(1.3rem, 1.1rem + .8vw, 1.8rem); color: var(--creme); margin: 0 0 1.5rem; }
+.presentation { max-width: var(--mesure); color: var(--creme-2); }
+
+.cartes { list-style: none; padding: 0; margin: 0; display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.carte a { display: flex; flex-direction: column; height: 100%; text-decoration: none; background: var(--nuit-2); border: 1px solid var(--cendre); border-radius: 4px; overflow: hidden; transition: border-color .3s, transform .3s; }
+.carte a:hover, .carte a:focus-visible { border-color: var(--accent); transform: translateY(-3px); }
+.carte img { aspect-ratio: 3 / 4; object-fit: cover; width: 100%; filter: saturate(.92); }
+.carte-texte { padding: 1.2rem 1.3rem 1.5rem; display: flex; flex-direction: column; flex: 1; border-top: 3px solid var(--accent); }
+.numero { color: var(--or); font-style: italic; margin: 0; }
+.meta { color: var(--creme-2); font-style: italic; font-size: .95em; margin: 0 0 .8rem; }
+.carte .resume { font-size: 1rem; color: var(--creme-2); flex: 1; }
+.lien { margin-top: .8rem; color: var(--creme); font-style: italic; }
+.lien::after { content: " →"; }
+
+/* Page d'un épisode */
+.episode { display: grid; gap: clamp(2rem, 5vw, 5rem); grid-template-columns: minmax(0, 1fr); padding: clamp(2rem, 6vh, 4rem) 0; align-items: start; }
+@media (min-width: 900px) {
+  .episode { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .episode-image { position: sticky; top: 2rem; }
+}
+.episode-image { margin: 0; }
+.episode-image img { border-radius: 4px; border: 1px solid var(--cendre); box-shadow: 0 2rem 4rem rgba(0, 0, 0, .45); max-height: 88vh; width: auto; margin-inline: auto; }
+.episode-texte { max-width: var(--mesure); }
+.titre-original { font-family: "IM Fell English", serif; font-style: italic; color: var(--creme-2); margin: -.3rem 0 .6rem; font-size: 1.2rem; }
+.episode .resume { font-size: 1.2em; }
+.podfic { margin: 2.5rem 0 2rem; padding: 1.4rem 1.5rem 1.6rem; background: var(--nuit-2); border: 1px solid var(--cendre); border-left: 3px solid var(--accent); border-radius: 4px; }
+.podfic h2 { font-size: 1.6rem; margin-bottom: .3rem; }
+.podfic-info { color: var(--creme-2); font-style: italic; margin: 0 0 1rem; font-size: .95em; }
+.podfic audio { width: 100%; }
+.bientot { margin: .8rem 0 0; font-style: italic; color: var(--or); }
+.blog { color: var(--creme-2); }
+.date { font-style: italic; }
+.suite { display: flex; justify-content: space-between; gap: 1.5rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--cendre); }
+.suite a { text-decoration: none; color: var(--creme-2); font-style: italic; display: flex; flex-direction: column; }
+.suite a[rel="next"], .suite a:last-child { text-align: right; }
+.suite a span { font-family: "IM Fell English", serif; font-style: normal; color: var(--creme); font-size: 1.2rem; }
+
+/* Crédits */
+.credits { max-width: 44rem; padding: clamp(3rem, 8vh, 6rem) 0; }
+.credits dt { font-family: "IM Fell English", serif; color: var(--or); font-size: 1.3rem; margin-top: 1.6rem; }
+.credits dd { margin: .2rem 0 0; color: var(--creme-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

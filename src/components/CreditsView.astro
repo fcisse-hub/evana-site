@@ -1,0 +1,35 @@
+---
+// Crédits et licences : qui a fait quoi, avec quels outils et sous quelles licences.
+import Base from '../layouts/Base.astro';
+import { ui, serie, creditsUrl, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+
+const lignes = {
+  fr: [
+    ['Texte', `${serie.autrice}, publié sur JGC Blog du 24 octobre 2017 au 25 juin 2018.`],
+    ['Podfic', `Lue et montée par ${serie.autrice}. Musique : « Granular Silence », composition de ${serie.autrice}.`],
+    ['Illustrations', `Direction artistique et character sheet de ${serie.autrice}. Images générées avec Adobe Firefly à partir de ses références, puis choisies par elle, image par image.`],
+    ['Polices', 'IM Fell English (Igino Marini) et EB Garamond (Georg Duffner, Octavio Pardo), sous licence SIL Open Font License.'],
+    ['Code', 'Site statique construit avec Astro, animations GSAP et Lenis.'],
+  ],
+  en: [
+    ['Text', `${serie.autrice}, published on JGC Blog from 24 October 2017 to 25 June 2018.`],
+    ['Podfic', `Read and edited by ${serie.autrice}. Music: "Granular Silence", composed by ${serie.autrice}.`],
+    ['Illustrations', `Art direction and character sheet by ${serie.autrice}. Images generated with Adobe Firefly from her references, then selected by her, one by one.`],
+    ['Fonts', 'IM Fell English (Igino Marini) and EB Garamond (Georg Duffner, Octavio Pardo), under the SIL Open Font License.'],
+    ['Code', 'Static site built with Astro, animations with GSAP and Lenis.'],
+  ],
+}[lang];
+---
+<Base lang={lang} title={`${t.credits} · ${serie.titre[lang]}`} description={t.credits} altPath={creditsUrl(other)}>
+  <section class="credits">
+    <h1>{t.credits}</h1>
+    <dl>
+      {lignes.map(([terme, texte]) => (<><dt>{terme}</dt><dd>{texte}</dd></>))}
+    </dl>
+  </section>
+</Base>

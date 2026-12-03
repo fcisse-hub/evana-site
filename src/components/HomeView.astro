@@ -1,0 +1,38 @@
+---
+// Page d'accueil : la série et la liste des six épisodes, générée depuis episodes.json.
+import Base from '../layouts/Base.astro';
+import { ui, serie, episodes, episodeUrl, homeUrl, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+---
+<Base lang={lang} title={serie.titre[lang]} description={serie.presentation[lang]} altPath={homeUrl(other)}>
+  <section class="hero">
+    <p class="kicker">{serie.autrice}</p>
+    <h1>{serie.titre[lang]}</h1>
+    <p class="accroche">{serie.accroche[lang]}</p>
+    <p class="presentation">{serie.presentation[lang]}</p>
+  </section>
+
+  <section id="episodes" class="episodes" aria-labelledby="titre-episodes">
+    <h2 id="titre-episodes">{t.episodes}</h2>
+    <ol class="cartes">
+      {episodes.map((ep) => (
+        <li class="carte" style={`--accent: ${ep.couleur};`}>
+          <a href={episodeUrl(lang, ep.slug)}>
+            <img src={ep.image.src} alt={ep.image.alt[lang]} width="1100" height="1467" loading="lazy" decoding="async" />
+            <div class="carte-texte">
+              <p class="numero">{t.episode} {ep.ordre}</p>
+              <h3>{ep.titre[lang]}</h3>
+              <p class="meta">{ep.saison[lang]} · {ep.age_evana[lang]}</p>
+              <p class="resume">{ep.resume[lang]}</p>
+              <span class="lien">{t.listen}</span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>
