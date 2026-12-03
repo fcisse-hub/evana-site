@@ -25,7 +25,7 @@
     },
     "musique": { "src": "/audio/musique/granular-silence.mp3", "titre": "Granular Silence", "autrice": "Sabine F. Cissé" },
     "ebook": { "fr": null, "en": null },
-    "podfic_couverture": null
+    "podfic_couverture": { "en": "/images/podfic-couverture-en.webp", "fr": "/images/podfic-couverture-fr.webp" }
   },
   "version": "v2 du 03/12/2026 : bilingue. Titres anglais validés par Sabine le 02/11/2026 ; titres français et résumés proposés, à valider.",
   "titres_fr_valides": false,

@@ -97,7 +97,9 @@ main { padding: 0 clamp(1rem, 4vw, 3.5rem); }
 .podfic { margin: 2.5rem 0 2rem; padding: 1.4rem 1.5rem 1.6rem; background: var(--nuit-2); border: 1px solid var(--cendre); border-left: 3px solid var(--accent); border-radius: 4px; }
 .podfic h2 { font-size: 1.6rem; margin-bottom: .3rem; }
 .podfic-info { color: var(--creme-2); font-style: italic; margin: 0 0 1rem; font-size: .95em; }
-.podfic audio { width: 100%; }
+.podfic::after { content: ""; display: block; clear: both; }
+.podfic-couverture { float: left; width: 6.5rem; height: auto; margin: .2rem 1.2rem .8rem 0; border-radius: 3px; box-shadow: 0 .6rem 1.4rem rgba(0, 0, 0, .5); }
+.podfic audio { width: 100%; clear: both; }
 .bientot { margin: .8rem 0 0; font-style: italic; color: var(--or); }
 .blog { color: var(--creme-2); }
 .date { font-style: italic; }

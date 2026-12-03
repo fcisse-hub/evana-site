@@ -34,6 +34,7 @@ const dureeAudio = ep.duree_audio[audioLang];
       <p class="resume">{ep.resume[lang]}</p>
 
       <section class="podfic" aria-labelledby="titre-podfic">
+        <img class="podfic-couverture" src={serie.podfic_couverture[audioLang as 'fr' | 'en']} alt={t.couverturePodfic} width="600" height="600" loading="lazy" decoding="async" />
         <h2 id="titre-podfic">{t.podfic}</h2>
         <p class="podfic-info">
           {t.podficEn}{dureeAudio ? ` · ${t.duration} ${duree(dureeAudio)}` : ''}
