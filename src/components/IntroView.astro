@@ -58,8 +58,8 @@ const images = [
           <span class="objet livre-objet" aria-hidden="true">
             <span class="livre-3d">
               <span class="livre-ouvert">
-                <img src="/images/accueil/livre-ouvert.webp" alt="" width="760" height="581" decoding="async" />
-                {[1, 2, 3, 4].map((n) => <img class="cadre-page" src={`/images/accueil/livre-page-${n}.webp`} alt="" width="760" height="581" decoding="async" />)}
+                <img src="/images/accueil/livre-ouvert.webp" alt="" width="760" height="709" decoding="async" />
+                {[1, 2, 3].map((n) => <img class="cadre-page" src={`/images/accueil/livre-page-${n}.webp`} alt="" width="760" height="709" decoding="async" />)}
               </span>
               <img class="livre-ferme" src="/images/accueil/livre-ferme.webp" alt="" width="600" height="686" decoding="async" />
             </span>
@@ -185,10 +185,10 @@ const images = [
     transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s cubic-bezier(.2, .7, .3, 1); }
   .livre-ferme { position: absolute; left: 11%; bottom: 2%; width: 78%; height: auto; transform-origin: 50% 100%;
     transition: opacity .45s ease, transform .55s cubic-bezier(.3, .6, .3, 1); }
-  .livre-ouvert { position: absolute; left: -6%; bottom: 10%; width: 112%; aspect-ratio: 760 / 581;
+  .livre-ouvert { position: absolute; left: -6%; bottom: .4%; width: 112%; aspect-ratio: 760 / 709; /* le ruban marque-page descend sous le livre */
     opacity: 0; transform: scale(.82) translateY(6%); transform-origin: 50% 90%; transition: opacity .4s ease .12s, transform .55s cubic-bezier(.3, .6, .3, 1) .08s; }
   .livre-ouvert img { position: absolute; inset: 0; width: 100%; height: 100%; }
-  /* la page qui tourne : quatre dessins Firefly enchaînés image par image (accueil.ts) */
+  /* la page qui tourne : trois dessins Firefly enchaînés image par image (accueil.ts) */
   .livre-ouvert .cadre-page { opacity: 0; }
   .livre-ouvert .cadre-page.actif { opacity: 1; }
   .livre:hover .livre-ferme, .livre:focus-visible .livre-ferme, .livre.choisie .livre-ferme { opacity: 0; transform: translateY(-8%) rotateX(38deg) scale(1.05); }
