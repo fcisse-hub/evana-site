@@ -20,6 +20,8 @@ export function lancerRecit() {
   const textes = Array.from(racine.querySelectorAll<HTMLElement>('.texte-plan'));
   const mouvements: Record<string, { de: string }> = JSON.parse(racine.dataset.mouvements || '{}');
   const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // écran tactile : pas d'ondulation du blé (trop lourde pour un téléphone, voir le CSS)
+  const tactile = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
   const params = new URLSearchParams(location.search);
   const mode = params.get('mode') || sessionStorage.getItem('evana-mode') || 'lecture';
   racine.dataset.mode = mode === 'ecoute' ? 'ecoute' : 'lecture';
@@ -247,7 +249,7 @@ export function lancerRecit() {
       }
     }
     rendre(avanceeDefilement());
-    if (!calme) { souffler(temps); traits(temps); }
+    if (!calme) { if (!tactile) souffler(temps); traits(temps); }
     requestAnimationFrame(boucle);
   };
   requestAnimationFrame(boucle);
