@@ -1,100 +1,99 @@
 {
   "episode": "episode-1",
-  "source": "Texte anglais final : billet « Color Me Surprised » (Daily Shatzi, 05/11/2016), tel que Sabine le lit dans la podfic ; deux fautes corrigées (« used to bundle », « did give »). Découpage d'après sa maquette du 03/12/2026 (wireframes/scans/02_episode-1).",
+  "source": "Texte anglais final : billet « Color Me Surprised » (Daily Shatzi, 05/11/2016), tel que Sabine le lit dans la podfic ; deux fautes corrigées (« used to bundle », « did give »). Découpage : brief de Sabine du 10/12/2026 (plans 2.1 à 2.9 de sa maquette, 2.6 et 2.7 inversés), minuté sur sa voix.",
   "debut_podfic": 17.4,
-  "fin_podfic": 118.5,
+  "fin_podfic": 119.5,
   "images": {
-    "champ": "/images/episode-1/1-1-champ.webp",
-    "evans": "/images/episode-1/1-2-evans.webp",
-    "evans-bebe": "/images/episode-1/1-3-evans-bebe.webp",
-    "ombres": "/images/episode-1/1-5-ombres.webp",
-    "fillette": "/images/episode-1/1-7-fillette.webp",
-    "adolescente": "/images/episode-1/1-8-adolescente.webp",
-    "en-noir": "/images/episode-1/1-8-en-noir.webp",
-    "seule": "/images/episode-1/1-9-seule.webp",
-    "en-rouge": "/images/episode-1/1-9-en-rouge.webp"
+    "champ": "/images/episode-1/2-1-champ.webp",
+    "evans-seul": "/images/episode-1/2-2-evans-seul.webp",
+    "evans-bebe": "/images/episode-1/2-3-evans-bebe.webp",
+    "gros-plan": "/images/episode-1/2-4-gros-plan.webp",
+    "foule": "/images/episode-1/2-5-foule.webp",
+    "roses": "/images/episode-1/2-6-roses.webp",
+    "miroir": "/images/episode-1/2-7a-miroir.webp",
+    "miroirs-1": "/images/episode-1/2-7b-miroirs.webp",
+    "miroirs-2": "/images/episode-1/2-7c-miroirs.webp",
+    "reflet": "/images/episode-1/2-7d-reflet.webp",
+    "reflet-pere": "/images/episode-1/2-7e-pere.webp",
+    "reflet-mere": "/images/episode-1/2-7f-mere.webp",
+    "reflet-efface": "/images/episode-1/2-7g-efface.webp",
+    "a-genoux": "/images/episode-1/2-8a-a-genoux.webp",
+    "fumee": "/images/episode-1/2-8b-fumee.webp",
+    "recroquevillee": "/images/episode-1/2-8c-recroquevillee.webp",
+    "horizon": "/images/episode-1/2-9a-horizon.webp",
+    "silhouette": "/images/episode-1/2-9b-silhouette.webp"
+  },
+  "mouvements": {
+    "evans-seul": { "de": "bas" },
+    "foule": { "de": "haut" }
   },
   "plans": [
     {
-      "id": "1.1",
-      "debut": 17.4,
-      "visibles": ["champ"],
-      "camera": { "zoom": 1, "x": 50, "y": 50 },
-      "effets": ["soleil"],
-      "place": "gauche",
+      "id": "2.1", "debut": 17.4, "visibles": ["champ"], "camera": { "zoom": 1, "x": 50, "y": 50 },
+      "effets": ["soleil", "ble"], "place": "gauche",
       "texte": { "en": "She was born at the end of July, when the sun was high, burning the clouds, and yellow was the last thing her mother saw, as she took her leave of this world and its people.", "fr": null }
     },
     {
-      "id": "1.2",
-      "debut": 28.0,
-      "visibles": ["champ", "evans"],
-      "camera": { "zoom": 1, "x": 50, "y": 50 },
-      "effets": ["soleil"],
-      "place": "gauche",
+      "id": "2.2", "debut": 28.0, "visibles": ["champ", "evans-seul"], "camera": { "zoom": 1, "x": 50, "y": 50 },
+      "effets": ["soleil", "ble", "monte"], "place": "gauche",
       "texte": { "en": "She was born in the middle of a cornfield that belonged to Mister Evans,", "fr": null }
     },
     {
-      "id": "1.3",
-      "debut": 33.9,
-      "visibles": ["champ", "evans", "evans-bebe"],
-      "camera": { "zoom": 1, "x": 50, "y": 50 },
-      "effets": ["soleil"],
-      "place": "droite",
+      "id": "2.3", "debut": 33.9, "visibles": ["evans-bebe"], "camera": { "zoom": 1, "x": 50, "y": 50 },
+      "effets": ["soleil", "ble"], "place": "droite",
       "texte": { "en": "and orange was the color of the blanket he used to bundle up her new and aching body.", "fr": null }
     },
     {
-      "id": "1.4",
-      "debut": 39.2,
-      "visibles": ["champ", "evans", "evans-bebe"],
-      "camera": { "zoom": 3.2, "x": 47, "y": 58 },
-      "effets": [],
-      "place": "droite",
+      "id": "2.4", "debut": 39.2, "visibles": ["gros-plan"], "camera": { "zoom": 1.06, "x": 50, "y": 50 },
+      "effets": [], "place": "droite",
       "texte": { "en": "Orange was unwanted and ugly on her, but it did give her the bold state of being noticeable, unavoidable and real", "fr": null }
     },
     {
-      "id": "1.5",
-      "debut": 48.9,
-      "visibles": ["champ", "evans", "evans-bebe", "ombres"],
-      "camera": { "zoom": 1, "x": 50, "y": 50 },
-      "effets": ["soleil"],
-      "place": "bas",
+      "id": "2.5", "debut": 48.9, "visibles": ["evans-bebe", "foule"], "camera": { "zoom": 1, "x": 50, "y": 50 },
+      "depart_camera": { "zoom": 2.6, "x": 50, "y": 52 },
+      "effets": ["soleil", "descend"], "place": "bas",
       "texte": { "en": "to the grieving people, grim and grey witnesses of her birth and the death of her mother. She wore orange and was born in the middle of Mister Evans’s field.", "fr": null }
     },
     {
-      "id": "1.6",
-      "debut": 61.8,
-      "visibles": ["champ", "evans", "evans-bebe", "ombres"],
-      "camera": { "zoom": 1.08, "x": 50, "y": 46 },
-      "effets": ["vent", "nom"],
-      "place": "centre",
+      "id": "2.5b", "debut": 61.8, "visibles": ["evans-bebe", "foule"], "camera": { "zoom": 1.06, "x": 50, "y": 46 },
+      "effets": ["ble", "nom"], "place": "centre",
       "texte": { "en": "They call her Evana.", "fr": null }
     },
     {
-      "id": "1.7",
-      "debut": 64.9,
-      "visibles": ["fillette"],
-      "camera": { "zoom": 1, "x": 50, "y": 50 },
-      "effets": ["couleurs"],
-      "place": "gauche",
+      "id": "2.6", "debut": 64.9, "visibles": ["roses"], "camera": { "zoom": 1, "x": 50, "y": 50 },
+      "effets": ["traits"], "place": "gauche",
       "texte": { "en": "Evana blue, Evana black, Evana green.", "fr": null }
     },
     {
-      "id": "1.8",
-      "debut": 72.8,
-      "visibles": ["fillette", "adolescente", "en-noir"],
-      "camera": { "zoom": 1, "x": 50, "y": 50 },
-      "effets": ["grandir", "sequence"],
-      "place": "gauche",
-      "texte": { "en": "Years and years of travelling through infancy to adulthood, and Evana forged herself inside a tricolor world. She was sad all the time, Mommy’s dead, Daddy’s gone, and it’s safer to be blue for now. As she grew up and her body betrayed her by changing and developing when she was not ready for it, she took on wearing black. Black, black, black.", "fr": null }
+      "id": "2.7", "debut": 72.8, "visibles": ["miroir", "miroirs-1", "miroirs-2"], "camera": { "zoom": 1, "x": 50, "y": 50 },
+      "effets": ["sequence"], "place": "gauche",
+      "texte": { "en": "Years and years of travelling through infancy to adulthood, and Evana forged herself inside a tricolor world.", "fr": null }
     },
     {
-      "id": "1.9",
-      "debut": 100.5,
-      "visibles": ["seule", "en-rouge"],
-      "camera": { "zoom": 1, "x": 50, "y": 50 },
-      "effets": ["rouge", "sequence"],
-      "place": "gauche",
-      "texte": { "en": "She did not want to be here, to be seen, to be noticed. She did not want the curves, she did not want the looks. So, she draped herself in shadows and she watched others wear red. She ached.", "fr": null }
+      "id": "2.7b", "debut": 80.3, "visibles": ["reflet", "reflet-pere", "reflet-mere", "reflet-efface"], "camera": { "zoom": 1, "x": 50, "y": 50 },
+      "effets": ["sequence"], "place": "gauche",
+      "texte": { "en": "She was sad all the time, Mommy’s dead, Daddy’s gone, and it’s safer to be blue for now.", "fr": null }
+    },
+    {
+      "id": "2.8", "debut": 88.0, "visibles": ["a-genoux", "fumee", "recroquevillee"], "camera": { "zoom": 1, "x": 50, "y": 50 },
+      "effets": ["sequence"], "place": "haut",
+      "texte": { "en": "As she grew up and her body betrayed her by changing and developing when she was not ready for it, she took on wearing black. Black, black, black.", "fr": null }
+    },
+    {
+      "id": "2.9", "debut": 99.0, "visibles": ["horizon"], "camera": { "zoom": 1, "x": 50, "y": 50 },
+      "effets": ["vent"], "place": "droite",
+      "texte": { "en": "She did not want to be here, to be seen, to be noticed. She did not want the curves, she did not want the looks.", "fr": null }
+    },
+    {
+      "id": "2.9b", "debut": 110.0, "visibles": ["silhouette"], "camera": { "zoom": 1, "x": 50, "y": 50 },
+      "depart_camera": { "zoom": 1.8, "x": 55, "y": 38 },
+      "effets": ["vent"], "place": "droite",
+      "texte": { "en": "So, she draped herself in shadows and she watched others wear red.", "fr": null }
+    },
+    {
+      "id": "2.9c", "debut": 116.0, "visibles": ["silhouette"], "camera": { "zoom": 1, "x": 50, "y": 50 },
+      "effets": ["seule"], "place": "centre",
+      "texte": { "en": "She ached.", "fr": null }
     }
   ]
 }

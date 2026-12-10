@@ -3,7 +3,8 @@
 // Les données viennent de src/data/plans/<episode>.json, passées par l'attribut data-plans.
 import Lenis from 'lenis';
 
-type Plan = { debut: number; visibles: string[]; camera: { zoom: number; x: number; y: number }; effets: string[] };
+type Camera = { zoom: number; x: number; y: number };
+type Plan = { debut: number; visibles: string[]; camera: Camera; effets: string[]; depart_camera?: Camera };
 
 const borne = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const douce = (a: number, b: number, v: number) => { const x = borne((v - a) / (b - a)); return x * x * (3 - 2 * x); };
@@ -17,11 +18,7 @@ export function lancerRecit() {
   const camera = racine.querySelector<HTMLElement>('.camera')!;
   const calques = Array.from(racine.querySelectorAll<HTMLImageElement>('.calque'));
   const textes = Array.from(racine.querySelectorAll<HTMLElement>('.texte-plan'));
-  const voiles = {
-    bleu: racine.querySelector<HTMLElement>('.voile.bleu')!,
-    noir: racine.querySelector<HTMLElement>('.voile.noir')!,
-    vert: racine.querySelector<HTMLElement>('.voile.vert')!,
-  };
+  const mouvements: Record<string, { de: string }> = JSON.parse(racine.dataset.mouvements || '{}');
   const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const params = new URLSearchParams(location.search);
   const mode = params.get('mode') || sessionStorage.getItem('evana-mode') || 'lecture';
@@ -54,13 +51,22 @@ export function lancerRecit() {
       const a = opacite(avant, cle, 1);
       const b = opacite(plan, cle, p);
       img.style.opacity = String(a + (b - a) * tr);
+      // calques qui entrent en mouvement : monsieur Evans monte du bas, la foule descend du haut
+      const m = mouvements[cle];
+      if (m) {
+        const arrive = plan.visibles.includes(cle) && !avant.visibles.includes(cle);
+        const reste = arrive ? 1 - douce(0, 0.7, p) : 0;
+        img.style.translate = `0 ${(m.de === 'bas' ? 55 : -45) * reste}%`;
+      }
     }
 
     // caméra : zoom et cadrage, du plan précédent au plan courant
-    const tc = i === 0 ? 1 : douce(0, 0.55, p);
-    const z = avant.camera.zoom + (plan.camera.zoom - avant.camera.zoom) * tc;
-    const x = avant.camera.x + (plan.camera.x - avant.camera.x) * tc;
-    const y = avant.camera.y + (plan.camera.y - avant.camera.y) * tc;
+    // un plan peut partir d'un cadrage à lui (ex. 2.5 : du gros plan, on recule)
+    const depart = plan.depart_camera ?? avant.camera;
+    const tc = i === 0 ? 1 : douce(0, plan.depart_camera ? 0.8 : 0.55, p);
+    const z = depart.zoom + (plan.camera.zoom - depart.zoom) * tc;
+    const x = depart.x + (plan.camera.x - depart.x) * tc;
+    const y = depart.y + (plan.camera.y - depart.y) * tc;
     const marge = (z - 1) * 50;
     const tx = borne(-z * (x - 50), -marge, marge);
     const ty = borne(-z * (y - 50), -marge, marge);
@@ -74,13 +80,6 @@ export function lancerRecit() {
       el.style.opacity = String(o);
       el.style.transform = `translateY(${(1 - o) * 14}px)`;
     });
-
-    // les voiles de couleur (Evana blue, Evana black, Evana green)
-    const couleurs = plan.effets.includes('couleurs');
-    const cloche = (c: number) => (couleurs ? douce(c - 0.22, c, p) * (1 - douce(c + 0.12, c + 0.34, p)) : 0);
-    voiles.bleu.style.opacity = String(cloche(0.3) * 0.9);
-    voiles.noir.style.opacity = String(cloche(0.52) * 0.75);
-    voiles.vert.style.opacity = String(cloche(0.74) * 0.9);
 
     if (i !== planCourant) {
       planCourant = i;
@@ -160,6 +159,57 @@ export function lancerRecit() {
     });
   }
 
+  /* Chaleur et vent : le filtre « souffle » ondule ; plus fort pour le vent du plan 2.9. */
+  const bruit = racine.querySelector('#souffle-bruit');
+  const force = racine.querySelector('#souffle-force');
+  const souffler = (temps: number) => {
+    const e = racine.dataset.effets || '';
+    if (!bruit || !force || (!e.includes('ble') && !e.includes('vent'))) return;
+    const vent = e.includes('vent');
+    const fx = (vent ? 0.006 : 0.004) + Math.sin(temps * 0.0004) * 0.0012;
+    const fy = (vent ? 0.012 : 0.03) + Math.cos(temps * 0.0003) * 0.004;
+    bruit.setAttribute('baseFrequency', `${fx.toFixed(5)} ${fy.toFixed(5)}`);
+    force.setAttribute('scale', String(vent ? 9 + Math.sin(temps * 0.0011) * 4 : 3.5));
+  };
+
+  /* Plan 2.6 : des traits bleus, noirs et verts qui changent à chaque image, comme un stop-motion à 12 images par seconde
+     (provisoire : traits dessinés en code ; ensuite, ceux de la planche Firefly de Sabine). */
+  const toile = racine.querySelector<HTMLCanvasElement>('canvas.traits');
+  const ctx = toile?.getContext('2d') ?? null;
+  const couleurs = ['#1E2F5C', '#2E4F8A', '#0A0A0C', '#16201A', '#2F5A2C', '#557A3A', '#9DB4D6', '#9FB59A'];
+  let derniereImage = 0;
+  const traits = (temps: number) => {
+    if (!toile || !ctx || !(racine.dataset.effets || '').includes('traits')) return;
+    if (temps - derniereImage < 1000 / 12) return;
+    derniereImage = temps;
+    const l = (toile.width = toile.clientWidth), h = (toile.height = toile.clientHeight);
+    const aleat = (a: number, b: number) => a + Math.random() * (b - a);
+    const nombre = Math.round(aleat(14, 26));
+    for (let k = 0; k < nombre; k++) {
+      ctx.save();
+      ctx.globalAlpha = aleat(0.35, 0.85);
+      ctx.strokeStyle = ctx.fillStyle = couleurs[Math.floor(Math.random() * couleurs.length)];
+      const x = aleat(0, l), y = aleat(0, h), t = aleat(0.6, 1.6) * Math.min(l, h) * 0.06;
+      const genre = Math.random();
+      ctx.translate(x, y);
+      ctx.rotate(aleat(-1.2, 1.2));
+      if (genre < 0.4) {           // coup de pinceau sec
+        ctx.lineCap = 'round';
+        for (let f = 0; f < 6; f++) { ctx.lineWidth = aleat(1, 4); ctx.beginPath(); ctx.moveTo(-t, aleat(-t * 0.15, t * 0.15)); ctx.quadraticCurveTo(0, aleat(-t * 0.5, t * 0.5), t, aleat(-t * 0.15, t * 0.15)); ctx.stroke(); }
+      } else if (genre < 0.6) {    // gribouillis
+        ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(0, 0);
+        for (let f = 0; f < 9; f++) ctx.lineTo(aleat(-t, t), aleat(-t * 0.6, t * 0.6));
+        ctx.stroke();
+      } else if (genre < 0.75) {   // petite croix
+        ctx.lineWidth = 1.5; const c = t * 0.18;
+        ctx.beginPath(); ctx.moveTo(-c, -c); ctx.lineTo(c, c); ctx.moveTo(c, -c); ctx.lineTo(-c, c); ctx.stroke();
+      } else {                     // tache
+        ctx.beginPath(); ctx.ellipse(0, 0, t * aleat(0.2, 0.5), t * aleat(0.1, 0.3), 0, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+  };
+
   /* La boucle : une image par rafraîchissement de l'écran. */
   const boucle = (temps: number) => {
     lenis?.raf(temps);
@@ -173,6 +223,7 @@ export function lancerRecit() {
       }
     }
     rendre(avanceeDefilement());
+    if (!calme) { souffler(temps); traits(temps); }
     requestAnimationFrame(boucle);
   };
   requestAnimationFrame(boucle);
