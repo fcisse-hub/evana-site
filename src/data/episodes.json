@@ -51,7 +51,7 @@
     "ebook": { "fr": null, "en": null },
     "podfic_couverture": { "en": "/images/podfic-couverture-en.webp", "fr": "/images/podfic-couverture-fr.webp" }
   },
-  "version": "v2 du 03/12/2026 : bilingue. Titres anglais validés par Sabine le 02/11/2026 ; titres et résumés français validés (et réécrits en partie) par Sabine le 10/12/2026.",
+  "version": "v2 du 03/12/2026 : bilingue. Titres anglais validés par Sabine le 02/11/2026 ; titres et résumés français validés (et réécrits en partie) par Sabine le 10/12/2026 ; résumés anglais validés le 10/12/2026 (épisodes 1, 3 et 6 alignés sur le français).",
   "titres_fr_valides": true,
   "episodes": [
     {
@@ -67,7 +67,7 @@
       "age_evana": { "fr": "Naissance", "en": "Birth" },
       "resume": {
         "fr": "Fin juillet, sous un soleil qui calcine les nuages, Evana naît au milieu du champ de blé de monsieur Evans. Elle ne hurle pas, elle rugit, et sa mère meurt. Pour le village, elle sera à jamais la maudite et le diable.",
-        "en": "At the end of July, under a sun that burns the clouds, Evana is born in Mister Evans's cornfield. She does not cry, she roars, and her mother dies. To the town, she will forever be the cursed red-haired child."
+        "en": "At the end of July, under a sun that burns the clouds, Evana is born in Mister Evans's cornfield. She does not cry, she roars, and her mother dies. To the town, she will forever be the cursed one and the devil."
       },
       "image": {
         "src": "/images/episodes/episode-1.webp",
@@ -117,7 +117,7 @@
       "age_evana": { "fr": "15 ans", "en": "Age 15" },
       "resume": {
         "fr": "Un hiver, Tobias la regarde dans les yeux et, avec amour, l'appelle sa « pensée sans repos ». Trois mois, les plus beaux de sa vie. Au printemps, Tobias meurt, et le village l'accuse.",
-        "en": "One winter, Tobias looks her in the eyes and calls her his unquiet thought. Three months, the best of her life. In spring, Tobias dies, and the town blames her."
+        "en": "One winter, Tobias looks her in the eyes and lovingly calls her his “unquiet thought.” Three months, the best of her life. In spring, Tobias dies, and the town blames her."
       },
       "image": {
         "src": "/images/episodes/episode-3.webp",
@@ -192,7 +192,7 @@
       "age_evana": { "fr": "25 ans", "en": "Age 25" },
       "resume": {
         "fr": "À Anacortes, Evana trouve son premier foyer et rencontre Elliot, au sourire chaleureux et benêt. Il lui faudra trois ans pour laisser tomber les mille masques qui l'ont toujours protégée, et accorder à la vie une nouvelle chance.",
-        "en": "In Anacortes, Evana finds her first home and meets Elliot and his goofy grin. It will take her three years to let her thousand masks fall."
+        "en": "In Anacortes, Evana finds her first home and meets Elliot and his warm, goofy grin. It will take her three years to let fall the thousand masks that have always protected her, and to give life a second chance."
       },
       "image": {
         "src": "/images/episodes/episode-6.webp",
