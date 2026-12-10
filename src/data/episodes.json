@@ -51,14 +51,14 @@
     "ebook": { "fr": null, "en": null },
     "podfic_couverture": { "en": "/images/podfic-couverture-en.webp", "fr": "/images/podfic-couverture-fr.webp" }
   },
-  "version": "v2 du 03/12/2026 : bilingue. Titres anglais validés par Sabine le 02/11/2026 ; titres français et résumés proposés, à valider.",
-  "titres_fr_valides": false,
+  "version": "v2 du 03/12/2026 : bilingue. Titres anglais validés par Sabine le 02/11/2026 ; titres et résumés français validés (et réécrits en partie) par Sabine le 10/12/2026.",
+  "titres_fr_valides": true,
   "episodes": [
     {
       "id": "ch0",
       "ordre": 1,
       "slug": "episode-1",
-      "titre": { "en": "Born in the Cornfield", "fr": "Née dans les blés" },
+      "titre": { "en": "Born in the Cornfield", "fr": "Née dans un champ de blé" },
       "titre_blog": "The Chronicle of Evana",
       "publie_le": "2017-10-24",
       "url_blog": "https://journalistgeocultures.com/fictional-writing-digital-storytelling/the-chronicle-of-evana/",
@@ -66,7 +66,7 @@
       "saison": { "fr": "Été, fin juillet", "en": "Summer, late July" },
       "age_evana": { "fr": "Naissance", "en": "Birth" },
       "resume": {
-        "fr": "Fin juillet, sous un soleil qui calcine les nuages, Evana naît au milieu du champ de blé de monsieur Evans. Elle ne hurle pas, elle rugit, et sa mère meurt. Pour le village, elle sera à jamais la damnée aux cheveux rouges.",
+        "fr": "Fin juillet, sous un soleil qui calcine les nuages, Evana naît au milieu du champ de blé de monsieur Evans. Elle ne hurle pas, elle rugit, et sa mère meurt. Pour le village, elle sera à jamais la maudite et le diable.",
         "en": "At the end of July, under a sun that burns the clouds, Evana is born in Mister Evans's cornfield. She does not cry, she roars, and her mother dies. To the town, she will forever be the cursed red-haired child."
       },
       "image": {
@@ -116,7 +116,7 @@
       "saison": { "fr": "Hiver, puis l'équinoxe de printemps", "en": "Winter, then the spring equinox" },
       "age_evana": { "fr": "15 ans", "en": "Age 15" },
       "resume": {
-        "fr": "Un hiver, Tobias la regarde dans les yeux et l'appelle sa pensée sans repos. Trois mois, les plus beaux de sa vie. Au printemps, Tobias meurt, et le village l'accuse.",
+        "fr": "Un hiver, Tobias la regarde dans les yeux et, avec amour, l'appelle sa « pensée sans repos ». Trois mois, les plus beaux de sa vie. Au printemps, Tobias meurt, et le village l'accuse.",
         "en": "One winter, Tobias looks her in the eyes and calls her his unquiet thought. Three months, the best of her life. In spring, Tobias dies, and the town blames her."
       },
       "image": {
@@ -133,7 +133,7 @@
       "id": "ch3",
       "ordre": 4,
       "slug": "episode-4",
-      "titre": { "en": "The World Breaker Is a Woman", "fr": "Celle qui brise le monde est une femme" },
+      "titre": { "en": "The World Breaker Is a Woman", "fr": "La tueuse de monde est une femme" },
       "titre_blog": "The World Breaker Is a Woman",
       "publie_le": "2018-02-12",
       "url_blog": "https://journalistgeocultures.com/2018/02/12/the-world-breaker-is-a-woman-the-chronicle-of-evana-part-4/",
@@ -191,7 +191,7 @@
       "saison": { "fr": "Été à Anacortes, puis les années", "en": "Summer in Anacortes, then the years" },
       "age_evana": { "fr": "25 ans", "en": "Age 25" },
       "resume": {
-        "fr": "À Anacortes, Evana trouve son premier foyer et rencontre Elliot, au sourire benêt. Il lui faudra trois ans pour laisser tomber ses mille masques.",
+        "fr": "À Anacortes, Evana trouve son premier foyer et rencontre Elliot, au sourire chaleureux et benêt. Il lui faudra trois ans pour laisser tomber les mille masques qui l'ont toujours protégée, et accorder à la vie une nouvelle chance.",
         "en": "In Anacortes, Evana finds her first home and meets Elliot and his goofy grin. It will take her three years to let her thousand masks fall."
       },
       "image": {
