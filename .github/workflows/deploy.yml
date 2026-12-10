@@ -1,0 +1,37 @@
+# Publication du site sur GitHub Pages (méthode officielle d'Astro).
+# À chaque envoi sur la branche main, le site est construit puis mis en ligne sur evana.sabinefcisse.com.
+# Tant que le dépôt est privé, rien ne se lance : la publication ne démarre qu'une fois le dépôt rendu public.
+name: Publication sur GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v7
+      - name: Installer, construire et préparer le site
+        uses: withastro/action@v6
+        with:
+          node-version: 24
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Mettre en ligne
+        id: deployment
+        uses: actions/deploy-pages@v5
