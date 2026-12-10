@@ -151,6 +151,9 @@ const traits = planches[`../data/plans/${ep.slug}-traits.json`] ?? null;
   .place-centre { left: 50%; bottom: 16vh; translate: -50% 0; text-align: center; }
   .place-haut { left: 50%; top: 13vh; translate: -50% 0; max-width: min(46rem, 90vw); text-align: center; }
   [data-effets~="seule"] .place-centre { bottom: auto; top: 50%; translate: -50% -50%; }
+  /* en mode écoute, le lecteur de la podfic occupe le bas : les textes du bas remontent au-dessus */
+  .recit[data-mode="ecoute"] .place-bas { bottom: calc(9vh + 5.5rem); }
+  .recit[data-mode="ecoute"] .place-centre { bottom: calc(16vh + 3rem); }
   .place-centre p { font-family: "IM Fell English", serif; font-style: italic; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.6rem); }
 
   .defilez { position: absolute; left: 50%; bottom: 3vh; translate: -50% 0; margin: 0; font-family: "IM Fell English", serif; font-style: italic; color: var(--creme-2); font-size: 1.05rem; transition: opacity .6s; animation: respire 2.4s ease-in-out infinite; }
@@ -195,6 +198,7 @@ const traits = planches[`../data/plans/${ep.slug}-traits.json`] ?? null;
     .recit-barre { justify-content: space-between; }
     .texte-plan, .place-gauche, .place-droite, .place-bas, .place-centre, .place-haut { left: 1rem; right: 1rem; top: auto; bottom: 7.5rem; translate: none; max-width: none; text-align: left; }
     .texte-plan p { font-size: 1.12rem; }
+    .recit[data-mode="ecoute"] .texte-plan { bottom: 9rem; }
     .ecoute-texte { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
