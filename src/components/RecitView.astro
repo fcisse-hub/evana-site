@@ -7,7 +7,7 @@ import Base from '../layouts/Base.astro';
 import { ui, serie, episodes, episodeUrl, homeUrl, type Lang, type Episode } from '../i18n';
 
 interface Plan { id: string; debut: number; visibles: string[]; camera: { zoom: number; x: number; y: number }; effets: string[]; place: string; texte: Record<string, string | null> }
-interface Plans { episode: string; debut_podfic: number; fin_podfic: number; images: Record<string, string>; mouvements?: Record<string, { de: string }>; soleil?: { x: number; y: number }; plans: Plan[] }
+interface Plans { episode: string; debut_podfic: number; fin_podfic: number; images: Record<string, string>; mouvements?: Record<string, { de: string }>; masques?: Record<string, string>; soleil?: { x: number; y: number }; traits?: string; plans: Plan[] }
 interface Props { lang: Lang; ep: Episode; donnees: Plans }
 const { lang, ep, donnees } = Astro.props;
 const t = ui[lang];
@@ -16,9 +16,12 @@ const i = episodes.findIndex((e) => e.slug === ep.slug);
 const next = episodes[i + 1];
 const audio = ep.audio[lang] ?? ep.audio.en;
 const cles = Object.keys(donnees.images);
+// la planche de traits du stop-motion (plan 2.6), si l'épisode en a une
+const planches = import.meta.glob('../data/plans/*-traits.json', { eager: true, import: 'default' });
+const traits = planches[`../data/plans/${ep.slug}-traits.json`] ?? null;
 ---
 <Base lang={lang} title={`${ep.titre[lang]} · ${serie.titre[lang]}`} description={ep.resume[lang]} altPath={episodeUrl(other, ep.slug)} accent={ep.couleur} immersif>
-  <div class="recit" data-plan="0" data-effets="" data-plans={JSON.stringify(donnees.plans.map(({ debut, visibles, camera, effets, depart_camera }: any) => ({ debut, visibles, camera, effets, depart_camera })))} data-mouvements={JSON.stringify(donnees.mouvements ?? {})}>
+  <div class="recit" data-plan="0" data-effets="" data-plans={JSON.stringify(donnees.plans.map(({ debut, visibles, camera, effets, depart_camera }: any) => ({ debut, visibles, camera, effets, depart_camera })))} data-mouvements={JSON.stringify(donnees.mouvements ?? {})} data-traits-image={donnees.traits ?? ''} data-traits={traits ? JSON.stringify(traits) : ''}>
     <header class="recit-barre">
       <a class="retour" href={homeUrl(lang)}>{serie.titre[lang]}</a>
       <p class="recit-titre"><span class="numero">{t.episode} {ep.ordre}</span> {ep.titre[lang]}</p>
@@ -33,7 +36,7 @@ const cles = Object.keys(donnees.images);
       <section class="scene-recit" style={`--plans: ${donnees.plans.length};`}>
         <div class="cadre-fixe">
           <div class="camera" role="img" aria-label={ep.image.alt[lang]} style={`--soleil-x: ${donnees.soleil?.x ?? 50}%; --soleil-y: ${donnees.soleil?.y ?? 14}%;`}>
-            {cles.map((cle) => <img class="calque" data-cle={cle} src={donnees.images[cle]} alt="" width="1920" height="1080" decoding="async" />)}
+            {cles.map((cle) => <img class="calque" data-cle={cle} src={donnees.images[cle]} alt="" width="1920" height="1080" decoding="async" style={donnees.masques?.[cle] ? `-webkit-mask-image: ${donnees.masques[cle]}; mask-image: ${donnees.masques[cle]};` : undefined} />)}
             <span class="soleil" aria-hidden="true"><i></i><i></i><i></i></span>
           </div>
           <svg class="filtres" width="0" height="0" aria-hidden="true" focusable="false">
@@ -105,7 +108,7 @@ const cles = Object.keys(donnees.images);
   .scene-recit { position: relative; height: calc((var(--plans) + .6) * 100svh); }
   .cadre-fixe { position: sticky; top: 0; height: 100svh; overflow: hidden; }
   .camera { position: absolute; left: 50%; top: 50%; aspect-ratio: 16 / 9; width: max(100vw, calc(100svh * 16 / 9)); translate: -50% -50%; will-change: transform; }
-  .calque { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+  .calque { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
   .filtres { position: absolute; }
   [data-effets~="ble"] .camera, [data-effets~="vent"] .camera { filter: url(#souffle); }
 
@@ -119,7 +122,7 @@ const cles = Object.keys(donnees.images);
   @keyframes onde-soleil { 0% { scale: .8; opacity: 0; } 15% { opacity: .9; } 100% { scale: 3.2; opacity: 0; } }
 
   /* les traits bleus, noirs et verts qui scintillent en stop-motion (plan 2.6) */
-  .traits { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .8s; mix-blend-mode: hard-light; }
+  .traits { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .8s; }
   [data-effets~="traits"] .traits { opacity: 1; }
 
   /* « She ached. » : seul, dans le noir */
@@ -140,7 +143,7 @@ const cles = Object.keys(donnees.images);
   .texte-plan { position: absolute; z-index: 5; opacity: 0; pointer-events: none; max-width: min(34rem, 86vw); }
   .texte-plan p { margin: 0; font-family: "Source Serif 4", Georgia, serif; font-size: clamp(1.2rem, 1rem + .7vw, 1.65rem); line-height: 1.6; color: #F4EBDC;
     text-shadow: 0 1px 2px rgba(0, 0, 0, .9), 0 0 24px rgba(0, 0, 0, .8); }
-  .texte-plan::before { content: ""; position: absolute; inset: -2.5rem -3rem; z-index: -1; border-radius: 50%; background: radial-gradient(ellipse closest-side, rgba(11, 8, 7, .62), rgba(11, 8, 7, .3) 65%, transparent); }
+  .texte-plan::before { content: ""; position: absolute; inset: -2.5rem -3rem; z-index: -1; border-radius: 50%; background: radial-gradient(ellipse closest-side, rgba(11, 8, 7, .74), rgba(11, 8, 7, .4) 65%, transparent); }
   .texte-plan.premier p::first-letter { float: left; font-family: "IM Fell French Canon", serif; font-size: 3.6em; line-height: .8; margin: .08em .1em 0 0; color: var(--cerise); }
   .place-gauche { left: clamp(1.2rem, 7vw, 7rem); top: 50%; translate: 0 -50%; }
   .place-droite { right: clamp(1.2rem, 7vw, 7rem); top: 50%; translate: 0 -50%; }

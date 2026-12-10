@@ -177,6 +177,15 @@ export function lancerRecit() {
   const toile = racine.querySelector<HTMLCanvasElement>('canvas.traits');
   const ctx = toile?.getContext('2d') ?? null;
   const couleurs = ['#1E2F5C', '#2E4F8A', '#0A0A0C', '#16201A', '#2F5A2C', '#557A3A', '#9DB4D6', '#9FB59A'];
+  // la planche Firefly de Sabine : chaque trait est découpé par sa boîte (x, y, w, h)
+  type Boite = { x: number; y: number; w: number; h: number };
+  const boites: Boite[] = racine.dataset.traits ? JSON.parse(racine.dataset.traits) : [];
+  const planche = new Image();
+  let plancheOk = false;
+  if (boites.length && racine.dataset.traitsImage) {
+    planche.src = racine.dataset.traitsImage;
+    planche.decode().then(() => { plancheOk = true; }).catch(() => {});
+  }
   let derniereImage = 0;
   const traits = (temps: number) => {
     if (!toile || !ctx || !(racine.dataset.effets || '').includes('traits')) return;
@@ -184,6 +193,21 @@ export function lancerRecit() {
     derniereImage = temps;
     const l = (toile.width = toile.clientWidth), h = (toile.height = toile.clientHeight);
     const aleat = (a: number, b: number) => a + Math.random() * (b - a);
+    if (plancheOk) {
+      const nombre = Math.round(aleat(12, 20));
+      const echelle = Math.min(l, h) / 720;
+      for (let k = 0; k < nombre; k++) {
+        const b = boites[Math.floor(Math.random() * boites.length)];
+        const e = echelle * aleat(0.35, 0.85);
+        ctx.save();
+        ctx.globalAlpha = aleat(0.4, 0.8);
+        ctx.translate(aleat(0, l), aleat(0, h));
+        ctx.rotate(aleat(-0.9, 0.9));
+        ctx.drawImage(planche, b.x, b.y, b.w, b.h, (-b.w * e) / 2, (-b.h * e) / 2, b.w * e, b.h * e);
+        ctx.restore();
+      }
+      return;
+    }
     const nombre = Math.round(aleat(14, 26));
     for (let k = 0; k < nombre; k++) {
       ctx.save();
