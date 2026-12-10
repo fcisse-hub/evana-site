@@ -26,7 +26,7 @@
   "soleil": { "x": 50, "y": 13 },
   "traits": "/images/episode-1/2-6-traits.webp",
   "masques": {
-    "evans-seul": "linear-gradient(to bottom, #000 72%, transparent 87%)",
+    "evans-seul": "linear-gradient(to bottom, #000 66%, transparent 80%)",
     "foule": "linear-gradient(to right, #000 44.6%, transparent 45.8%, transparent 55.6%, #000 56.8%)"
   },
   "mouvements": {
