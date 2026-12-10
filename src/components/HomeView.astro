@@ -14,6 +14,7 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
     <h1>{serie.titre[lang]}</h1>
     <p class="accroche">{serie.accroche[lang]}</p>
     <p class="presentation">{serie.presentation[lang]}</p>
+    {lang === 'fr' && <p class="bientot version-a-venir">{t.recitFrAVenir}</p>}
   </section>
 
   <section id="episodes" class="episodes" aria-labelledby="titre-episodes">

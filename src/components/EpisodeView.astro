@@ -36,6 +36,7 @@ const donnees = tousLesPlans[`../data/plans/${ep.slug}.json`] as any;
       <h1>{ep.titre[lang]}</h1>
       {lang === 'fr' && <p class="titre-original" lang="en">{ep.titre.en}</p>}
       <p class="meta">{ep.saison[lang]} · {ep.age_evana[lang]}</p>
+      {lang === 'fr' && <p class="bientot version-a-venir">{t.recitFrAVenir}</p>}
       <p class="resume">{ep.resume[lang]}</p>
 
       <section class="podfic" aria-labelledby="titre-podfic">
@@ -47,7 +48,6 @@ const donnees = tousLesPlans[`../data/plans/${ep.slug}.json`] as any;
         <audio controls preload="none" src={audio} lang={audioLang}>
           <a href={audio}>{t.audioUnsupported}</a>
         </audio>
-        {lang === 'fr' && !ep.audio.fr && <p class="bientot">{t.podficFrSoon}</p>}
       </section>
 
       <p class="blog">

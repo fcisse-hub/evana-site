@@ -30,6 +30,7 @@ const traits = planches[`../data/plans/${ep.slug}-traits.json`] ?? null;
         <a href={episodeUrl('en', ep.slug)} hreflang="en" lang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
       </nav>
     </header>
+    {lang === 'fr' && donnees.plans.some((p: Plan) => !p.texte.fr) && <p class="version-a-venir">{t.recitFrAVenir}</p>}
 
     <main id="contenu">
       <h1 class="sr-only">{ep.titre[lang]}</h1>
@@ -103,6 +104,12 @@ const traits = planches[`../data/plans/${ep.slug}-traits.json`] ?? null;
   .recit-langues { display: flex; gap: 1rem; letter-spacing: .08em; }
   .recit-langues a { text-decoration: none; color: var(--creme-2); }
   .recit-langues a[aria-current="page"] { color: var(--creme); border-bottom: 1px solid var(--or); }
+
+  /* mention « version française à venir » : sous la barre, au premier écran, puis elle s'efface au défilement */
+  .version-a-venir { position: fixed; z-index: 20; top: 3.6rem; left: 50%; translate: -50% 0; width: max-content; max-width: calc(100vw - 2rem); margin: 0;
+    padding: .35rem 1rem; border-radius: 999px; background: rgba(11, 8, 7, .62); color: var(--or); text-align: center;
+    font-family: "IM Fell English", serif; font-style: italic; font-size: clamp(1rem, .9rem + .3vw, 1.2rem); pointer-events: none; transition: opacity .6s; }
+  .recit:not([data-plan="0"]) .version-a-venir { opacity: 0; }
 
   /* la scène : une hauteur de défilement par plan, le cadre reste fixe */
   .scene-recit { position: relative; height: calc((var(--plans) + .6) * 100svh); }
@@ -195,6 +202,7 @@ const traits = planches[`../data/plans/${ep.slug}-traits.json`] ?? null;
 
   @media (max-width: 720px) {
     .recit-titre { display: none; }
+    .version-a-venir { font-size: .92rem; padding: .3rem .8rem; text-wrap: balance; }
     .recit-barre { justify-content: space-between; }
     .texte-plan, .place-gauche, .place-droite, .place-bas, .place-centre, .place-haut { left: 1rem; right: 1rem; top: auto; bottom: 7.5rem; translate: none; max-width: none; text-align: left; }
     .texte-plan p { font-size: 1.12rem; }
