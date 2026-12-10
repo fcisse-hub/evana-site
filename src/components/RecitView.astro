@@ -1,0 +1,195 @@
+---
+// Page d'un épisode en récit immersif : un cadre 16:9 fixe, des calques qui apparaissent au défilement,
+// une caméra qui se rapproche, le texte plan par plan. Tout vient de src/data/plans/<episode>.json.
+// En mode « écoute », les plans suivent la podfic, phrase par phrase.
+// Maquette de Sabine : wireframes/scans/02_episode-1_2026-12-03.pdf.
+import Base from '../layouts/Base.astro';
+import { ui, serie, episodes, episodeUrl, homeUrl, type Lang, type Episode } from '../i18n';
+
+interface Plan { id: string; debut: number; visibles: string[]; camera: { zoom: number; x: number; y: number }; effets: string[]; place: string; texte: Record<string, string | null> }
+interface Plans { episode: string; debut_podfic: number; fin_podfic: number; images: Record<string, string>; plans: Plan[] }
+interface Props { lang: Lang; ep: Episode; donnees: Plans }
+const { lang, ep, donnees } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+const i = episodes.findIndex((e) => e.slug === ep.slug);
+const next = episodes[i + 1];
+const audio = ep.audio[lang] ?? ep.audio.en;
+const cles = Object.keys(donnees.images);
+---
+<Base lang={lang} title={`${ep.titre[lang]} · ${serie.titre[lang]}`} description={ep.resume[lang]} altPath={episodeUrl(other, ep.slug)} accent={ep.couleur} immersif>
+  <div class="recit" data-plan="0" data-effets="" data-plans={JSON.stringify(donnees.plans.map(({ debut, visibles, camera, effets }) => ({ debut, visibles, camera, effets })))}>
+    <header class="recit-barre">
+      <a class="retour" href={homeUrl(lang)}>{serie.titre[lang]}</a>
+      <p class="recit-titre"><span class="numero">{t.episode} {ep.ordre}</span> {ep.titre[lang]}</p>
+      <nav class="recit-langues" aria-label={t.langNav}>
+        <a href={episodeUrl('fr', ep.slug)} hreflang="fr" lang="fr" aria-current={lang === 'fr' ? 'page' : undefined}>FR</a>
+        <a href={episodeUrl('en', ep.slug)} hreflang="en" lang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+      </nav>
+    </header>
+
+    <main id="contenu">
+      <h1 class="sr-only">{ep.titre[lang]}</h1>
+      <section class="scene-recit" style={`--plans: ${donnees.plans.length};`}>
+        <div class="cadre-fixe">
+          <div class="camera" role="img" aria-label={ep.image.alt[lang]}>
+            {cles.map((cle) => <img class="calque" data-cle={cle} src={donnees.images[cle]} alt="" width="1920" height="1080" decoding="async" />)}
+            <span class="soleil" aria-hidden="true"></span>
+            <span class="voile bleu" aria-hidden="true"></span>
+            <span class="voile noir" aria-hidden="true"></span>
+            <span class="voile vert" aria-hidden="true"></span>
+          </div>
+          <svg class="filtres" width="0" height="0" aria-hidden="true" focusable="false">
+            <filter id="vent-ble"><feTurbulence id="vent-ble-souffle" type="fractalNoise" baseFrequency="0.008 0.02" numOctaves="2" seed="3" result="b" /><feDisplacementMap in="SourceGraphic" in2="b" scale="9" xChannelSelector="R" yChannelSelector="G" /></filter>
+          </svg>
+          <p class="nom-evana" aria-hidden="true">{'Evana'.split('').map((l, n) => <span style={`--n:${n}`}>{l}</span>)}</p>
+          <div class="grain" aria-hidden="true"></div>
+          <div class="vignette" aria-hidden="true"></div>
+
+          {donnees.plans.map((p, n) => {
+            const texte = p.texte[lang] ?? p.texte.en;
+            const langTexte = p.texte[lang] ? lang : 'en';
+            return <div class:list={['texte-plan', `place-${p.place}`, { premier: n === 0 }]} data-n={n} lang={langTexte}><p>{texte}</p></div>;
+          })}
+          <p class="defilez" aria-hidden="true">{t.defilez}</p>
+        </div>
+      </section>
+
+      <section class="apres">
+        <p class="fin-episode">{t.finEpisode}</p>
+        {next && <a class="suivant" href={episodeUrl(lang, next.slug)}><span>{t.next}</span>{next.titre[lang]}</a>}
+        <p class="blog"><a href={ep.url_blog}>{t.readBlog}</a></p>
+      </section>
+    </main>
+
+    <div class="ecoute" data-actif="false">
+      <img class="ecoute-couverture" src={serie.podfic_couverture.en} alt="" width="600" height="600" />
+      <button class="ecoute-bouton" type="button" data-jouer={t.ecouterJouer} data-pause={t.ecouterPause} aria-label={t.ecouterJouer}>
+        <svg class="icone-jouer" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg>
+        <svg class="icone-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg>
+      </button>
+      <div class="ecoute-texte"><p class="ecoute-titre">{t.podfic}</p><p class="ecoute-info">{t.podficEn}</p></div>
+      <div class="ecoute-barre-progression" aria-hidden="true"><span></span></div>
+    </div>
+
+    <audio class="podfic-audio" src={audio} preload="metadata" data-debut={donnees.debut_podfic} data-fin={donnees.fin_podfic}></audio>
+    <audio class="musique-audio" src={serie.musique.src} preload="none" loop></audio>
+    <button class="coin-musique" type="button" aria-pressed="false" data-couper={t.musiqueCouper} data-remettre={t.musiqueRemettre} aria-label={t.musiqueCouper}>
+      <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="note" d="M15 28.5a4 3.2 0 1 1-2-2.8V9l15-3.5v17.8a4 3.2 0 1 1-2-2.8V11.3L15 13.8z" /><path class="barre-muet" d="M7 7 L33 33" /></svg>
+    </button>
+  </div>
+</Base>
+
+<script>
+  import { lancerRecit } from '../scripts/recit';
+  lancerRecit();
+</script>
+
+
+<style>
+  .recit { background: #0B0807; color: var(--creme); }
+  .recit main { padding: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* barre du haut, discrète */
+  .recit-barre { position: fixed; z-index: 20; inset: 0 0 auto 0; display: flex; align-items: baseline; gap: 1.5rem; padding: 1rem clamp(1rem, 4vw, 3rem);
+    font-family: "IM Fell English", serif; font-size: clamp(1rem, .9rem + .3vw, 1.2rem); background: linear-gradient(to bottom, rgba(11, 8, 7, .75), transparent); }
+  .retour { text-decoration: none; color: var(--creme-2); font-style: italic; }
+  .retour::before { content: "← "; }
+  .recit-titre { margin: 0 auto 0 0; color: var(--creme); }
+  .recit-titre .numero { color: var(--or); font-style: italic; margin-right: .4rem; }
+  .recit-langues { display: flex; gap: 1rem; letter-spacing: .08em; }
+  .recit-langues a { text-decoration: none; color: var(--creme-2); }
+  .recit-langues a[aria-current="page"] { color: var(--creme); border-bottom: 1px solid var(--or); }
+
+  /* la scène : une hauteur de défilement par plan, le cadre reste fixe */
+  .scene-recit { position: relative; height: calc((var(--plans) + .6) * 100svh); }
+  .cadre-fixe { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .camera { position: absolute; left: 50%; top: 50%; aspect-ratio: 16 / 9; width: max(100vw, calc(100svh * 16 / 9)); translate: -50% -50%; will-change: transform; }
+  .calque { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+  .filtres { position: absolute; }
+  [data-effets~="vent"] .calque { filter: url(#vent-ble); }
+
+  /* le soleil, sur son propre calque */
+  .soleil { position: absolute; left: var(--soleil-x, 50%); top: var(--soleil-y, 13%); width: 22%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0; transition: opacity 1.2s;
+    background: radial-gradient(circle, rgba(255, 250, 225, .85) 0 12%, rgba(255, 220, 140, .45) 26%, rgba(255, 190, 90, .14) 50%, transparent 70%); mix-blend-mode: screen; animation: brule 5s ease-in-out infinite; }
+  [data-effets~="soleil"] .soleil { opacity: 1; }
+  @keyframes brule { 50% { scale: 1.12; filter: blur(2px); } }
+
+  /* les voiles de couleur : Evana blue, Evana black, Evana green */
+  .voile { position: absolute; inset: -10%; opacity: 0; pointer-events: none; mix-blend-mode: color; filter: blur(30px); }
+  .voile.bleu { background: radial-gradient(ellipse 45% 55% at 30% 45%, #2E4F8A, transparent 70%), radial-gradient(ellipse 30% 40% at 70% 60%, #3B5FA0, transparent 70%); }
+  .voile.noir { background: radial-gradient(ellipse 50% 60% at 60% 40%, #0A0A0C, transparent 72%); mix-blend-mode: multiply; }
+  .voile.vert { background: radial-gradient(ellipse 45% 55% at 65% 55%, #3E6B35, transparent 70%), radial-gradient(ellipse 25% 35% at 25% 30%, #557A3A, transparent 70%); }
+
+  /* « They call her Evana. » : le nom écrit en grand */
+  .nom-evana { position: absolute; left: 0; right: 0; top: 30%; margin: 0; text-align: center; font-family: "IM Fell French Canon", serif; font-size: clamp(4rem, 2rem + 10vw, 11rem); color: var(--creme); letter-spacing: .06em; pointer-events: none;
+    text-shadow: 0 4px 40px rgba(0, 0, 0, .7); }
+  .nom-evana span { display: inline-block; opacity: 0; translate: 0 .3em; filter: blur(6px); transition: opacity 1s, translate 1.2s, filter 1.2s; transition-delay: calc(var(--n) * .18s); }
+  [data-effets~="nom"] .nom-evana span { opacity: 1; translate: 0 0; filter: none; }
+
+  .grain { position: absolute; inset: 0; pointer-events: none; opacity: .14; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+  .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(11, 8, 7, .6) 100%); }
+
+  /* le texte de chaque plan */
+  .texte-plan { position: absolute; z-index: 5; opacity: 0; pointer-events: none; max-width: min(34rem, 86vw); }
+  .texte-plan p { margin: 0; font-family: "Source Serif 4", Georgia, serif; font-size: clamp(1.2rem, 1rem + .7vw, 1.65rem); line-height: 1.6; color: #F4EBDC;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .9), 0 0 24px rgba(0, 0, 0, .8); }
+  .texte-plan::before { content: ""; position: absolute; inset: -2.5rem -3rem; z-index: -1; border-radius: 50%; background: radial-gradient(ellipse closest-side, rgba(11, 8, 7, .62), rgba(11, 8, 7, .3) 65%, transparent); }
+  .texte-plan.premier p::first-letter { float: left; font-family: "IM Fell French Canon", serif; font-size: 3.6em; line-height: .8; margin: .08em .1em 0 0; color: var(--cerise); }
+  .place-gauche { left: clamp(1.2rem, 7vw, 7rem); top: 50%; translate: 0 -50%; }
+  .place-droite { right: clamp(1.2rem, 7vw, 7rem); top: 50%; translate: 0 -50%; }
+  .place-bas { left: 50%; bottom: 9vh; translate: -50% 0; max-width: min(46rem, 90vw); text-align: center; }
+  .place-centre { left: 50%; bottom: 16vh; translate: -50% 0; text-align: center; }
+  .place-centre p { font-family: "IM Fell English", serif; font-style: italic; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.6rem); }
+
+  .defilez { position: absolute; left: 50%; bottom: 3vh; translate: -50% 0; margin: 0; font-family: "IM Fell English", serif; font-style: italic; color: var(--creme-2); font-size: 1.05rem; transition: opacity .6s; animation: respire 2.4s ease-in-out infinite; }
+  .defilez::after { content: " ↓"; }
+  .recit:not([data-plan="0"]) .defilez, .recit[data-mode="ecoute"] .defilez { opacity: 0; }
+  @keyframes respire { 50% { translate: -50% 6px; } }
+
+  /* après le récit */
+  .apres { min-height: 70svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4rem; padding: 4rem 1.5rem 8rem; text-align: center; background: linear-gradient(#0B0807, var(--nuit)); }
+  .fin-episode { margin: 0; font-family: "IM Fell French Canon", serif; font-size: clamp(2rem, 1.5rem + 2vw, 3.2rem); }
+  .suivant { display: flex; flex-direction: column; gap: .3rem; text-decoration: none; font-family: "IM Fell English", serif; font-size: 1.6rem; color: var(--creme); }
+  .suivant span { font-style: italic; font-size: 1.05rem; color: var(--or); }
+  .suivant span::after { content: " →"; }
+  .apres .blog { color: var(--creme-2); }
+
+  /* le lecteur de la podfic (mode écoute), en bas */
+  .ecoute { position: fixed; z-index: 20; left: 50%; bottom: 1.2rem; translate: -50% 0; display: flex; align-items: center; gap: .9rem; padding: .55rem 1.2rem .55rem .55rem; border-radius: 999px;
+    background: rgba(16, 12, 10, .86); border: 1px solid color-mix(in srgb, var(--or) 35%, transparent); backdrop-filter: blur(6px); box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, .5); }
+  .recit:not([data-mode="ecoute"]) .ecoute { display: none; }
+  .ecoute-couverture { width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover; }
+  .ecoute-bouton { width: 2.8rem; height: 2.8rem; border-radius: 50%; border: 1px solid var(--or); background: none; color: var(--creme); cursor: pointer; display: grid; place-items: center; }
+  .ecoute-bouton svg { width: 1.2rem; height: 1.2rem; fill: currentColor; }
+  .icone-pause { display: none; }
+  .ecoute[data-actif="true"] .icone-pause { display: block; }
+  .ecoute[data-actif="true"] .icone-jouer { display: none; }
+  .ecoute-texte p { margin: 0; line-height: 1.25; }
+  .ecoute-titre { font-family: "IM Fell English", serif; font-size: 1.1rem; }
+  .ecoute-info { font-size: .85rem; color: var(--creme-2); font-style: italic; }
+  .ecoute-barre-progression { position: absolute; left: 1.5rem; right: 1.5rem; bottom: .25rem; height: 2px; background: rgba(237, 227, 211, .12); border-radius: 2px; overflow: hidden; }
+  .ecoute-barre-progression span { display: block; height: 100%; width: var(--avancee, 0%); background: var(--or); }
+
+  /* la musique (mode lecture) */
+  .coin-musique { position: fixed; z-index: 20; left: clamp(1rem, 3vw, 2.5rem); bottom: 1.4rem; width: 2.6rem; height: 2.6rem; background: none; border: 0; padding: 0; cursor: pointer; color: var(--creme-2); }
+  .recit[data-mode="ecoute"] .coin-musique { display: none; }
+  .coin-musique svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+  .coin-musique .note { fill: currentColor; stroke: none; }
+  .coin-musique .barre-muet { opacity: 0; stroke: var(--cerise); stroke-width: 2.4; }
+  .coin-musique[aria-pressed="true"] .barre-muet { opacity: 1; }
+
+  @media (max-width: 720px) {
+    .recit-titre { display: none; }
+    .recit-barre { justify-content: space-between; }
+    .texte-plan, .place-gauche, .place-droite, .place-bas, .place-centre { left: 1rem; right: 1rem; top: auto; bottom: 7.5rem; translate: none; max-width: none; text-align: left; }
+    .texte-plan p { font-size: 1.12rem; }
+    .ecoute-texte { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .soleil, .defilez { animation: none; }
+    [data-effets~="vent"] .calque { filter: none; }
+  }
+</style>

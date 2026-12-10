@@ -1,6 +1,7 @@
 ---
 // Page d'un épisode, générée depuis episodes.json pour chaque langue.
 import Base from '../layouts/Base.astro';
+import RecitView from './RecitView.astro';
 import { ui, serie, episodes, episodeUrl, episodesListUrl, duree, dateLongue, type Lang, type Episode } from '../i18n';
 
 interface Props { lang: Lang; ep: Episode }
@@ -13,7 +14,11 @@ const next = episodes[i + 1];
 const audio = ep.audio[lang] ?? ep.audio.en;
 const audioLang: Lang = ep.audio[lang] ? lang : 'en';
 const dureeAudio = ep.duree_audio[audioLang];
+// Si l'épisode a son récit en plans (src/data/plans/<slug>.json), la page devient immersive.
+const tousLesPlans = import.meta.glob('../data/plans/*.json', { eager: true, import: 'default' });
+const donnees = tousLesPlans[`../data/plans/${ep.slug}.json`] as any;
 ---
+{donnees ? <RecitView lang={lang} ep={ep} donnees={donnees} /> : (
 <Base
   lang={lang}
   title={`${ep.titre[lang]} · ${serie.titre[lang]}`}
@@ -57,3 +62,4 @@ const dureeAudio = ep.duree_audio[audioLang];
     </div>
   </article>
 </Base>
+)}
