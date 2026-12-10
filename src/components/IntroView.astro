@@ -208,8 +208,9 @@ const images = [
   .objet { position: relative; display: block; width: 100%; aspect-ratio: 1; transition: transform .5s ease, filter .5s ease; filter: drop-shadow(0 1.2rem 1.6rem rgba(0, 0, 0, .7)); }
   .entree:hover .objet, .entree:focus-visible .objet { transform: translateY(-6px) scale(1.03); filter: drop-shadow(0 1.6rem 2rem rgba(0, 0, 0, .8)) drop-shadow(0 0 1.4rem rgba(201, 161, 95, .18)); }
   .etiquette { font-family: "IM Fell English", serif; font-style: italic; font-size: clamp(1.25rem, .85rem + 1vw, 1.8rem); line-height: 1.2; text-align: center; text-shadow: 0 1px 3px #000, 0 2px 14px #000; }
-  .decouvrir { position: absolute; left: 50%; bottom: calc(clamp(4.5rem, 9vh, 6rem) - .35rem); transform: translateX(-50%); width: max-content; margin: 0;
-    padding: .7rem 2.4rem; font-family: "IM Fell English", serif; font-style: italic; color: var(--creme); font-size: clamp(1.2rem, .85rem + .8vw, 1.6rem); text-align: center;
+  /* entre le livre et le gramophone, centrée sur eux, sur deux lignes si besoin */
+  .decouvrir { grid-column: 2; grid-row: 1; align-self: center; justify-self: center; margin: 0 0 3.2rem; max-width: 100%;
+    padding: .7rem 1.6rem; font-family: "IM Fell English", serif; font-style: italic; color: var(--creme); font-size: clamp(1.15rem, .8rem + .75vw, 1.55rem); line-height: 1.3; text-align: center;
     background: radial-gradient(ellipse closest-side, rgba(11, 8, 7, .62), rgba(11, 8, 7, .35) 60%, transparent); text-shadow: 0 1px 3px #000, 0 2px 14px #000; }
 
   /* Le livre (aquarelles Firefly de Sabine) : fermé au repos ; au survol il pivote vers le curseur,
