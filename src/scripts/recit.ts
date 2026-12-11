@@ -4,7 +4,11 @@
 import Lenis from 'lenis';
 
 type Camera = { zoom: number; x: number; y: number };
-type Plan = { debut: number; visibles: string[]; camera: Camera; effets: string[]; depart_camera?: Camera };
+type Plan = { debut: number; visibles: string[]; camera: Camera; effets: string[]; depart_camera?: Camera;
+  // cadrage propre au téléphone (écran en portrait) : on n'y voit qu'une bande de l'image 16:9, on la déplace vers l'essentiel
+  // fin : panoramique, la caméra glisse ensuite vers ce cadrage pendant le plan
+  // depart : point de départ propre au téléphone ; null pour partir simplement du plan précédent
+  mobile?: { camera?: Partial<Camera>; fin?: Partial<Camera>; depart?: Camera | null } };
 
 const borne = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const douce = (a: number, b: number, v: number) => { const x = borne((v - a) / (b - a)); return x * x * (3 - 2 * x); };
@@ -39,6 +43,13 @@ export function lancerRecit() {
     return borne(q - (j - 1));
   };
 
+  // taille réelle de la caméra (image 16:9 qui couvre l'écran), relue quand l'écran change
+  let largeurCamera = camera.offsetWidth || innerWidth, hauteurCamera = camera.offsetHeight || innerHeight;
+  let portrait = innerWidth < innerHeight;
+  addEventListener('resize', () => { largeurCamera = camera.offsetWidth || innerWidth; hauteurCamera = camera.offsetHeight || innerHeight; portrait = innerWidth < innerHeight; });
+  const cadrage = (pl: Plan): Camera => (portrait && pl.mobile?.camera ? { ...pl.camera, ...pl.mobile.camera } : pl.camera);
+  const cadrageFin = (pl: Plan): Camera => (portrait && pl.mobile?.fin ? { ...cadrage(pl), ...pl.mobile.fin } : cadrage(pl));
+
   let planCourant = -1;
   const rendre = (g: number) => {
     const i = Math.min(Math.floor(g), n - 1);
@@ -64,14 +75,20 @@ export function lancerRecit() {
 
     // caméra : zoom et cadrage, du plan précédent au plan courant
     // un plan peut partir d'un cadrage à lui (ex. 2.5 : du gros plan, on recule)
-    const depart = plan.depart_camera ?? avant.camera;
-    const tc = i === 0 ? 1 : douce(0, plan.depart_camera ? 0.8 : 0.55, p);
-    const z = depart.zoom + (plan.camera.zoom - depart.zoom) * tc;
-    const x = depart.x + (plan.camera.x - depart.x) * tc;
-    const y = depart.y + (plan.camera.y - depart.y) * tc;
-    const marge = (z - 1) * 50;
-    const tx = borne(-z * (x - 50), -marge, marge);
-    const ty = borne(-z * (y - 50), -marge, marge);
+    // sur téléphone (portrait), un plan peut avoir son propre cadrage, voire un panoramique
+    const vise = cadrage(plan), fin = cadrageFin(plan);
+    const departPlan = portrait && plan.mobile && 'depart' in plan.mobile ? plan.mobile.depart ?? undefined : plan.depart_camera;
+    const depart = departPlan ?? cadrageFin(avant);
+    const tc = i === 0 ? 1 : douce(0, departPlan ? 0.8 : 0.55, p);
+    const tf = douce(0.35, 0.95, p);
+    const z = depart.zoom + (vise.zoom - depart.zoom) * tc + (fin.zoom - vise.zoom) * tf;
+    const x = depart.x + (vise.x - depart.x) * tc + (fin.x - vise.x) * tf;
+    const y = depart.y + (vise.y - depart.y) * tc + (fin.y - vise.y) * tf;
+    // jusqu'où la caméra peut glisser sans montrer de bord : dépend de la place de l'image autour de l'écran
+    const margeX = Math.max(0, 50 * (z - innerWidth / largeurCamera));
+    const margeY = Math.max(0, 50 * (z - innerHeight / hauteurCamera));
+    const tx = borne(-z * (x - 50), -margeX, margeX);
+    const ty = borne(-z * (y - 50), -margeY, margeY);
     camera.style.transform = `translate(${tx}%, ${ty}%) scale(${z})`;
 
     // texte du plan : il arrive, reste, puis s'efface
@@ -253,4 +270,17 @@ export function lancerRecit() {
     requestAnimationFrame(boucle);
   };
   requestAnimationFrame(boucle);
+
+  /* « Tournez votre téléphone » : la bulle s'affiche quelques secondes, puis se replie ; on la rouvre en touchant l'icône */
+  const tourner = racine.querySelector<HTMLButtonElement>('.tourner');
+  if (tourner) {
+    const ouvrir = (oui: boolean) => { tourner.toggleAttribute('data-ouvert', oui); tourner.setAttribute('aria-expanded', String(oui)); };
+    let minuteur = setTimeout(() => ouvrir(false), 6000);
+    tourner.addEventListener('click', () => {
+      clearTimeout(minuteur);
+      const oui = !tourner.hasAttribute('data-ouvert');
+      ouvrir(oui);
+      if (oui) minuteur = setTimeout(() => ouvrir(false), 6000);
+    });
+  }
 }

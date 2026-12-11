@@ -21,7 +21,7 @@ const planches = import.meta.glob('../data/plans/*-traits.json', { eager: true, 
 const traits = planches[`../data/plans/${ep.slug}-traits.json`] ?? null;
 ---
 <Base lang={lang} title={`${ep.titre[lang]} · ${serie.titre[lang]}`} description={ep.resume[lang]} altPath={episodeUrl(other, ep.slug)} accent={ep.couleur} immersif>
-  <div class="recit" data-plan="0" data-effets="" data-plans={JSON.stringify(donnees.plans.map(({ debut, visibles, camera, effets, depart_camera }: any) => ({ debut, visibles, camera, effets, depart_camera })))} data-mouvements={JSON.stringify(donnees.mouvements ?? {})} data-traits-image={donnees.traits ?? ''} data-traits={traits ? JSON.stringify(traits) : ''}>
+  <div class="recit" data-plan="0" data-effets="" data-plans={JSON.stringify(donnees.plans.map(({ debut, visibles, camera, effets, depart_camera, mobile }: any) => ({ debut, visibles, camera, effets, depart_camera, mobile })))} data-mouvements={JSON.stringify(donnees.mouvements ?? {})} data-traits-image={donnees.traits ?? ''} data-traits={traits ? JSON.stringify(traits) : ''}>
     <header class="recit-barre">
       <a class="retour" href={homeUrl(lang)}>{serie.titre[lang]}</a>
       <p class="recit-titre"><span class="numero">{t.episode} {ep.ordre}</span> {ep.titre[lang]}</p>
@@ -77,6 +77,11 @@ const traits = planches[`../data/plans/${ep.slug}-traits.json`] ?? null;
 
     <audio class="podfic-audio" src={audio} preload="metadata" data-debut={donnees.debut_podfic} data-fin={donnees.fin_podfic}></audio>
     <audio class="musique-audio" src={serie.musique.src} preload="none" loop></audio>
+    <!-- téléphone tenu à la verticale : une invitation à le tourner, pour voir l'image entière -->
+    <button class="tourner" type="button" data-ouvert aria-expanded="true" aria-label={t.tourner}>
+      <span class="tourner-bulle" aria-hidden="true">{t.tourner}</span>
+      <svg class="tourner-icone" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="13" y="6" width="14" height="28" rx="2.5" /><path d="M18 30.5h4" /><path class="fleche" d="M31 12a12 12 0 0 1 3 9M34 21l-2.6-1.2M34 21l1.4-2.6" /></svg>
+    </button>
     <button class="coin-musique" type="button" aria-pressed="false" data-couper={t.musiqueCouper} data-remettre={t.musiqueRemettre} aria-label={t.musiqueCouper}>
       <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="note" d="M15 28.5a4 3.2 0 1 1-2-2.8V9l15-3.5v17.8a4 3.2 0 1 1-2-2.8V11.3L15 13.8z" /><path class="barre-muet" d="M7 7 L33 33" /></svg>
     </button>
@@ -196,6 +201,20 @@ const traits = planches[`../data/plans/${ep.slug}-traits.json`] ?? null;
   /* la musique (mode lecture) */
   .coin-musique { position: fixed; z-index: 20; left: clamp(1rem, 3vw, 2.5rem); bottom: 1.4rem; width: 2.6rem; height: 2.6rem; background: none; border: 0; padding: 0; cursor: pointer; color: var(--creme-2); }
   .recit[data-mode="ecoute"] .coin-musique { display: none; }
+
+  /* « Tournez votre téléphone » : seulement sur un écran tactile tenu à la verticale */
+  .tourner { display: none; position: fixed; z-index: 20; right: 1rem; bottom: 1.3rem; align-items: center; gap: .6rem; padding: 0; background: none; border: 0; color: var(--creme-2); cursor: pointer; }
+  .tourner-icone { width: 2.6rem; height: 2.6rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+    transform-origin: 50% 50%; animation: tourner-tel 3.2s ease-in-out infinite; filter: drop-shadow(0 0 6px rgba(0, 0, 0, .6)); }
+  .tourner-bulle { max-width: 13rem; padding: .5rem .8rem; border-radius: .6rem; background: rgba(11, 8, 7, .82); border: 1px solid color-mix(in srgb, var(--or) 35%, transparent);
+    font-family: "IM Fell English", serif; font-style: italic; font-size: .95rem; line-height: 1.3; text-align: right; color: var(--creme);
+    opacity: 0; translate: .6rem 0; transition: opacity .5s, translate .5s; pointer-events: none; }
+  .tourner[data-ouvert] .tourner-bulle { opacity: 1; translate: 0 0; }
+  @keyframes tourner-tel { 0%, 30% { rotate: 0deg; opacity: .75; } 55%, 80% { rotate: -90deg; opacity: 1; } 100% { rotate: 0deg; opacity: .75; } }
+  @media (orientation: portrait) and (hover: none) and (pointer: coarse) {
+    .tourner { display: flex; }
+    .recit[data-mode="ecoute"] .tourner { bottom: 6.2rem; }
+  }
   .coin-musique svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
   .coin-musique .note { fill: currentColor; stroke: none; }
   .coin-musique .barre-muet { opacity: 0; stroke: var(--cerise); stroke-width: 2.4; }
@@ -206,6 +225,9 @@ const traits = planches[`../data/plans/${ep.slug}-traits.json`] ?? null;
     .version-a-venir { font-size: .92rem; padding: .3rem .8rem; text-wrap: balance; }
     .recit-barre { justify-content: space-between; }
     .texte-plan, .place-gauche, .place-droite, .place-bas, .place-centre, .place-haut { left: 1rem; right: 1rem; top: auto; bottom: 7.5rem; translate: none; max-width: none; text-align: left; }
+    .place-centre { text-align: center; }
+    /* « She ached. » : seul, au milieu de l'écran (la règle de l'ordinateur le poussait hors de l'écran) */
+    [data-effets~="seule"] .place-centre { top: 50%; bottom: auto; translate: 0 -50%; }
     .texte-plan p { font-size: 1.12rem; }
     .recit[data-mode="ecoute"] .texte-plan { bottom: 9rem; }
     .ecoute-texte { display: none; }
@@ -220,6 +242,7 @@ const traits = planches[`../data/plans/${ep.slug}-traits.json`] ?? null;
   }
   @keyframes brule-leger { 50% { scale: 1.1; } }
   @media (prefers-reduced-motion: reduce) {
+    .tourner-icone { animation: none; }
     .soleil, .defilez { animation: none; }
     [data-effets~="ble"] .camera, [data-effets~="vent"] .camera { filter: none; }
     .soleil i { animation: none; }
