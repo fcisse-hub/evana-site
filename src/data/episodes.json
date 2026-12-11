@@ -23,7 +23,7 @@
         }
       }
     },
-    "musique": { "src": "/audio/musique/granular-silence.mp3", "titre": "Granular Silence", "autrice": "Sabine F. Cissé" },
+    "musique": { "src": "/audio/musique/my-unquiet-thought.mp3", "titre": "My Unquiet Thought", "autrice": "Sabine F. Cissé" },
     "prologue": {
       "titre": { "fr": "Prologue", "en": "Prologue" },
       "paragraphes": {

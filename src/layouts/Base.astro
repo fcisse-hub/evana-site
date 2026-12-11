@@ -39,6 +39,7 @@ const path = Astro.url.pathname;
       <a class="site-title" href={homeUrl(lang)}>{serie.titre[lang]}</a>
       <nav aria-label={lang === 'fr' ? 'Navigation principale' : 'Main navigation'}>
         <a href={episodesListUrl(lang)}>{t.episodes}</a>
+        <span class="separateur" aria-hidden="true">❦</span>
         <a href={creditsUrl(lang)}>{t.credits}</a>
         {FR_VISIBLE && <a class="lang" href={altPath} hreflang={other} lang={other}>{t.otherLang}</a>}
       </nav>

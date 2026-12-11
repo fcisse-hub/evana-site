@@ -164,7 +164,7 @@ export function lancerRecit() {
   window.addEventListener('wheel', reprise, { passive: true });
   window.addEventListener('touchmove', reprise, { passive: true });
 
-  /* Mode lecture : la musique « Granular Silence », au premier geste (règle des navigateurs). */
+  /* Mode lecture : la musique « My Unquiet Thought », au premier geste (règle des navigateurs). */
   const musique = racine.querySelector<HTMLAudioElement>('.musique-audio')!;
   const coin = racine.querySelector<HTMLButtonElement>('.coin-musique')!;
   musique.volume = 0.5;

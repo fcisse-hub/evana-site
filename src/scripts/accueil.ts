@@ -185,7 +185,7 @@ function feuilles(canvas: HTMLCanvasElement | null) {
   }).catch(() => {});
 }
 
-/* 5. La musique « Granular Silence » : les navigateurs refusent le son avant un geste,
+/* 5. La musique « My Unquiet Thought » : les navigateurs refusent le son avant un geste,
       elle démarre donc au premier clic, sauf si la lectrice l'a coupée. */
 function musique(racine: HTMLElement) {
   const audio = racine.querySelector<HTMLAudioElement>('.musique-audio');

@@ -27,12 +27,15 @@ const facebook = `https://www.facebook.com/sharer/sharer.php?u=${encodeURICompon
       <li><span class="a-venir">{t.ebookAVenir}</span></li>
       <li class="menu-langues">
         <a href={lang === 'en' ? homeUrl('en') : altPath} aria-current={lang === 'en' ? 'true' : undefined} lang="en">EN</a>
+        <span class="menu-sep" aria-hidden="true"></span>
         {FR_VISIBLE
           ? <a href={lang === 'fr' ? homeUrl('fr') : altPath} aria-current={lang === 'fr' ? 'true' : undefined} lang="fr">FR</a>
           : <span class="a-venir" lang="fr">{t.frAVenir}</span>}
       </li>
     </ul>
-    <p class="menu-partage">{t.partager} <a href={facebook} target="_blank" rel="noopener">Facebook</a> · <button class="menu-copier" type="button" data-adresse={adresse} data-copie={t.lienCopie}>{t.copierLien}</button></p>
+    <p class="menu-partage">{t.partager}{' '}<a href={facebook} target="_blank" rel="noopener">Facebook</a>{['Instagram', 'TikTok', 'WordPress', 'Substack'].map((nom) => <><span class="menu-point" aria-hidden="true">·</span><button class="menu-plateforme" type="button" data-nom={nom}>{nom}</button></>)}
+    </p>
+    <p class="menu-message" role="status" data-adresse={adresse} data-titre={serie.titre[lang]} data-copie={t.lienCopiePour}></p>
     <p class="menu-mentions"><a href={creditsUrl(lang)}>{t.mentions}</a></p>
   </div>
 </dialog>
@@ -46,10 +49,17 @@ const facebook = `https://www.facebook.com/sharer/sharer.php?u=${encodeURICompon
     ecran.addEventListener('close', () => document.documentElement.classList.remove('menu-ouvert'));
     // un clic sur le fond (hors du contenu) ferme aussi le menu
     ecran.addEventListener('click', (e) => { if (e.target === ecran) ecran.close(); });
-    const copier = ecran.querySelector<HTMLButtonElement>('.menu-copier');
-    copier?.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(copier.dataset.adresse!); copier.textContent = copier.dataset.copie!; } catch { /* rien */ }
-    });
+    // Instagram, TikTok, WordPress et Substack n'ont pas de lien de partage pour le web :
+    // sur téléphone, on ouvre le partage du téléphone (où ces applications apparaissent) ;
+    // sinon, on copie l'adresse du site, prête à être collée dans la publication.
+    const message = ecran.querySelector<HTMLElement>('.menu-message')!;
+    ecran.querySelectorAll<HTMLButtonElement>('.menu-plateforme').forEach((b) => b.addEventListener('click', async () => {
+      const url = message.dataset.adresse!, title = message.dataset.titre!;
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+        try { await navigator.share({ title, url }); return; } catch { /* partage annulé : on copie */ }
+      }
+      try { await navigator.clipboard.writeText(url); message.textContent = message.dataset.copie!.replace('{p}', b.dataset.nom!); } catch { message.textContent = url; }
+    }));
   }
 </script>
 
@@ -77,10 +87,13 @@ const facebook = `https://www.facebook.com/sharer/sharer.php?u=${encodeURICompon
   .menu-liens a { color: var(--creme); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--or) 70%, transparent); text-underline-offset: .3em; text-decoration-thickness: 1px; }
   .menu-liens a:hover, .menu-liens a:focus-visible { color: #fff; text-decoration-color: var(--or); }
   .a-venir { color: var(--creme-2); font-style: italic; }
-  .menu-langues { display: flex; gap: 1.4rem; align-items: baseline; }
+  .menu-langues { display: flex; gap: 1.3rem; align-items: center; }
+  .menu-sep { width: 1px; height: 1.3em; background: linear-gradient(to bottom, transparent, var(--or) 20%, var(--or) 80%, transparent); opacity: .85; }
   .menu-langues a[aria-current] { text-decoration-color: var(--or); }
-  .menu-partage { margin: 2.4rem 0 0; font-size: 1.15rem; color: var(--creme-2); }
-  .menu-partage a, .menu-copier { color: var(--creme); font: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: color-mix(in srgb, var(--or) 60%, transparent); }
+  .menu-partage { margin: 2.4rem 0 0; max-width: 40rem; font-size: 1.15rem; line-height: 1.8; color: var(--creme-2); }
+  .menu-partage a, .menu-plateforme { color: var(--creme); font: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: color-mix(in srgb, var(--or) 60%, transparent); }
+  .menu-point { margin: 0 .45rem; }
+  .menu-message { min-height: 1.4em; margin: -.4rem 0 0; font-size: 1rem; font-style: italic; color: var(--or); }
   .menu-mentions { margin: 0; font-size: 1rem; }
   .menu-mentions a { color: var(--creme-2); }
 

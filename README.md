@@ -74,6 +74,6 @@ npm run build      # construire le site dans dist/
 ```
 
 ## Crédits
-Texte, podfic, musique (« Granular Silence ») et direction artistique : Sabine F. Cissé. Illustrations générées avec Adobe Firefly à partir de ses références et de son character sheet. Détails sur la page `/credits/`.
+Texte, podfic, musique (« My Unquiet Thought ») et direction artistique : Sabine F. Cissé. Illustrations générées avec Adobe Firefly à partir de ses références et de son character sheet. Détails sur la page `/credits/`.
 
 © 2017 à 2026 Sabine F. Cissé · JGC Blog
