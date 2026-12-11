@@ -40,6 +40,7 @@ export const ui = {
     mentions: 'Mentions légales et crédits',
     fermer: 'Fermer',
     defilez: 'Faites défiler',
+    aVenir: 'À venir',
     tourner: 'Tournez votre téléphone à l’horizontale pour mieux voir l’histoire.',
     finEpisode: 'Fin de l’épisode',
     ecouterJouer: 'Écouter la podfic',
@@ -80,6 +81,7 @@ export const ui = {
     mentions: 'Legal notice and credits',
     fermer: 'Close',
     defilez: 'Scroll down',
+    aVenir: 'Coming soon',
     tourner: 'Turn your phone sideways to see the whole story.',
     finEpisode: 'End of the episode',
     ecouterJouer: 'Play the podfic',
@@ -90,6 +92,8 @@ export const ui = {
 
 /** Les épisodes, triés dans l'ordre de lecture. */
 export const episodes = [...data.episodes].sort((a, b) => a.ordre - b.ordre);
+// épisodes mis en ligne (les autres restent annoncés « à venir », sans page ni podfic)
+export const episodesPublies = episodes.filter((e) => e.publie);
 export const serie = data.serie;
 export type Episode = (typeof episodes)[number];
 

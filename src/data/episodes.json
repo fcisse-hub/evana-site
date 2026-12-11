@@ -56,7 +56,7 @@
   "episodes": [
     {
       "id": "ch0",
-      "ordre": 1,
+      "ordre": 1, "publie": true,
       "slug": "episode-1",
       "titre": { "en": "Born in the Cornfield", "fr": "Née dans un champ de blé" },
       "titre_blog": "The Chronicle of Evana",
@@ -81,7 +81,7 @@
     },
     {
       "id": "ch1",
-      "ordre": 2,
+      "ordre": 2, "publie": false,
       "slug": "episode-2",
       "titre": { "en": "The Daughter of Strife", "fr": "L'enfant de la discorde" },
       "titre_blog": "The Daughter of Strife",
@@ -106,7 +106,7 @@
     },
     {
       "id": "ch2",
-      "ordre": 3,
+      "ordre": 3, "publie": false,
       "slug": "episode-3",
       "titre": { "en": "Stone Cold", "fr": "Cœur de pierre" },
       "titre_blog": "Stone Cold",
@@ -131,7 +131,7 @@
     },
     {
       "id": "ch3",
-      "ordre": 4,
+      "ordre": 4, "publie": false,
       "slug": "episode-4",
       "titre": { "en": "The World Breaker Is a Woman", "fr": "La tueuse de monde est une femme" },
       "titre_blog": "The World Breaker Is a Woman",
@@ -156,7 +156,7 @@
     },
     {
       "id": "ch4",
-      "ordre": 5,
+      "ordre": 5, "publie": false,
       "slug": "episode-5",
       "titre": { "en": "Veni. Vidi. Amavi.", "fr": "Veni, Vidi, Amavi" },
       "titre_blog": "Veni. Vidi. Amavi.",
@@ -181,7 +181,7 @@
     },
     {
       "id": "ch5",
-      "ordre": 6,
+      "ordre": 6, "publie": false,
       "slug": "episode-6",
       "titre": { "en": "The Girl of a Thousand Masks", "fr": "La fille aux mille masques" },
       "titre_blog": "The Girl Of A Thousand Masks",

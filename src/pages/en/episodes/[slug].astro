@@ -1,10 +1,10 @@
 ---
 // One page per episode, built from src/data/episodes.json.
 import EpisodeView from '../../../components/EpisodeView.astro';
-import { episodes } from '../../../i18n';
+import { episodesPublies } from '../../../i18n';
 
 export function getStaticPaths() {
-  return episodes.map((ep) => ({ params: { slug: ep.slug }, props: { ep } }));
+  return episodesPublies.map((ep) => ({ params: { slug: ep.slug }, props: { ep } }));
 }
 const { ep } = Astro.props;
 ---

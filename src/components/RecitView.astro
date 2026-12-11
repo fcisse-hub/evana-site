@@ -60,7 +60,7 @@ const traits = planches[`../data/plans/${ep.slug}-traits.json`] ?? null;
 
       <section class="apres">
         <p class="fin-episode">{t.finEpisode}</p>
-        {next && <a class="suivant" href={episodeUrl(lang, next.slug)}><span>{t.next}</span>{next.titre[lang]}</a>}
+        {next?.publie && <a class="suivant" href={episodeUrl(lang, next.slug)}><span>{t.next}</span>{next.titre[lang]}</a>}
         <p class="blog"><a href={ep.url_blog}>{t.readBlog}</a></p>
       </section>
     </main>
