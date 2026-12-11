@@ -4,7 +4,7 @@
 // En mode « écoute », les plans suivent la podfic, phrase par phrase.
 // Maquette de Sabine : wireframes/scans/02_episode-1_2026-12-03.pdf.
 import Base from '../layouts/Base.astro';
-import { ui, serie, episodes, episodeUrl, homeUrl, type Lang, type Episode } from '../i18n';
+import { ui, serie, episodes, episodeUrl, homeUrl, FR_VISIBLE, type Lang, type Episode } from '../i18n';
 
 interface Plan { id: string; debut: number; visibles: string[]; camera: { zoom: number; x: number; y: number }; effets: string[]; place: string; texte: Record<string, string | null> }
 interface Plans { episode: string; debut_podfic: number; fin_podfic: number; images: Record<string, string>; mouvements?: Record<string, { de: string }>; masques?: Record<string, string>; soleil?: { x: number; y: number }; traits?: string; plans: Plan[] }
@@ -26,10 +26,16 @@ const traits = planches[`../data/plans/${ep.slug}-traits.json`] ?? null;
       <a class="retour" href={homeUrl(lang)}>{serie.titre[lang]}</a>
       <p class="recit-titre"><span class="numero">{t.episode} {ep.ordre}</span> {ep.titre[lang]}</p>
       <nav class="recit-langues" aria-label={t.langNav}>
-        <a href={episodeUrl('fr', ep.slug)} hreflang="fr" lang="fr" aria-current={lang === 'fr' ? 'page' : undefined}>FR</a>
+        {FR_VISIBLE && <a href={episodeUrl('fr', ep.slug)} hreflang="fr" lang="fr" aria-current={lang === 'fr' ? 'page' : undefined}>FR</a>}
         <a href={episodeUrl('en', ep.slug)} hreflang="en" lang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
       </nav>
     </header>
+    <nav class="pages-recit" aria-label={t.plansNav}>
+      <p class="pages-compteur" aria-hidden="true"><span class="pages-courante">1</span> / {donnees.plans.length}</p>
+      <ol>
+        {donnees.plans.map((_p: Plan, k: number) => <li><button type="button" data-k={k} aria-label={`${t.plan} ${k + 1}`} aria-current={k === 0 ? 'step' : undefined}></button></li>)}
+      </ol>
+    </nav>
     {lang === 'fr' && donnees.plans.some((p: Plan) => !p.texte.fr) && <p class="version-a-venir" set:html={t.recitFrAVenir} />}
 
     <main id="contenu">
@@ -100,7 +106,7 @@ const traits = planches[`../data/plans/${ep.slug}-traits.json`] ?? null;
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   /* barre du haut, discrète */
-  .recit-barre { position: fixed; z-index: 20; inset: 0 0 auto 0; display: flex; align-items: baseline; gap: 1.5rem; padding: 1rem clamp(1rem, 4vw, 3rem);
+  .recit-barre { position: fixed; z-index: 20; inset: 0 0 auto 0; display: flex; align-items: baseline; gap: 1.5rem; padding: 1rem calc(clamp(.8rem, 2.5vw, 2rem) + 3.6rem) 1rem clamp(1rem, 4vw, 3rem);
     font-family: "IM Fell English", serif; font-size: clamp(1rem, .9rem + .3vw, 1.2rem); background: linear-gradient(to bottom, rgba(11, 8, 7, .75), transparent); }
   .retour { text-decoration: none; color: var(--creme-2); font-style: italic; }
   .retour::before { content: "← "; }
@@ -109,6 +115,21 @@ const traits = planches[`../data/plans/${ep.slug}-traits.json`] ?? null;
   .recit-langues { display: flex; gap: 1rem; letter-spacing: .08em; }
   .recit-langues a { text-decoration: none; color: var(--creme-2); }
   .recit-langues a[aria-current="page"] { color: var(--creme); border-bottom: 1px solid var(--or); }
+
+  /* les pages de l'histoire : un point par temps du récit, à droite, comme dans The Bear and His Scarf */
+  .pages-recit { position: fixed; z-index: 20; top: 4.6rem; right: clamp(.8rem, 2.5vw, 2rem); width: 2.6rem; display: flex; flex-direction: column; align-items: center; gap: .3rem;
+    font-family: "IM Fell English", serif; color: var(--creme-2); text-shadow: 0 0 6px rgba(0, 0, 0, .7); }
+  .pages-compteur { margin: 0 0 .5rem; font-size: 1.3rem; white-space: nowrap; letter-spacing: .04em; }
+  .pages-courante { color: var(--creme); }
+  .pages-recit ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: .15rem; }
+  .pages-recit button { position: relative; width: 1.5rem; height: clamp(1.15rem, 3.4vh, 1.9rem); padding: 0; background: none; border: 0; cursor: pointer; }
+  .pages-recit button::before { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; translate: -50% -50%; border-radius: 50%;
+    background: var(--creme-2); opacity: .7; box-shadow: 0 0 4px rgba(0, 0, 0, .7); transition: opacity .3s, scale .3s; }
+  .pages-recit button::after { content: ""; position: absolute; left: 50%; top: 50%; width: 15px; height: 15px; translate: -50% -50%; border-radius: 50%;
+    border: 1.5px solid var(--creme); opacity: 0; scale: .4; transition: opacity .3s, scale .3s; }
+  .pages-recit button:hover::before, .pages-recit button:focus-visible::before { opacity: 1; }
+  .pages-recit button[aria-current]::before { background: var(--creme); opacity: 1; }
+  .pages-recit button[aria-current]::after { opacity: 1; scale: 1; }
 
   /* mention « version française à venir » : sous la barre, au premier écran, puis elle s'efface au défilement */
   .version-a-venir { position: fixed; z-index: 20; top: 3.6rem; left: 50%; translate: -50% 0; width: max-content; max-width: calc(100vw - 2rem); margin: 0;
@@ -222,6 +243,9 @@ const traits = planches[`../data/plans/${ep.slug}-traits.json`] ?? null;
 
   @media (max-width: 720px) {
     .recit-titre { display: none; }
+    .pages-recit { top: 4rem; right: .35rem; }
+    .pages-compteur { font-size: .85rem; margin-bottom: .2rem; }
+    .pages-recit button { height: 1.05rem; }
     .version-a-venir { font-size: .92rem; padding: .3rem .8rem; text-wrap: balance; }
     .recit-barre { justify-content: space-between; }
     .texte-plan, .place-gauche, .place-droite, .place-bas, .place-centre, .place-haut { left: 1rem; right: 1rem; top: auto; bottom: 7.5rem; translate: none; max-width: none; text-align: left; }

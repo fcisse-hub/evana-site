@@ -1,0 +1,88 @@
+---
+// Menu du site : un bouton « hamburger » en haut à droite de toutes les pages, qui ouvre un écran
+// d'accueil sur l'illustration d'Evana (même esprit que l'écran « Start screen » de The Bear and His Scarf).
+import { ui, serie, homeUrl, episodesListUrl, creditsUrl, FR_VISIBLE, type Lang } from '../i18n';
+
+interface Props { lang: Lang; altPath: string }
+const { lang, altPath } = Astro.props;
+const t = ui[lang];
+const adresse = 'https://evana.sabinefcisse.com/en/';
+const facebook = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(adresse)}`;
+---
+<button class="menu-bouton" type="button" aria-haspopup="dialog" aria-controls="menu-evana" aria-label={t.menuOuvrir}>
+  <span></span><span></span><span></span>
+</button>
+
+<dialog id="menu-evana" class="menu-ecran" aria-label={t.menuTitre}>
+  <div class="menu-fond" aria-hidden="true"></div>
+  <button class="menu-fermer" type="button" aria-label={t.menuFermer}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+  </button>
+  <div class="menu-contenu">
+    <p class="menu-ornement" aria-hidden="true">❦</p>
+    <p class="menu-titre">{serie.titre[lang]}</p>
+    <ul class="menu-liens">
+      <li><a href={homeUrl(lang)}>{t.ecranAccueil}</a></li>
+      <li><a href={episodesListUrl(lang)}>{t.episodes}</a></li>
+      <li><span class="a-venir">{t.ebookAVenir}</span></li>
+      <li class="menu-langues">
+        <a href={lang === 'en' ? homeUrl('en') : altPath} aria-current={lang === 'en' ? 'true' : undefined} lang="en">EN</a>
+        {FR_VISIBLE
+          ? <a href={lang === 'fr' ? homeUrl('fr') : altPath} aria-current={lang === 'fr' ? 'true' : undefined} lang="fr">FR</a>
+          : <span class="a-venir" lang="fr">{t.frAVenir}</span>}
+      </li>
+    </ul>
+    <p class="menu-partage">{t.partager} <a href={facebook} target="_blank" rel="noopener">Facebook</a> · <button class="menu-copier" type="button" data-adresse={adresse} data-copie={t.lienCopie}>{t.copierLien}</button></p>
+    <p class="menu-mentions"><a href={creditsUrl(lang)}>{t.mentions}</a></p>
+  </div>
+</dialog>
+
+<script>
+  const bouton = document.querySelector<HTMLButtonElement>('.menu-bouton');
+  const ecran = document.querySelector<HTMLDialogElement>('#menu-evana');
+  if (bouton && ecran) {
+    bouton.addEventListener('click', () => { ecran.showModal(); document.documentElement.classList.add('menu-ouvert'); });
+    ecran.querySelector('.menu-fermer')?.addEventListener('click', () => ecran.close());
+    ecran.addEventListener('close', () => document.documentElement.classList.remove('menu-ouvert'));
+    // un clic sur le fond (hors du contenu) ferme aussi le menu
+    ecran.addEventListener('click', (e) => { if (e.target === ecran) ecran.close(); });
+    const copier = ecran.querySelector<HTMLButtonElement>('.menu-copier');
+    copier?.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(copier.dataset.adresse!); copier.textContent = copier.dataset.copie!; } catch { /* rien */ }
+    });
+  }
+</script>
+
+<style>
+  .menu-bouton { position: fixed; z-index: 40; top: .85rem; right: clamp(.8rem, 2.5vw, 2rem); width: 2.6rem; height: 2.6rem; display: grid; place-content: center; gap: .42rem;
+    padding: 0; background: none; border: 0; cursor: pointer; }
+  .menu-bouton span { display: block; width: 1.9rem; height: 2px; border-radius: 2px; background: var(--creme-2); box-shadow: 0 0 6px rgba(0, 0, 0, .55); transition: background .2s; }
+  .menu-bouton:hover span, .menu-bouton:focus-visible span { background: var(--creme); }
+
+  .menu-ecran { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+    background: #0B0807; color: var(--creme); overflow: auto; }
+  .menu-ecran::backdrop { background: rgba(0, 0, 0, .6); }
+  .menu-ecran[open] { display: grid; place-items: center; animation: menu-entree .5s ease; }
+  @keyframes menu-entree { from { opacity: 0; } to { opacity: 1; } }
+  .menu-fond { position: fixed; inset: 0; background: url('/images/accueil/evana-yeux-fermes.webp') center 30% / cover no-repeat; }
+  .menu-fond::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(11, 8, 7, .62), rgba(11, 8, 7, .9) 75%); }
+  .menu-fermer { position: fixed; z-index: 2; top: .9rem; right: clamp(.8rem, 2.5vw, 2rem); width: 2.6rem; height: 2.6rem; padding: .3rem; background: none; border: 0; cursor: pointer; color: var(--creme); }
+  .menu-fermer svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+
+  .menu-contenu { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1.2rem; padding: 4rem 1.5rem; text-align: center;
+    font-family: "IM Fell English", serif; }
+  .menu-ornement { margin: 0; color: var(--or); font-size: 2rem; }
+  .menu-titre { margin: 0 0 1.4rem; font-family: "IM Fell French Canon", serif; font-size: clamp(2.6rem, 1.6rem + 4vw, 5rem); line-height: 1; text-wrap: balance; text-shadow: 0 0 24px rgba(0, 0, 0, .7); }
+  .menu-liens { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 1.1rem; font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); letter-spacing: .05em; }
+  .menu-liens a { color: var(--creme); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--or) 70%, transparent); text-underline-offset: .3em; text-decoration-thickness: 1px; }
+  .menu-liens a:hover, .menu-liens a:focus-visible { color: #fff; text-decoration-color: var(--or); }
+  .a-venir { color: var(--creme-2); font-style: italic; }
+  .menu-langues { display: flex; gap: 1.4rem; align-items: baseline; }
+  .menu-langues a[aria-current] { text-decoration-color: var(--or); }
+  .menu-partage { margin: 2.4rem 0 0; font-size: 1.15rem; color: var(--creme-2); }
+  .menu-partage a, .menu-copier { color: var(--creme); font: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: color-mix(in srgb, var(--or) 60%, transparent); }
+  .menu-mentions { margin: 0; font-size: 1rem; }
+  .menu-mentions a { color: var(--creme-2); }
+
+  @media (prefers-reduced-motion: reduce) { .menu-ecran[open] { animation: none; } }
+</style>

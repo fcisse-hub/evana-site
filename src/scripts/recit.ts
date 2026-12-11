@@ -50,6 +50,9 @@ export function lancerRecit() {
   const cadrage = (pl: Plan): Camera => (portrait && pl.mobile?.camera ? { ...pl.camera, ...pl.mobile.camera } : pl.camera);
   const cadrageFin = (pl: Plan): Camera => (portrait && pl.mobile?.fin ? { ...cadrage(pl), ...pl.mobile.fin } : cadrage(pl));
 
+  const pointsPages = Array.from(racine.querySelectorAll<HTMLButtonElement>('.pages-recit button'));
+  const compteurPage = racine.querySelector<HTMLElement>('.pages-courante');
+
   let planCourant = -1;
   const rendre = (g: number) => {
     const i = Math.min(Math.floor(g), n - 1);
@@ -102,6 +105,9 @@ export function lancerRecit() {
 
     if (i !== planCourant) {
       planCourant = i;
+      // points des pages : le point du temps en cours est cerclé
+      pointsPages.forEach((b, k) => (k === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+      if (compteurPage) compteurPage.textContent = String(i + 1);
       racine.dataset.effets = calme ? '' : plan.effets.join(' ');
     }
     racine.dataset.plan = g < 0.04 ? '0' : String(i + 1);
@@ -145,6 +151,14 @@ export function lancerRecit() {
     const apres = racine.querySelector<HTMLElement>('.apres');
     if (apres) lenis ? lenis.scrollTo(apres) : apres.scrollIntoView({ behavior: 'smooth' });
   });
+  // un point des pages : on va à ce temps du récit (en mode écoute, la voix y va aussi)
+  pointsPages.forEach((b) => b.addEventListener('click', () => {
+    const k = Number(b.dataset.k);
+    if (racine.dataset.mode === 'ecoute' && !podfic.paused) { podfic.currentTime = plans[k].debut; return; }
+    const y = hautScene() + ((k + 0.35) / n) * totalScene();
+    lenis ? lenis.scrollTo(y, { duration: 1.6 }) : window.scrollTo({ top: y, behavior: calme ? 'auto' : 'smooth' });
+  }));
+
   // si la lectrice reprend la main sur le défilement, la page cesse de suivre la voix
   const reprise = () => { suivre = false; };
   window.addEventListener('wheel', reprise, { passive: true });
@@ -163,14 +177,15 @@ export function lancerRecit() {
   if (racine.dataset.mode === 'lecture') {
     const demarrer = () => { if (!coupee()) musique.play().catch(() => {}); };
     demarrer(); // marche si le navigateur l'autorise déjà
+    // au tout premier geste, où qu'il soit (sur téléphone, c'est la fin du toucher qui compte)
+    const gestes = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
+    const arreterDEcouter = () => gestes.forEach((g) => window.removeEventListener(g, premierGeste));
     const premierGeste = (e: Event) => {
       if ((e.target as HTMLElement).closest('.coin-musique')) return;
-      demarrer();
-      window.removeEventListener('pointerdown', premierGeste);
-      window.removeEventListener('keydown', premierGeste);
+      if (coupee() || !musique.paused) return arreterDEcouter();
+      musique.play().then(arreterDEcouter).catch(() => {});
     };
-    window.addEventListener('pointerdown', premierGeste);
-    window.addEventListener('keydown', premierGeste);
+    gestes.forEach((g) => window.addEventListener(g, premierGeste, { passive: true }));
     coin.addEventListener('click', () => {
       localStorage.setItem('evana-musique', coupee() ? 'oui' : 'non');
       afficherMusique();

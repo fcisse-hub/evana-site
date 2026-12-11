@@ -41,6 +41,17 @@ export const ui = {
     fermer: 'Fermer',
     defilez: 'Faites défiler',
     aVenir: 'À venir',
+    menuOuvrir: 'Ouvrir le menu',
+    menuFermer: 'Fermer le menu',
+    menuTitre: 'Menu',
+    ecranAccueil: 'Écran d’accueil',
+    ebookAVenir: 'eBook (à venir)',
+    frAVenir: 'FR (à venir)',
+    partager: 'Partager cette histoire sur',
+    copierLien: 'copier le lien',
+    lienCopie: 'lien copié',
+    plan: 'Page',
+    plansNav: 'Pages de l’histoire',
     tourner: 'Tournez votre téléphone à l’horizontale pour mieux voir l’histoire.',
     finEpisode: 'Fin de l’épisode',
     ecouterJouer: 'Écouter la podfic',
@@ -82,6 +93,17 @@ export const ui = {
     fermer: 'Close',
     defilez: 'Scroll down',
     aVenir: 'Coming soon',
+    menuOuvrir: 'Open the menu',
+    menuFermer: 'Close the menu',
+    menuTitre: 'Menu',
+    ecranAccueil: 'Start screen',
+    ebookAVenir: 'eBook (coming soon)',
+    frAVenir: 'FR (coming soon)',
+    partager: 'Share this story on',
+    copierLien: 'copy the link',
+    lienCopie: 'link copied',
+    plan: 'Page',
+    plansNav: 'Pages of the story',
     tourner: 'Turn your phone sideways to see the whole story.',
     finEpisode: 'End of the episode',
     ecouterJouer: 'Play the podfic',
@@ -91,6 +113,9 @@ export const ui = {
 } as const;
 
 /** Les épisodes, triés dans l'ordre de lecture. */
+// Version française cachée tant que le texte et la podfic français ne sont pas prêts (décision de Sabine du 11/12/2026)
+export const FR_VISIBLE = false;
+
 export const episodes = [...data.episodes].sort((a, b) => a.ordre - b.ordre);
 // épisodes mis en ligne (les autres restent annoncés « à venir », sans page ni podfic)
 export const episodesPublies = episodes.filter((e) => e.publie);

@@ -1,4 +1,18 @@
 ---
+// Racine du site. Tant que la version française est cachée (FR_VISIBLE), elle renvoie vers l'accueil anglais.
 import IntroView from '../components/IntroView.astro';
+import { FR_VISIBLE } from '../i18n';
 ---
-<IntroView lang="fr" />
+{FR_VISIBLE ? <IntroView lang="fr" /> : (
+  <html lang="en">
+    <head>
+      <meta charset="utf-8" />
+      <title>The Chronicle of Evana · Sabine F. Cissé</title>
+      <meta http-equiv="refresh" content="0; url=/en/" />
+      <link rel="canonical" href="/en/" />
+      <meta name="robots" content="noindex" />
+      <script is:inline>location.replace('/en/' + location.search + location.hash);</script>
+    </head>
+    <body style="background:#14100E"><a href="/en/" style="color:#EDE3D3">The Chronicle of Evana</a></body>
+  </html>
+)}

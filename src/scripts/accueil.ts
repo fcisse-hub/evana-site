@@ -201,14 +201,17 @@ function musique(racine: HTMLElement) {
   afficher();
 
   const demarrer = () => { if (!coupee()) audio.play().catch(() => {}); };
+  // on tente tout de suite (certains navigateurs l'acceptent quand on revient sur le site),
+  // sinon au tout premier geste, où qu'il soit : clic, toucher (fin du toucher sur téléphone) ou touche
+  const gestes = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
+  const arreterDEcouter = () => gestes.forEach((g) => window.removeEventListener(g, premierGeste));
   const premierGeste = (e: Event) => {
     if ((e.target as HTMLElement).closest('.coin.musique')) return;
-    demarrer();
-    window.removeEventListener('pointerdown', premierGeste);
-    window.removeEventListener('keydown', premierGeste);
+    if (coupee()) return arreterDEcouter();
+    audio.play().then(arreterDEcouter).catch(() => {});
   };
-  window.addEventListener('pointerdown', premierGeste);
-  window.addEventListener('keydown', premierGeste);
+  gestes.forEach((g) => window.addEventListener(g, premierGeste, { passive: true }));
+  if (!coupee()) audio.play().then(arreterDEcouter).catch(() => {});
 
   bouton.addEventListener('click', () => {
     localStorage.setItem('evana-musique', coupee() ? 'oui' : 'non');

@@ -1,7 +1,8 @@
 ---
 // Mise en page commune à toutes les pages : en-tête, bascule de langue, pied de page.
 import '../styles/global.css';
-import { ui, serie, homeUrl, creditsUrl, episodesListUrl, type Lang } from '../i18n';
+import { ui, serie, homeUrl, creditsUrl, episodesListUrl, FR_VISIBLE, type Lang } from '../i18n';
+import MenuEvana from '../components/MenuEvana.astro';
 
 interface Props {
   lang: Lang;
@@ -27,18 +28,19 @@ const path = Astro.url.pathname;
     <meta name="theme-color" content="#14100E" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" hreflang={lang} href={path} />
-    <link rel="alternate" hreflang={other} href={altPath} />
+    {FR_VISIBLE && <link rel="alternate" hreflang={other} href={altPath} />}
     <link rel="preload" href="/fonts/IMFellFrenchCanon-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="/fonts/SourceSerif4-VariableFont.ttf" as="font" type="font/ttf" crossorigin />
   </head>
   <body style={`--accent: ${accent};`} class:list={{ immersif }}>
     <a class="skip" href="#contenu">{t.skip}</a>
+    <MenuEvana lang={lang} altPath={altPath} />
     {!immersif && <header class="site-header">
       <a class="site-title" href={homeUrl(lang)}>{serie.titre[lang]}</a>
       <nav aria-label={lang === 'fr' ? 'Navigation principale' : 'Main navigation'}>
         <a href={episodesListUrl(lang)}>{t.episodes}</a>
         <a href={creditsUrl(lang)}>{t.credits}</a>
-        <a class="lang" href={altPath} hreflang={other} lang={other}>{t.otherLang}</a>
+        {FR_VISIBLE && <a class="lang" href={altPath} hreflang={other} lang={other}>{t.otherLang}</a>}
       </nav>
     </header>}
     {immersif ? <slot /> : <main id="contenu"><slot /></main>}

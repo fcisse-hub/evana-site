@@ -4,7 +4,7 @@
 // Tous les textes et les images viennent de episodes.json et de i18n.ts.
 import Base from '../layouts/Base.astro';
 import EtiquetteDisque from './EtiquetteDisque.astro';
-import { ui, serie, episodes, episodeUrl, creditsUrl, homeUrl, type Lang } from '../i18n';
+import { ui, serie, episodes, episodeUrl, creditsUrl, homeUrl, FR_VISIBLE, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -47,7 +47,7 @@ const images = [
     <nav class="barre" aria-label={t.langNav}>
       <button class="lien-prologue" type="button" aria-haspopup="dialog" aria-controls="prologue">{pro.titre[lang]}</button>
       <span class="separateur" aria-hidden="true">❦</span>
-      <a href={homeUrl('fr')} hreflang="fr" lang="fr" aria-current={lang === 'fr' ? 'page' : undefined}>FR</a>
+      {FR_VISIBLE && <a href={homeUrl('fr')} hreflang="fr" lang="fr" aria-current={lang === 'fr' ? 'page' : undefined}>FR</a>}
       <a href={homeUrl('en')} hreflang="en" lang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
       {ebook && <a href={ebook}>{t.ebook}</a>}
     </nav>
@@ -162,7 +162,7 @@ const images = [
   /* Barre du haut */
   .barre {
     position: relative; z-index: 5; display: flex; justify-content: flex-end; gap: 1.4rem;
-    padding: 1.1rem clamp(1rem, 4vw, 3rem); font-family: "IM Fell English", serif; font-size: clamp(1.1rem, .9rem + .5vw, 1.4rem); letter-spacing: .08em; align-items: baseline;
+    padding: 1.1rem calc(clamp(.8rem, 2.5vw, 2rem) + 3.6rem) 1.1rem clamp(1rem, 4vw, 3rem); font-family: "IM Fell English", serif; font-size: clamp(1.1rem, .9rem + .5vw, 1.4rem); letter-spacing: .08em; align-items: baseline;
   }
   .barre a { text-decoration: none; color: var(--creme-2); padding: .2rem .1rem; }
   .barre a[aria-current="page"] { color: var(--creme); border-bottom: 1px solid var(--or); }

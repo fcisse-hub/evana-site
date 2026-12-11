@@ -54,7 +54,7 @@ h3 { font-size: 1.6rem; line-height: 1.15; margin: .1em 0 .3em; }
 /* En-tête et pied de page */
 .site-header {
   display: flex; flex-wrap: wrap; gap: .6rem 2rem; justify-content: space-between; align-items: baseline;
-  padding: 1.4rem clamp(1rem, 4vw, 3.5rem);
+  padding: 1.4rem calc(clamp(.8rem, 2.5vw, 2rem) + 3.4rem) 1.4rem clamp(1rem, 4vw, 3.5rem);
   border-bottom: 1px solid color-mix(in srgb, var(--or) 25%, transparent);
 }
 .site-title { font-size: 1.45rem; text-decoration: none; }
