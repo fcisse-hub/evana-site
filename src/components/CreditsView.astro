@@ -24,12 +24,34 @@ const lignes = {
     ['Code', 'Static site built with Astro, animations with GSAP and Lenis.'],
   ],
 }[lang];
+
+// Mentions légales (reprises de celles de sabinefcisse.com, adaptées à ce site : pas de formulaire, pas de cookie)
+const courriel = '<a href="mailto:contact@journalistgeocultures.com">contact@journalistgeocultures.com</a>';
+const mentions = {
+  fr: [
+    ['Éditrice du site', `Le site evana.sabinefcisse.com est édité par Sabine Fantacé Cissé, entrepreneur individuel (EI), autrice sous le nom de Sabine F. Cissé. Siège : c/o Hellodom, 114 rue Marceau, 93100 Montreuil, France. SIREN 131 682 304, SIRET 131 682 304 00020, inscrite au Registre national des entreprises. Contact : ${courriel}. Directrice de la publication : Sabine Fantacé Cissé.`],
+    ['Hébergement', 'GitHub Pages, un service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820.'],
+    ['Propriété intellectuelle', `Les textes, la podfic, la musique, les images et la conception de ce site appartiennent à ${serie.autrice}, sauf mention contraire. Toute reproduction, totale ou partielle, sans son autorisation écrite est interdite.`],
+    ['Données personnelles', 'Ce site ne recueille aucune donnée personnelle et n’utilise ni cookie ni outil de mesure d’audience. Il garde seulement dans votre navigateur votre choix de couper ou non la musique, et votre mode de lecture (lire ou écouter) le temps de la visite.'],
+  ],
+  en: [
+    ['Publisher', `evana.sabinefcisse.com is published by Sabine Fantacé Cissé, sole trader registered in France (entrepreneur individuel, EI), author under the name Sabine F. Cissé. Registered address: c/o Hellodom, 114 rue Marceau, 93100 Montreuil, France. SIREN 131 682 304, SIRET 131 682 304 00020, French National Business Register (RNE). Contact: ${courriel}. Publication director: Sabine Fantacé Cissé.`],
+    ['Hosting', 'GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States. Phone: +1 877 448 4820.'],
+    ['Intellectual property', `The texts, podfic, music, images and design of this site belong to ${serie.autrice} unless otherwise stated. Any reproduction, in whole or in part, without her written permission is prohibited.`],
+    ['Personal data', 'This site collects no personal data and uses no cookies and no audience measurement. It only stores in your browser whether you muted the music, and your reading mode (read or listen) for the length of your visit.'],
+  ],
+}[lang];
 ---
 <Base lang={lang} title={`${t.credits} · ${serie.titre[lang]}`} description={t.credits} altPath={creditsUrl(other)}>
   <section class="credits">
-    <h1>{t.credits}</h1>
+    <h1>{t.mentions}</h1>
+    <h2>{t.credits}</h2>
     <dl>
       {lignes.map(([terme, texte]) => (<><dt>{terme}</dt><dd>{texte}</dd></>))}
+    </dl>
+    <h2>{lang === 'fr' ? 'Mentions légales' : 'Legal notice'}</h2>
+    <dl>
+      {mentions.map(([terme, texte]) => (<><dt>{terme}</dt><dd set:html={texte} /></>))}
     </dl>
   </section>
 </Base>

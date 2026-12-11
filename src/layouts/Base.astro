@@ -43,7 +43,7 @@ const path = Astro.url.pathname;
     </header>}
     {immersif ? <slot /> : <main id="contenu"><slot /></main>}
     {!immersif && <footer class="site-footer">
-      <p>© 2017 à 2026 {serie.autrice} · JGC Blog</p>
+      <p>© 2017 {lang === 'fr' ? 'à' : 'to'} 2026 {serie.autrice} · JGC Blog</p>
     </footer>}
   </body>
 </html>
