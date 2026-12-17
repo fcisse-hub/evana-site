@@ -23,12 +23,16 @@ export function lancerRecit() {
   const calques = Array.from(racine.querySelectorAll<HTMLImageElement>('.calque'));
   // sobriété : les calques (et la planche de traits) arrivent deux temps avant d'être montrés, pas tous au chargement
   let chargerPlanche = (_i: number) => {};
+  // avant la fin du chargement de la page, on ne prend qu'un temps d'avance, pour laisser passer d'abord la première image
+  let pageChargee = document.readyState === 'complete';
   const charger = (i: number) => {
+    const avance = pageChargee ? 2 : 1;
     for (const img of calques) {
-      if (img.dataset.src && Number(img.dataset.des) <= i + 2) { img.src = img.dataset.src; delete img.dataset.src; }
+      if (img.dataset.src && Number(img.dataset.des) <= i + avance) { img.src = img.dataset.src; delete img.dataset.src; }
     }
     chargerPlanche(i);
   };
+  if (!pageChargee) addEventListener('load', () => { pageChargee = true; charger(Math.max(planCourant, 0)); }, { once: true });
   const textes = Array.from(racine.querySelectorAll<HTMLElement>('.texte-plan'));
   const mouvements: Record<string, { de: string }> = JSON.parse(racine.dataset.mouvements || '{}');
   const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

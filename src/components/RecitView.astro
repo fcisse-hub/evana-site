@@ -47,7 +47,7 @@ const traits = planches[`../data/plans/${ep.slug}-traits.json`] ?? null;
       <section class="scene-recit" style={`--plans: ${donnees.plans.length};`}>
         <div class="cadre-fixe">
           <div class="camera" role="img" aria-label={ep.image.alt[lang]} style={`--soleil-x: ${donnees.soleil?.x ?? 50}%; --soleil-y: ${donnees.soleil?.y ?? 14}%;`}>
-            {cles.map((cle) => <img class="calque" data-cle={cle} src={chargeTot(cle) ? donnees.images[cle] : undefined} data-src={chargeTot(cle) ? undefined : donnees.images[cle]} data-des={premierPlan(cle)} alt="" width="1920" height="1080" decoding="async" style={donnees.masques?.[cle] ? `-webkit-mask-image: ${donnees.masques[cle]}; mask-image: ${donnees.masques[cle]};` : undefined} />)}
+            {cles.map((cle) => <img class="calque" data-cle={cle} src={chargeTot(cle) ? donnees.images[cle] : undefined} data-src={chargeTot(cle) ? undefined : donnees.images[cle]} data-des={premierPlan(cle)} fetchpriority={premierPlan(cle) === 0 ? 'high' : undefined} alt="" width="1920" height="1080" decoding="async" style={donnees.masques?.[cle] ? `-webkit-mask-image: ${donnees.masques[cle]}; mask-image: ${donnees.masques[cle]};` : undefined} />)}
             <span class="soleil" aria-hidden="true"><i></i><i></i><i></i></span>
           </div>
           <svg class="filtres" width="0" height="0" aria-hidden="true" focusable="false">
