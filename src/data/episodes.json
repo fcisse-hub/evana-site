@@ -28,10 +28,19 @@
       "titre": { "fr": "Prologue", "en": "Prologue" },
       "paragraphes": {
         "fr": [
-          "Evana naît au beau milieu du champ de blé de monsieur Evans. Elle naît en rugissant contre le monde à la seconde où sa mère perd son dernier souffle.",
-          "Les cheveux d’Evana sont rouges. Pas roux, mais rouges. Si rouges que certains l’appellent Satan et menacent de vérifier si le sang qui coule dans ses veines est aussi rouge que ses boucles.",
-          "Le cœur d’Evana est plein de couleurs, mais elle ne sait pas comment cesser d’être bleue. Elle n’a pas de maman, elle n’a pas de papa, et elle trouve le monde et les gens d’un gris si triste.",
-          "Elle est curieuse mais étrange, maladroite avec les autres mais ouverte, toujours. On la dit brisée ; elle rêve d’un tatouage qui dirait : inexplicable.",
+          "Ce n’est pas dénaturer la vérité que d’affirmer ceci : chaque nourrisson doit, pour devenir un jour bon vivant, hurler sa douleur à la naissance.",
+          "Arraché aux entrailles de sa mère, exposé à un froid stérile, accueilli par une claque et soumis au joug déconcertant d’autrui, la première expérience d’un bébé, c’est la souffrance.",
+          "Voilà qui est admis, universel et fraternel. Une vraie poésie biblique.",
+          "Durant l’épreuve de l’accouchement, tous les bébés partagent, d’une façon ou d’une autre, la douleur de leurs mères. La mise à bas se doit d’être double et jumelée, afin que personne ne puisse jamais reprocher à l’un d’avoir provoqué l’agonie de l’autre.",
+          "Evana est un cas à part.",
+          "Evana naît au milieu du champ de blé de monsieur Evans.",
+          "Evana est un désespoir et une malédiction.",
+          "Ce sont là les paroles que les villageois ayant quitté le champ, le lieu du crime, murmureront sans vergogne. Les hommes cracheront son nom sous leurs barbes et les femmes maudiront son existence derrière leurs expressions dévastées.",
+          "Leurs langues sont haineuses mais unanimes : Evana n’a pas hurlé à sa naissance, elle a rugi. Pour sûr, c’est le diable qui a enflé sa gorge. Arrivée au monde, sa première action fut de dérober à sa mère son dernier souffle. Il n’y a donc pas à douter, elle est le vice incarné, Électre réincarnée, l’innommable aujourd’hui nommé.",
+          "Evana naît et tue sa mère. C’est tout et c’est simple. Immédiat et permanent.",
+          "Il ne faut qu’un seul instant pour définir l’existence d’un enfant.",
+          "Evana grandit et on murmure qu’elle sent le soufre. Ses cheveux sont rouges, pas roux, mais rouges, une autre preuve de sa malfaisance.",
+          "Les perfides n’ont qu’un mot pour la décrire : damnée. Leur haine lui laisse un goût acide dans la bouche, et leurs regards mauvais picotent désagréablement sur l’atlas de sa nuque. C’est à cet endroit que l’impact de leur dégoût la fait frissonner. C’est donc sur l’atlas de sa nuque qu’elle rêve de se faire tatouer le mot aliéné.",
           "Du jour de sa naissance au jour de sa mort, voici les chroniques d’Evana."
         ],
         "en": [
@@ -58,7 +67,7 @@
       "id": "ch0",
       "ordre": 1, "publie": true,
       "slug": "episode-1",
-      "titre": { "en": "Born in the Cornfield", "fr": "Née dans un champ de blé" },
+      "titre": { "en": "Born in the Cornfield", "fr": "Née dans les blés" },
       "titre_blog": "The Chronicle of Evana",
       "publie_le": "2017-10-24",
       "url_blog": "https://journalistgeocultures.com/fictional-writing-digital-storytelling/the-chronicle-of-evana/",
