@@ -8,7 +8,10 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === 'fr' ? 'en' : 'fr';
-const achat = 'https://librairie.bod.fr/un-brin-de-misandrie-sabine-f-cisse-9782322603657';
+// Lien d'achat : Fnac pour la France (retrait gratuit en magasin), Barnes & Noble pour les États-Unis.
+const achat = lang === 'fr'
+  ? 'https://www.fnac.com/a23966984/Sabine-F-Cisse-Un-Brin-de-Misandrie'
+  : 'https://www.barnesandnoble.com/w/un-brin-de-misandrie-sabine-f-cissa-a-a/1152207890?ean=9782322603657';
 
 const x = {
   fr: {
