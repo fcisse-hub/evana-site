@@ -26,7 +26,7 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
         return (
           <li class:list={['carte', { 'a-venir': !ep.publie }]} style={`--accent: ${ep.couleur};`}>
             <Carte href={ep.publie ? episodeUrl(lang, ep.slug) : undefined} class="carte-lien">
-              <img src={ep.image.src} alt={ep.image.alt[lang]} width="1100" height="1467" loading="lazy" decoding="async" />
+              <img src={ep.image.src} srcset={`${ep.image.src.replace('.webp', '-600.webp')} 600w, ${ep.image.src.replace('.webp', '-800.webp')} 800w, ${ep.image.src} 1100w`} sizes="(max-width: 700px) 92vw, 26rem" alt={ep.image.alt[lang]} width="1100" height="1467" loading="lazy" decoding="async" />
               <div class="carte-texte">
                 <p class="numero">{t.episode} {ep.ordre}</p>
                 <h3>{ep.titre[lang]}</h3>

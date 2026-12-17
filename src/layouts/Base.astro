@@ -29,8 +29,8 @@ const path = Astro.url.pathname;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" hreflang={lang} href={path} />
     {FR_VISIBLE && <link rel="alternate" hreflang={other} href={altPath} />}
-    <link rel="preload" href="/fonts/IMFellFrenchCanon-Regular.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="preload" href="/fonts/SourceSerif4-VariableFont.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/IMFellFrenchCanon-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/SourceSerif4-VariableFont.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body style={`--accent: ${accent};`} class:list={{ immersif }}>
     <a class="skip" href="#contenu">{t.skip}</a>

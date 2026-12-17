@@ -21,6 +21,14 @@ export function lancerRecit() {
   const scene = racine.querySelector<HTMLElement>('.scene-recit')!;
   const camera = racine.querySelector<HTMLElement>('.camera')!;
   const calques = Array.from(racine.querySelectorAll<HTMLImageElement>('.calque'));
+  // sobriété : les calques (et la planche de traits) arrivent deux temps avant d'être montrés, pas tous au chargement
+  let chargerPlanche = (_i: number) => {};
+  const charger = (i: number) => {
+    for (const img of calques) {
+      if (img.dataset.src && Number(img.dataset.des) <= i + 2) { img.src = img.dataset.src; delete img.dataset.src; }
+    }
+    chargerPlanche(i);
+  };
   const textes = Array.from(racine.querySelectorAll<HTMLElement>('.texte-plan'));
   const mouvements: Record<string, { de: string }> = JSON.parse(racine.dataset.mouvements || '{}');
   const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -106,6 +114,7 @@ export function lancerRecit() {
 
     if (i !== planCourant) {
       planCourant = i;
+      charger(i);
       // points des pages : le point du temps en cours est cerclé
       pointsPages.forEach((b, k) => (k === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
       if (compteurPage) compteurPage.textContent = String(i + 1);
@@ -217,10 +226,13 @@ export function lancerRecit() {
   const boites: Boite[] = racine.dataset.traits ? JSON.parse(racine.dataset.traits) : [];
   const planche = new Image();
   let plancheOk = false;
-  if (boites.length && racine.dataset.traitsImage) {
+  const indexTraits = plans.findIndex((p) => p.effets.includes('traits'));
+  chargerPlanche = (i: number) => {
+    if (planche.src || !boites.length || !racine.dataset.traitsImage || i + 2 < indexTraits) return;
     planche.src = racine.dataset.traitsImage;
     planche.decode().then(() => { plancheOk = true; }).catch(() => {});
-  }
+  };
+  chargerPlanche(Math.max(planCourant, 0));
   let derniereImage = 0;
   const traits = (temps: number) => {
     if (!toile || !ctx || !(racine.dataset.effets || '').includes('traits')) return;

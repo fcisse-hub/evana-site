@@ -16,6 +16,9 @@ const i = episodes.findIndex((e) => e.slug === ep.slug);
 const next = episodes[i + 1];
 const audio = ep.audio[lang] ?? ep.audio.en;
 const cles = Object.keys(donnees.images);
+// sobriété : un calque n'est chargé qu'à l'approche du premier temps où il apparaît (les deux premiers temps, tout de suite)
+const premierPlan = (cle: string) => donnees.plans.findIndex((p: Plan) => p.visibles.includes(cle));
+const chargeTot = (cle: string) => { const k = premierPlan(cle); return k >= 0 && k <= 1; };
 // la planche de traits du stop-motion (plan 2.6), si l'épisode en a une
 const planches = import.meta.glob('../data/plans/*-traits.json', { eager: true, import: 'default' });
 const traits = planches[`../data/plans/${ep.slug}-traits.json`] ?? null;
@@ -44,7 +47,7 @@ const traits = planches[`../data/plans/${ep.slug}-traits.json`] ?? null;
       <section class="scene-recit" style={`--plans: ${donnees.plans.length};`}>
         <div class="cadre-fixe">
           <div class="camera" role="img" aria-label={ep.image.alt[lang]} style={`--soleil-x: ${donnees.soleil?.x ?? 50}%; --soleil-y: ${donnees.soleil?.y ?? 14}%;`}>
-            {cles.map((cle) => <img class="calque" data-cle={cle} src={donnees.images[cle]} alt="" width="1920" height="1080" decoding="async" style={donnees.masques?.[cle] ? `-webkit-mask-image: ${donnees.masques[cle]}; mask-image: ${donnees.masques[cle]};` : undefined} />)}
+            {cles.map((cle) => <img class="calque" data-cle={cle} src={chargeTot(cle) ? donnees.images[cle] : undefined} data-src={chargeTot(cle) ? undefined : donnees.images[cle]} data-des={premierPlan(cle)} alt="" width="1920" height="1080" decoding="async" style={donnees.masques?.[cle] ? `-webkit-mask-image: ${donnees.masques[cle]}; mask-image: ${donnees.masques[cle]};` : undefined} />)}
             <span class="soleil" aria-hidden="true"><i></i><i></i><i></i></span>
           </div>
           <svg class="filtres" width="0" height="0" aria-hidden="true" focusable="false">

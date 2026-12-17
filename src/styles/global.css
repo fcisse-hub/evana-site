@@ -1,13 +1,13 @@
 /* Les chroniques d'Evana : styles communs.
    DA : Dark Academia sombre (braises et cendres), serif clair, rouge cerise d'Evana. */
 
-@font-face { font-family: "IM Fell English"; src: url("/fonts/IMFellEnglish-Regular.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "IM Fell English"; font-style: italic; src: url("/fonts/IMFellEnglish-Italic.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "IM Fell French Canon"; src: url("/fonts/IMFellFrenchCanon-Regular.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "IM Fell French Canon"; font-style: italic; src: url("/fonts/IMFellFrenchCanon-Italic.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "IM Fell English"; src: url("/fonts/IMFellEnglish-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "IM Fell English"; font-style: italic; src: url("/fonts/IMFellEnglish-Italic.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "IM Fell French Canon"; src: url("/fonts/IMFellFrenchCanon-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "IM Fell French Canon"; font-style: italic; src: url("/fonts/IMFellFrenchCanon-Italic.woff2") format("woff2"); font-display: swap; }
 /* Texte de l'histoire : la police de Bear and Scarf (Source Serif, Adobe, licence OFL), version 4. */
-@font-face { font-family: "Source Serif 4"; src: url("/fonts/SourceSerif4-VariableFont.ttf") format("truetype"); font-weight: 200 900; font-display: swap; }
-@font-face { font-family: "Source Serif 4"; font-style: italic; src: url("/fonts/SourceSerif4-Italic-VariableFont.ttf") format("truetype"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("/fonts/SourceSerif4-VariableFont.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; font-style: italic; src: url("/fonts/SourceSerif4-Italic-VariableFont.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
 
 :root {
   --nuit: #14100E;
