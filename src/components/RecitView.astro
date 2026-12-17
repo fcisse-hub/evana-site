@@ -21,7 +21,7 @@ const planches = import.meta.glob('../data/plans/*-traits.json', { eager: true, 
 const traits = planches[`../data/plans/${ep.slug}-traits.json`] ?? null;
 ---
 <Base lang={lang} title={`${ep.titre[lang]} · ${serie.titre[lang]}`} description={ep.resume[lang]} altPath={episodeUrl(other, ep.slug)} accent={ep.couleur} immersif>
-  <div class="recit" data-plan="0" data-effets="" data-plans={JSON.stringify(donnees.plans.map(({ debut, visibles, camera, effets, depart_camera, mobile }: any) => ({ debut, visibles, camera, effets, depart_camera, mobile })))} data-mouvements={JSON.stringify(donnees.mouvements ?? {})} data-traits-image={donnees.traits ?? ''} data-traits={traits ? JSON.stringify(traits) : ''}>
+  <div class="recit" data-plan="0" data-effets="" data-ecoute={ep.audio[lang] ? 'oui' : 'non'} data-plans={JSON.stringify(donnees.plans.map(({ debut, visibles, camera, effets, depart_camera, mobile }: any) => ({ debut, visibles, camera, effets, depart_camera, mobile })))} data-mouvements={JSON.stringify(donnees.mouvements ?? {})} data-traits-image={donnees.traits ?? ''} data-traits={traits ? JSON.stringify(traits) : ''}>
     <header class="recit-barre">
       <a class="retour" href={homeUrl(lang)}>{serie.titre[lang]}</a>
       <p class="recit-titre"><span class="numero">{t.episode} {ep.ordre}</span> {ep.titre[lang]}</p>

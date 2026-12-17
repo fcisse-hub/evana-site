@@ -28,7 +28,8 @@ export function lancerRecit() {
   const tactile = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
   const params = new URLSearchParams(location.search);
   const mode = params.get('mode') || sessionStorage.getItem('evana-mode') || 'lecture';
-  racine.dataset.mode = mode === 'ecoute' ? 'ecoute' : 'lecture';
+  // pas de podfic dans la langue de la page (français, pour l'instant) : seulement le mode lecture
+  racine.dataset.mode = mode === 'ecoute' && racine.dataset.ecoute !== 'non' ? 'ecoute' : 'lecture';
 
   // Défilement doux (désactivé si l'appareil demande moins d'animations)
   const lenis = calme ? null : new Lenis({ lerp: 0.085 });

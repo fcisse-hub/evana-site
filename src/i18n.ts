@@ -18,7 +18,7 @@ export const ui = {
     podfic: 'La podfic',
     podficEn: 'Version anglaise, lue par Sabine F. Cissé',
     podficFrSoon: 'La version française arrive bientôt.',
-    recitFrAVenir: 'La version française des <strong>Chroniques d’Evana</strong> est à venir.',
+    recitFrAVenir: 'La podfic française des <strong>Chroniques d’Evana</strong> est à venir.',
     readBlog: 'Lire le texte sur JGC Blog (en anglais)',
     published: 'Publié sur JGC Blog le',
     season: 'Saison',
@@ -32,7 +32,7 @@ export const ui = {
     langNav: 'Langue et lecture',
     lire: 'Lire l\'histoire',
     lireAide: 'Lire l\'histoire, avec la musique.',
-    ecouter: 'Écouter la podfic',
+    ecouter: 'Écouter la podfic anglaise',
     ecouterAide: 'Écouter l\'histoire lue par Sabine F. Cissé (podfic en anglais).',
     decouvrir: 'Cliquez sur le livre ou le gramophone pour découvrir l\'histoire',
     musiqueCouper: 'Couper la musique',
@@ -114,7 +114,7 @@ export const ui = {
 
 /** Les épisodes, triés dans l'ordre de lecture. */
 // Version française cachée tant que le texte et la podfic français ne sont pas prêts (décision de Sabine du 11/12/2026)
-export const FR_VISIBLE = false;
+export const FR_VISIBLE = true;
 
 export const episodes = [...data.episodes].sort((a, b) => a.ordre - b.ordre);
 // épisodes mis en ligne (les autres restent annoncés « à venir », sans page ni podfic)

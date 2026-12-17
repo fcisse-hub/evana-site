@@ -13,7 +13,8 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
 const a = serie.accueil;
 const premier = episodes[0];
 const lire = `${episodeUrl(lang, premier.slug)}?mode=lecture`;
-const ecouter = `${episodeUrl(lang, premier.slug)}?mode=ecoute`;
+// tant que la podfic française n'existe pas, le tourne-disque mène à la podfic anglaise (texte anglais, synchronisé sur la voix)
+const ecouter = `${episodeUrl(premier.audio[lang] ? lang : 'en', premier.slug)}?mode=ecoute`;
 const ebook = serie.ebook[lang];
 const pro = serie.prologue;
 const images = [
