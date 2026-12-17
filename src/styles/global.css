@@ -60,6 +60,7 @@ h3 { font-size: 1.6rem; line-height: 1.15; margin: .1em 0 .3em; }
 .site-title { font-size: 1.45rem; text-decoration: none; }
 .site-header nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.1rem; font-size: 1.05rem; }
 .site-header .separateur { color: var(--or); font-size: 1.1em; }
+@media (max-width: 600px) { .site-header .separateur { display: none; } }
 .site-header nav a { text-decoration: none; color: var(--creme-2); }
 .site-header nav a:hover, .site-header nav a:focus-visible { color: var(--creme); }
 .site-header .lang { font-style: italic; }

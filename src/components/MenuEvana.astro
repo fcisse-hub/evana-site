@@ -42,7 +42,7 @@ const facebook = `https://www.facebook.com/sharer/sharer.php?u=${encodeURICompon
         )}
       </li>
     </ul>
-    <p class="menu-partage">{t.partager}{' '}<a href={facebook} target="_blank" rel="noopener">Facebook</a>{['Instagram', 'TikTok', 'WordPress', 'Substack'].map((nom) => <><span class="menu-point" aria-hidden="true">·</span><button class="menu-plateforme" type="button" data-nom={nom}>{nom}</button></>)}
+    <p class="menu-partage">{t.partager}{' '}<span class="menu-unite"><a href={facebook} target="_blank" rel="noopener">Facebook</a><span class="menu-point" aria-hidden="true">·</span></span>{['Instagram', 'TikTok', 'WordPress', 'Substack'].map((nom, i, tous) => <>{' '}<span class="menu-unite"><button class="menu-plateforme" type="button" data-nom={nom}>{nom}</button>{i < tous.length - 1 && <span class="menu-point" aria-hidden="true">·</span>}</span></>)}
     </p>
     <p class="menu-message" role="status" data-adresse={adresse} data-titre={serie.titre[lang]} data-copie={t.lienCopiePour}></p>
     <p class="menu-mentions"><a href={creditsUrl(lang)}>{t.mentions}</a></p>
@@ -101,7 +101,8 @@ const facebook = `https://www.facebook.com/sharer/sharer.php?u=${encodeURICompon
   .menu-langues a[aria-current] { text-decoration-color: var(--or); }
   .menu-partage { margin: 2.4rem 0 0; max-width: 40rem; font-size: 1.15rem; line-height: 1.8; color: var(--creme-2); }
   .menu-partage a, .menu-plateforme { color: var(--creme); font: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: color-mix(in srgb, var(--or) 60%, transparent); }
-  .menu-point { margin: 0 .45rem; }
+  .menu-point { margin: 0 .1rem 0 .45rem; }
+  .menu-unite { white-space: nowrap; }
   .menu-message { min-height: 1.4em; margin: -.4rem 0 0; font-size: 1rem; font-style: italic; color: var(--or); }
   .menu-mentions { margin: 0; font-size: 1rem; }
   .menu-mentions a { color: var(--creme-2); }
