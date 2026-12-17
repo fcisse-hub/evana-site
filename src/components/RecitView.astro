@@ -27,6 +27,7 @@ const traits = planches[`../data/plans/${ep.slug}-traits.json`] ?? null;
       <p class="recit-titre"><span class="numero">{t.episode} {ep.ordre}</span> {ep.titre[lang]}</p>
       <nav class="recit-langues" aria-label={t.langNav}>
         {FR_VISIBLE && <a href={episodeUrl('fr', ep.slug)} hreflang="fr" lang="fr" aria-current={lang === 'fr' ? 'page' : undefined}>FR</a>}
+        {FR_VISIBLE && <span class="langues-sep" aria-hidden="true"></span>}
         <a href={episodeUrl('en', ep.slug)} hreflang="en" lang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
       </nav>
     </header>
@@ -112,7 +113,8 @@ const traits = planches[`../data/plans/${ep.slug}-traits.json`] ?? null;
   .retour::before { content: "← "; }
   .recit-titre { margin: 0 auto 0 0; color: var(--creme); }
   .recit-titre .numero { color: var(--or); font-style: italic; margin-right: .4rem; }
-  .recit-langues { display: flex; gap: 1rem; letter-spacing: .08em; }
+  .recit-langues { display: flex; gap: 1rem; letter-spacing: .08em; align-items: baseline; }
+  .langues-sep { align-self: center; width: 1px; height: 1.1em; background: linear-gradient(to bottom, transparent, var(--or) 20%, var(--or) 80%, transparent); opacity: .85; }
   .recit-langues a { text-decoration: none; color: var(--creme-2); }
   .recit-langues a[aria-current="page"] { color: var(--creme); border-bottom: 1px solid var(--or); }
 

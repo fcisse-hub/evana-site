@@ -51,6 +51,7 @@ const images = [
       <a class="lien-autrice" href={autriceUrl(lang)}>{t.autrice}</a>
       <span class="separateur" aria-hidden="true">❦</span>
       {FR_VISIBLE && <a href={homeUrl('fr')} hreflang="fr" lang="fr" aria-current={lang === 'fr' ? 'page' : undefined}>FR</a>}
+      {FR_VISIBLE && <span class="barre-sep" aria-hidden="true"></span>}
       <a href={homeUrl('en')} hreflang="en" lang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
       {ebook && <a href={ebook}>{t.ebook}</a>}
     </nav>
