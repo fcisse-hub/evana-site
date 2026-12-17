@@ -64,7 +64,7 @@ export const ui = {
     skip: 'Skip to content',
     episodes: 'The episodes',
     credits: 'Credits and licences',
-    autrice: 'The author',
+    autrice: 'The Author',
     episode: 'Episode',
     listen: 'Read and listen',
     podfic: 'The podfic',
