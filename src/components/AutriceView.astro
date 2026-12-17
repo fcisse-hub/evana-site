@@ -1,0 +1,155 @@
+---
+// L'autrice : qui est Sabine F. Cissé, avec son recueil de poésie mis en avant.
+// Textes repris de la 4e de couverture et de la bio validées (17/10/2026), du portfolio sabinefcisse.com et de jgc-studio.com.
+import Base from '../layouts/Base.astro';
+import { ui, serie, autriceUrl, homeUrl, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+const achat = 'https://librairie.bod.fr/un-brin-de-misandrie-sabine-f-cisse-9782322603657';
+
+const x = {
+  fr: {
+    bio: [
+      'Sabine F. Cissé est née à Brest en 1989. Autrice, éditrice et créatrice multimédia bilingue, elle fonde JGC Blog en 2015, consacré aux cultures, aux récits et à la création numérique, puis JGC Studio en 2024.',
+      `Elle a écrit <em>${serie.titre.en}</em> en anglais et l’a publiée sur JGC Blog entre 2017 et 2018. Aujourd’hui, elle lui prête sa voix, en podfic, et lui donne vie sur ce site.`,
+    ],
+    livreTitre: 'Son recueil de poésie',
+    sousTitre: 'A Pinch of Misandry',
+    edition: 'Poèmes · Édition bilingue français et anglais · Books on Demand',
+    citation: '« Quel que soit le sujet abordé, mon bon plaisir est de saupoudrer mes vers d’un brin de misandrie. »',
+    resume: 'Une adultéresse prête à faire pleurer Lucifer pour obtenir son pardon. Anne Boleyn sur l’échafaud. Une mariée de quinze ans vendue pour quelques terres et la gloire. Une mère qui berce son fils en le craignant déjà. En dix poèmes, Sabine F. Cissé explore son rapport au sexe masculin, de Brest à l’Albion, du quatrain classique au calligramme.',
+    bilingue: 'Un recueil bilingue : chaque poème fait face à sa version anglaise, écrite par l’autrice elle-même. Plusieurs de ces poèmes sont nés pendant le certificat universitaire Pratiques de l’écriture créative de CY Cergy Paris Université. C’est son premier recueil.',
+    acheter: 'Acheter le livre',
+    couvertureAlt: 'Couverture du recueil : une femme assise à la lueur d’une bougie, devant un miroir, une main posée sur un crâne',
+    couvertureCredit: 'Couverture : Georges de La Tour, La Madeleine pénitente, vers 1640, The Metropolitan Museum of Art.',
+    parcoursTitre: 'Son parcours',
+    parcours: [
+      ['Depuis 2024', 'JGC Studio', 'Son studio de création : direction artistique, motion design, création par le code et l’IA, fiction audio. Evana en est le grand projet.'],
+      ['Depuis 2015', 'JGC Blog (Journalist GeoCultures)', 'Analyses littéraires et culturelles, essais, réflexions sur l’écriture et la vie créative.'],
+      ['2015 à janvier 2026', 'Éditrice multimédia senior, Business Wire', 'Dix ans à coordonner la production éditoriale multimédia d’entreprises du CAC 40 et du Forbes 50, de la stratégie de contenu et de la rédaction SEO à la distribution internationale (AFP, ANSA, VWD).'],
+    ],
+    ailleurs: 'Retrouver Sabine F. Cissé',
+    retour: 'Revenir à l’histoire',
+  },
+  en: {
+    bio: [
+      'Sabine F. Cissé was born in Brest, France, in 1989. A bilingual writer, editor and multimedia creator, she founded JGC Blog in 2015, devoted to cultures, stories and digital creation, followed by JGC Studio in 2024.',
+      `She wrote <em>${serie.titre.en}</em> in English and published it on JGC Blog between 2017 and 2018. Today she gives it her voice, as a podfic, and brings it to life on this site.`,
+    ],
+    livreTitre: 'Her poetry collection',
+    sousTitre: 'A Pinch of Misandry',
+    edition: 'Poems · Bilingual edition, French and English · Books on Demand',
+    citation: '“Whatever the subject, my good pleasure is to sprinkle my verses with a pinch of misandry.”',
+    resume: 'An adulteress willing to make Lucifer weep for forgiveness. Anne Boleyn on the scaffold. A fifteen-year-old bride sold for land and glory. A mother who cradles her son while already fearing him. Across ten poems, Sabine F. Cissé explores her relationship with the male sex, from Brest to Albion, from the classical quatrain to the calligram.',
+    bilingue: 'A bilingual collection: each poem faces its English version, written by the author herself. Several of these poems were written during the Creative Writing Practice certificate at CY Cergy Paris University. It is her first poetry collection.',
+    acheter: 'Buy the book',
+    couvertureAlt: 'Cover of the collection: a woman seated by candlelight before a mirror, one hand resting on a skull',
+    couvertureCredit: 'Cover: Georges de La Tour, The Penitent Magdalen, c. 1640, The Metropolitan Museum of Art.',
+    parcoursTitre: 'Her path',
+    parcours: [
+      ['Since 2024', 'JGC Studio', 'Her creative studio: art direction, motion design, code and AI driven creation, audio fiction. Evana is its flagship project.'],
+      ['Since 2015', 'JGC Blog (Journalist GeoCultures)', 'Literary and cultural analysis, essays, reflections on writing and the creative life.'],
+      ['2015 to January 2026', 'Senior multimedia editor, Business Wire', 'Ten years coordinating multimedia editorial production for CAC 40 and Forbes 50 companies, from content strategy and SEO writing to international distribution (AFP, ANSA, VWD).'],
+    ],
+    ailleurs: 'Find Sabine F. Cissé',
+    retour: 'Back to the story',
+  },
+}[lang];
+
+const liens = [
+  ['Portfolio', 'https://sabinefcisse.com/'],
+  ['JGC Studio', 'https://jgc-studio.com/'],
+  ['JGC Blog', 'https://journalistgeocultures.com/'],
+];
+---
+<Base lang={lang} title={`${t.autrice} · ${serie.titre[lang]}`} description={x.bio[0]} altPath={autriceUrl(other)}>
+  <article class="autrice">
+    <header class="autrice-tete">
+      <p class="autrice-kicker">{t.autrice}</p>
+      <h1>{serie.autrice}</h1>
+      {x.bio.map((p) => <p class="autrice-bio" set:html={p} />)}
+    </header>
+
+    <section class="livre" aria-labelledby="livre-titre">
+      <p class="livre-ornement" aria-hidden="true">❦</p>
+      <h2 id="livre-titre">{x.livreTitre}</h2>
+      <div class="livre-corps">
+        <figure class="livre-couverture">
+          <a href={achat} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+            <img src="/images/autrice/un-brin-de-misandrie.webp" alt={x.couvertureAlt} width="720" height="1140" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>{x.couvertureCredit}</figcaption>
+        </figure>
+        <div class="livre-texte">
+          <h3><em>Un Brin de Misandrie</em></h3>
+          <p class="livre-sous-titre"><em>{x.sousTitre}</em></p>
+          <p class="livre-edition">{x.edition}</p>
+          <p class="livre-citation">{x.citation}</p>
+          <p>{x.resume}</p>
+          <p class="livre-bilingue">{x.bilingue}</p>
+          <p><a class="livre-bouton" href={achat} target="_blank" rel="noopener noreferrer">{x.acheter}</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="parcours" aria-labelledby="parcours-titre">
+      <h2 id="parcours-titre">{x.parcoursTitre}</h2>
+      <ol>
+        {x.parcours.map(([date, titre, texte]) => (
+          <li><span class="parcours-date">{date}</span><span class="parcours-titre">{titre}</span><span class="parcours-texte">{texte}</span></li>
+        ))}
+      </ol>
+    </section>
+
+    <nav class="ailleurs" aria-label={x.ailleurs}>
+      <p>{x.ailleurs}</p>
+      <ul>{liens.map(([nom, url]) => <li><a href={url} target="_blank" rel="noopener">{nom}</a></li>)}</ul>
+      <p class="retour"><a href={homeUrl(lang)}>{x.retour}</a></p>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .autrice { max-width: 58rem; padding: clamp(3rem, 8vh, 6rem) 0 4rem; }
+  .autrice-tete { max-width: 44rem; }
+  .autrice-kicker { margin: 0; font-family: "IM Fell English", serif; font-style: italic; color: var(--or); font-size: 1.35rem; letter-spacing: .04em; }
+  .autrice-bio { color: var(--creme-2); max-width: 40rem; }
+  .autrice-bio:first-of-type { color: var(--creme); font-size: 1.12em; }
+
+  .livre { margin-top: clamp(3rem, 8vh, 5rem); padding-top: 2.4rem; border-top: 1px solid color-mix(in srgb, var(--or) 30%, transparent); }
+  .livre-ornement { margin: 0 0 .4rem; color: var(--or); font-size: 1.8rem; }
+  .livre-corps { display: grid; gap: 2rem 3rem; align-items: start; }
+  @media (min-width: 760px) { .livre-corps { grid-template-columns: minmax(14rem, 20rem) 1fr; } }
+  .livre-couverture { margin: 0; max-width: 17rem; }
+  @media (min-width: 760px) { .livre-couverture { max-width: none; } }
+  .livre-couverture img { width: 100%; border-radius: 2px; box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, .6), 0 0 0 1px color-mix(in srgb, var(--or) 25%, transparent);
+    transition: transform .5s ease, box-shadow .5s ease; }
+  .livre-couverture a:hover img { transform: translateY(-4px) rotate(-.6deg); box-shadow: 0 1.6rem 3.4rem rgba(0, 0, 0, .7), 0 0 0 1px var(--or); }
+  .livre-couverture figcaption { margin-top: .8rem; font-size: .85rem; font-style: italic; color: var(--creme-2); opacity: .8; }
+  .livre-texte h3 { margin: 0; font-family: "IM Fell French Canon", serif; font-size: clamp(2.2rem, 1.7rem + 2vw, 3.2rem); line-height: 1.05; color: var(--creme); }
+  .livre-texte h3 em { font-style: normal; }
+  .livre-sous-titre { margin: .3rem 0 0; font-family: "IM Fell English", serif; font-size: 1.5rem; color: var(--or); }
+  .livre-edition { margin: .6rem 0 1.6rem; font-size: .95rem; letter-spacing: .04em; color: var(--creme-2); }
+  .livre-citation { font-family: "IM Fell English", serif; font-style: italic; font-size: clamp(1.25rem, 1.1rem + .5vw, 1.5rem); line-height: 1.5; color: var(--or); }
+  .livre-bilingue { color: var(--creme-2); font-style: italic; }
+  .livre-bouton { display: inline-block; margin-top: .6rem; padding: .7rem 1.6rem; border: 1px solid var(--or); color: var(--creme); text-decoration: none;
+    font-family: "IM Fell English", serif; font-size: 1.2rem; letter-spacing: .08em; background: color-mix(in srgb, var(--cerise) 18%, transparent); transition: background .3s, color .3s; }
+  .livre-bouton:hover, .livre-bouton:focus-visible { background: color-mix(in srgb, var(--cerise) 45%, transparent); color: #fff; }
+
+  .parcours { margin-top: clamp(3rem, 8vh, 5rem); padding-top: 2.4rem; border-top: 1px solid color-mix(in srgb, var(--or) 30%, transparent); }
+  .parcours ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem; max-width: 44rem; }
+  .parcours li { display: grid; gap: .15rem; padding-left: 1.2rem; border-left: 1px solid color-mix(in srgb, var(--or) 45%, transparent); }
+  .parcours-date { font-family: "IM Fell English", serif; font-style: italic; color: var(--or); }
+  .parcours-titre { font-family: "IM Fell English", serif; font-size: 1.35rem; color: var(--creme); }
+  .parcours-texte { color: var(--creme-2); }
+
+  .ailleurs { margin-top: clamp(3rem, 8vh, 5rem); padding-top: 2rem; border-top: 1px solid color-mix(in srgb, var(--or) 30%, transparent); font-family: "IM Fell English", serif; }
+  .ailleurs > p:first-child { margin: 0 0 .6rem; color: var(--creme-2); font-style: italic; }
+  .ailleurs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; font-size: 1.3rem; }
+  .retour { margin: 2rem 0 0; }
+
+  @media (prefers-reduced-motion: reduce) { .livre-couverture img { transition: none; } }
+</style>

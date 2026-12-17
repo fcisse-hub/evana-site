@@ -12,6 +12,7 @@ export const ui = {
     skip: 'Aller au contenu',
     episodes: 'Les épisodes',
     credits: 'Crédits et licences',
+    autrice: 'L’autrice',
     episode: 'Épisode',
     listen: 'Lire et écouter',
     podfic: 'La podfic',
@@ -63,6 +64,7 @@ export const ui = {
     skip: 'Skip to content',
     episodes: 'The episodes',
     credits: 'Credits and licences',
+    autrice: 'The author',
     episode: 'Episode',
     listen: 'Read and listen',
     podfic: 'The podfic',
@@ -126,6 +128,7 @@ export const homeUrl = (lang: Lang) => `${base(lang)}/`;
 export const episodesListUrl = (lang: Lang) => `${base(lang)}/episodes/`;
 export const episodeUrl = (lang: Lang, slug: string) => `${base(lang)}/episodes/${slug}/`;
 export const creditsUrl = (lang: Lang) => `${base(lang)}/credits/`;
+export const autriceUrl = (lang: Lang) => (lang === 'fr' ? '/autrice/' : '/en/author/');
 
 export const duree = (secondes: number | null) => {
   if (!secondes) return '';

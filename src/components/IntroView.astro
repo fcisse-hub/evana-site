@@ -4,7 +4,7 @@
 // Tous les textes et les images viennent de episodes.json et de i18n.ts.
 import Base from '../layouts/Base.astro';
 import EtiquetteDisque from './EtiquetteDisque.astro';
-import { ui, serie, episodes, episodeUrl, creditsUrl, homeUrl, FR_VISIBLE, type Lang } from '../i18n';
+import { ui, serie, episodes, episodeUrl, creditsUrl, homeUrl, autriceUrl, FR_VISIBLE, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -46,6 +46,8 @@ const images = [
 
     <nav class="barre" aria-label={t.langNav}>
       <button class="lien-prologue" type="button" aria-haspopup="dialog" aria-controls="prologue">{pro.titre[lang]}</button>
+      <span class="barre-sep" aria-hidden="true"></span>
+      <a class="lien-autrice" href={autriceUrl(lang)}>{t.autrice}</a>
       <span class="separateur" aria-hidden="true">❦</span>
       {FR_VISIBLE && <a href={homeUrl('fr')} hreflang="fr" lang="fr" aria-current={lang === 'fr' ? 'page' : undefined}>FR</a>}
       <a href={homeUrl('en')} hreflang="en" lang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
@@ -170,6 +172,10 @@ const images = [
   .lien-prologue { background: none; border: 0; padding: .2rem .1rem; cursor: pointer; font: inherit; font-style: italic; letter-spacing: .04em; color: var(--creme);
     background-image: linear-gradient(var(--or), var(--or)); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .4s ease, color .3s; }
   .lien-prologue:hover, .lien-prologue:focus-visible { background-size: 100% 1px; color: #fff; }
+  .barre .lien-autrice { font-style: italic; letter-spacing: .04em; color: var(--creme);
+    background-image: linear-gradient(var(--or), var(--or)); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .4s ease, color .3s; }
+  .barre .lien-autrice:hover, .barre .lien-autrice:focus-visible { background-size: 100% 1px; color: #fff; }
+  .barre-sep { align-self: center; width: 1px; height: 1.2em; background: linear-gradient(to bottom, transparent, var(--or) 20%, var(--or) 80%, transparent); opacity: .85; }
   .separateur { color: var(--or); opacity: .7; }
 
   /* Le prologue : un panneau sombre qui glisse depuis la gauche, par-dessus l'illustration */

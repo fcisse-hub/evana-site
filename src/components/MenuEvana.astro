@@ -1,7 +1,7 @@
 ---
 // Menu du site : un bouton « hamburger » en haut à droite de toutes les pages, qui ouvre un écran
 // d'accueil sur l'illustration d'Evana (même esprit que l'écran « Start screen » de The Bear and His Scarf).
-import { ui, serie, homeUrl, episodesListUrl, creditsUrl, FR_VISIBLE, type Lang } from '../i18n';
+import { ui, serie, homeUrl, episodesListUrl, creditsUrl, autriceUrl, FR_VISIBLE, type Lang } from '../i18n';
 
 interface Props { lang: Lang; altPath: string }
 const { lang, altPath } = Astro.props;
@@ -24,6 +24,7 @@ const facebook = `https://www.facebook.com/sharer/sharer.php?u=${encodeURICompon
     <ul class="menu-liens">
       <li><a href={homeUrl(lang)}>{t.ecranAccueil}</a></li>
       <li><a href={episodesListUrl(lang)}>{t.episodes}</a></li>
+      <li><a href={autriceUrl(lang)}>{t.autrice}</a></li>
       <li><span class="a-venir">{t.ebookAVenir}</span></li>
       <li class="menu-langues">
         <a href={lang === 'en' ? homeUrl('en') : altPath} aria-current={lang === 'en' ? 'true' : undefined} lang="en">EN</a>
