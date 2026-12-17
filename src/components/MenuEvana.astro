@@ -27,11 +27,19 @@ const facebook = `https://www.facebook.com/sharer/sharer.php?u=${encodeURICompon
       <li><a href={autriceUrl(lang)}>{t.autrice}</a></li>
       <li><span class="a-venir">{t.ebookAVenir}</span></li>
       <li class="menu-langues">
-        <a href={lang === 'en' ? homeUrl('en') : altPath} aria-current={lang === 'en' ? 'true' : undefined} lang="en">EN</a>
-        <span class="menu-sep" aria-hidden="true"></span>
-        {FR_VISIBLE
-          ? <a href={lang === 'fr' ? homeUrl('fr') : altPath} aria-current={lang === 'fr' ? 'true' : undefined} lang="fr">FR</a>
-          : <span class="a-venir" lang="fr">{t.frAVenir}</span>}
+        {FR_VISIBLE ? (
+          <>
+            <a href={lang === 'fr' ? homeUrl('fr') : altPath} aria-current={lang === 'fr' ? 'true' : undefined} lang="fr">FR</a>
+            <span class="menu-sep" aria-hidden="true"></span>
+            <a href={lang === 'en' ? homeUrl('en') : altPath} aria-current={lang === 'en' ? 'true' : undefined} lang="en">EN</a>
+          </>
+        ) : (
+          <>
+            <a href={lang === 'en' ? homeUrl('en') : altPath} aria-current={lang === 'en' ? 'true' : undefined} lang="en">EN</a>
+            <span class="menu-sep" aria-hidden="true"></span>
+            <span class="a-venir" lang="fr">{t.frAVenir}</span>
+          </>
+        )}
       </li>
     </ul>
     <p class="menu-partage">{t.partager}{' '}<a href={facebook} target="_blank" rel="noopener">Facebook</a>{['Instagram', 'TikTok', 'WordPress', 'Substack'].map((nom) => <><span class="menu-point" aria-hidden="true">·</span><button class="menu-plateforme" type="button" data-nom={nom}>{nom}</button></>)}

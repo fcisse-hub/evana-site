@@ -295,6 +295,11 @@ const images = [
     .etiquette { font-size: 1.2rem; }
     .barre { gap: .9rem; }
   }
+  /* petit téléphone en hauteur : la barre tient sur une ligne (fleuron retiré, liens plus serrés) */
+  @media (max-width: 480px) {
+    .barre { gap: .6rem; padding-left: .8rem; padding-right: 3.9rem; font-size: 1rem; letter-spacing: .04em; white-space: nowrap; }
+    .barre .separateur { display: none; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .cheveux { filter: none; }
